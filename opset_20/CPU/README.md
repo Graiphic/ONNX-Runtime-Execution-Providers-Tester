@@ -35,8 +35,8 @@ Installation method not specified
 
 ## Basic ONNX Nodes
 
-| ONNX Node | Status | Training |
-|:---------:|:------:|:--------:|
+| ONNX Node | Inference | Training |
+|:---------:|:---------:|:--------:|
 | [`Abs`](https://onnx.ai/onnx/operators/onnx__Abs.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`Acos`](https://onnx.ai/onnx/operators/onnx__Acos.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`Acosh`](https://onnx.ai/onnx/operators/onnx__Acosh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
@@ -256,8 +256,8 @@ Installation method not specified
 
 ## Microsoft Custom Nodes
 
-| ONNX Node | Status | Training |
-|:---------:|:------:|:--------:|
+| ONNX Node | Inference | Training |
+|:---------:|:---------:|:--------:|
 | [`com.microsoft.Attention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Attention) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.BeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BeamSearch) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.BiasAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasAdd) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) | ![SKIPPED](https://img.shields.io/badge/SKIPPED-999999?style=flat&logoColor=white) |

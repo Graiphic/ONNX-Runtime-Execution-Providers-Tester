@@ -39,8 +39,8 @@ manual build with CUDA 12.5, cuDNN 9.2.1, TensorRT 10.9.0.34
 
 ## Basic ONNX Nodes
 
-| ONNX Node | Status |
-|:---------:|:------:|
+| ONNX Node | Inference |
+|:---------:|:---------:|
 | [`Abs`](https://onnx.ai/onnx/operators/onnx__Abs.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`Acos`](https://onnx.ai/onnx/operators/onnx__Acos.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`Acosh`](https://onnx.ai/onnx/operators/onnx__Acosh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
@@ -252,8 +252,8 @@ manual build with CUDA 12.5, cuDNN 9.2.1, TensorRT 10.9.0.34
 
 ## Microsoft Custom Nodes
 
-| ONNX Node | Status |
-|:---------:|:------:|
+| ONNX Node | Inference |
+|:---------:|:---------:|
 | [`com.microsoft.Attention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Attention) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.BeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BeamSearch) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.BiasAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasAdd) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |

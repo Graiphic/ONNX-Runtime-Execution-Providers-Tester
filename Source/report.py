@@ -563,9 +563,9 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
     def render_section(title, subset, tag):
         has_training = training_status_map is not None
         if has_training:
-            lines = [f"## {title}", "", "| ONNX Node | Status | Training |", "|:---------:|:------:|:--------:|"]
+            lines = [f"## {title}", "", "| ONNX Node | Inference | Training |", "|:---------:|:---------:|:--------:|"]
         else:
-            lines = [f"## {title}", "", "| ONNX Node | Status |", "|:---------:|:------:|"]
+            lines = [f"## {title}", "", "| ONNX Node | Inference |", "|:---------:|:---------:|"]
     
         def badge(label):
             color = {
