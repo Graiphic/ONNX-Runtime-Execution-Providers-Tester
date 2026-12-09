@@ -18,7 +18,6 @@ import onnx
 import onnxruntime as ort
 import platform
 import urllib.parse
-from collections import defaultdict
 
 
 
@@ -30,6 +29,24 @@ except ImportError:
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+
+INFERENCE_COLORS = {
+    "SUCCESS": "00AA44",
+    "FALLBACK": "FFAA00",
+    "MIXED": "CC7700",
+    "UNVERIFIED": "7788AA",
+    "UNKNOWN": "DEDEDE",
+    "NOT TESTED": "4D7CFE",
+    "SKIPPED": "CCCCCC",
+    "FAIL": "FF0000",
+}
+
+
+def inference_bucket(status):
+    if status.startswith("SUCCESS WITH FALLBACK"):
+        return "FALLBACK"
+    return next((label for label in INFERENCE_COLORS if status.startswith(label)), "UNKNOWN")
 
 
 # --------------------------------------------------
@@ -55,28 +72,11 @@ def generate_report(results, provider, profiling_dir, models_dir):
     ws.title = "Report"
     ws.append(["op", "provider", "used_provider", "status"])
 
-    color_map = {
-        "SUCCESS": "00AA44",
-        "SUCCESS (via decomposition)": "007700",
-        "SUCCESS WITH FALLBACK": "FFAA00",
-        "SUCCESS WITH FALLBACK (via decomposition)": "FF7700",
-        "UNKNOWN (no Node event)": "DEDEDE",
-        "NOT TESTED": "4D7CFE",
-        "SKIPPED": "CCCCCC",
-        "FAIL": "FF0000",
-    }
-
-    def get_fill_for_status(status):
-        for key in color_map:
-            if status == key or status.startswith(key):
-                return PatternFill("solid", fgColor=color_map[key])
-        return PatternFill("solid", fgColor=color_map["FAIL"])
-
     for row in results:
         op_name, provider_used, used_provider, status = row
         display_status = "SUCCESS" if status.startswith("SUCCESS (with complexification)") else status
         ws.append([op_name, provider_used, used_provider or "", display_status])
-        ws.cell(row=ws.max_row, column=4).fill = get_fill_for_status(display_status)
+        ws.cell(row=ws.max_row, column=4).fill = PatternFill("solid", fgColor=INFERENCE_COLORS[inference_bucket(status)])
 
     for col_idx in range(1, 5):
         max_len = max(len(str(cell.value)) for cell in ws[get_column_letter(col_idx)] if cell.value)
@@ -88,23 +88,13 @@ def generate_report(results, provider, profiling_dir, models_dir):
         for cell in row:
             cell.border = border
 
-    counter = Counter()
-    for _, _, _, status in results:
-        normalized = "SUCCESS" if status.startswith("SUCCESS (with complexification)") else status
-        matched = False
-        for key in color_map:
-            if normalized == key or normalized.startswith(key):
-                counter[key] += 1
-                matched = True
-                break
-        if not matched:
-            counter["FAIL"] += 1
+    counter = Counter(inference_bucket(status) for _, _, _, status in results)
 
     ws_data = wb.create_sheet("Data_PieChart")
     ws_data.append(["Category", "Count", "Percentage"])
     total = sum(counter.values()) or 1
 
-    ordered_keys = list(color_map.keys())
+    ordered_keys = list(INFERENCE_COLORS)
     for key in ordered_keys:
         count = counter.get(key, 0)
         percent = round(100 * count / total, 1)
@@ -123,16 +113,15 @@ def generate_report(results, provider, profiling_dir, models_dir):
     chart.height = 12
     chart.legend.position = 'r'
 
-    cats = Reference(ws_data, min_col=1, min_row=2, max_row=9)
-    vals = Reference(ws_data, min_col=2, min_row=2, max_row=9)
+    cats = Reference(ws_data, min_col=1, min_row=2, max_row=len(ordered_keys) + 1)
+    vals = Reference(ws_data, min_col=2, min_row=2, max_row=len(ordered_keys) + 1)
     chart.add_data(vals, titles_from_data=False)
     chart.set_categories(cats)
 
     series = chart.series[0]
     for idx, key in enumerate(ordered_keys):
-        if key in color_map:
-            dp = DataPoint(idx=idx, spPr=GraphicalProperties(solidFill=ColorChoice(srgbClr=color_map[key])))
-            series.dPt.append(dp)
+        dp = DataPoint(idx=idx, spPr=GraphicalProperties(solidFill=ColorChoice(srgbClr=INFERENCE_COLORS[key])))
+        series.dPt.append(dp)
 
     chart.dataLabels = DataLabelList()
     chart.dataLabels.showPercent = True
@@ -142,7 +131,6 @@ def generate_report(results, provider, profiling_dir, models_dir):
     report_path = os.path.join(profiling_dir, f"report_{provider}.xlsx")
     wb.save(report_path)
     print("Report generated:", report_path)
-    print(f" • Profiling JSON files are in '{profiling_dir}/'")
     print(f" • Optimized models are in '{models_dir}/'")
 
 
@@ -167,36 +155,11 @@ def generate_report_aggregated(results, provider, profiling_dir, models_dir):
     ws.title = "Report"
     ws.append(["op", "provider", "used_provider", "status"])
 
-    agg_color_map = {
-        "SUCCESS": "00AA44",
-        "SUCCESS WITH FALLBACK": "FFAA00",
-        "UNKNOWN (no Node event)": "DEDEDE",
-        "NOT TESTED": "4D7CFE",
-        "SKIPPED": "CCCCCC",
-        "FAIL": "FF0000",
-    }
-
-    def get_fill_for_agg_status(status):
-        normalized = "SUCCESS" if status.startswith("SUCCESS (with complexification)") else status
-        if normalized.startswith("SUCCESS") and "FALLBACK" not in normalized:
-            return PatternFill("solid", fgColor=agg_color_map["SUCCESS"])
-        elif "WITH FALLBACK" in normalized:
-            return PatternFill("solid", fgColor=agg_color_map["SUCCESS WITH FALLBACK"])
-        elif normalized.startswith("UNKNOWN"):
-            return PatternFill("solid", fgColor=agg_color_map["UNKNOWN (no Node event)"])
-        elif normalized.startswith("NOT TESTED"):
-            return PatternFill("solid", fgColor=agg_color_map["NOT TESTED"])
-        elif normalized.startswith("SKIPPED"):
-            return PatternFill("solid", fgColor=agg_color_map["SKIPPED"])
-        elif normalized.startswith("FAIL"):
-            return PatternFill("solid", fgColor=agg_color_map["FAIL"])
-        return PatternFill("solid", fgColor=agg_color_map["FAIL"])
-
     for row in results:
         op_name, provider_used, used_provider, status = row
         display_status = "SUCCESS" if status.startswith("SUCCESS (with complexification)") else status
         ws.append([op_name, provider_used, used_provider or "", display_status])
-        ws.cell(row=ws.max_row, column=4).fill = get_fill_for_agg_status(display_status)
+        ws.cell(row=ws.max_row, column=4).fill = PatternFill("solid", fgColor=INFERENCE_COLORS[inference_bucket(status)])
 
     for col_idx in range(1, 5):
         max_len = max(len(str(cell.value)) for cell in ws[get_column_letter(col_idx)] if cell.value)
@@ -208,28 +171,12 @@ def generate_report_aggregated(results, provider, profiling_dir, models_dir):
         for cell in row:
             cell.border = border
 
-    counter_agg = Counter()
-    for _, _, _, status in results:
-        normalized = "SUCCESS" if status.startswith("SUCCESS (with complexification)") else status
-        if normalized.startswith("SUCCESS") and "FALLBACK" not in normalized:
-            counter_agg["SUCCESS"] += 1
-        elif "WITH FALLBACK" in normalized:
-            counter_agg["SUCCESS WITH FALLBACK"] += 1
-        elif normalized.startswith("UNKNOWN"):
-            counter_agg["UNKNOWN (no Node event)"] += 1
-        elif normalized.startswith("NOT TESTED"):
-            counter_agg["NOT TESTED"] += 1
-        elif normalized.startswith("SKIPPED"):
-            counter_agg["SKIPPED"] += 1
-        elif normalized.startswith("FAIL"):
-            counter_agg["FAIL"] += 1
-        else:
-            counter_agg["FAIL"] += 1
+    counter_agg = Counter(inference_bucket(status) for _, _, _, status in results)
 
     ws_data = wb.create_sheet("Data_PieChart")
     ws_data.append(["Category", "Count", "Percentage"])
 
-    ordered_keys = list(agg_color_map.keys())
+    ordered_keys = list(INFERENCE_COLORS)
     total_agg = sum(counter_agg.values()) or 1
     for key in ordered_keys:
         count = counter_agg.get(key, 0)
@@ -250,16 +197,15 @@ def generate_report_aggregated(results, provider, profiling_dir, models_dir):
     chart.height = 12
     chart.legend.position = 'r'
 
-    cats = Reference(ws_data, min_col=1, min_row=2, max_row=7)
-    vals = Reference(ws_data, min_col=2, min_row=2, max_row=7)
+    cats = Reference(ws_data, min_col=1, min_row=2, max_row=len(ordered_keys) + 1)
+    vals = Reference(ws_data, min_col=2, min_row=2, max_row=len(ordered_keys) + 1)
     chart.add_data(vals, titles_from_data=False)
     chart.set_categories(cats)
 
     series = chart.series[0]
     for idx, key in enumerate(ordered_keys):
-        if key in agg_color_map:
-            dp = DataPoint(idx=idx, spPr=GraphicalProperties(solidFill=ColorChoice(srgbClr=agg_color_map[key])))
-            series.dPt.append(dp)
+        dp = DataPoint(idx=idx, spPr=GraphicalProperties(solidFill=ColorChoice(srgbClr=INFERENCE_COLORS[key])))
+        series.dPt.append(dp)
 
     chart.dataLabels = DataLabelList()
     chart.dataLabels.showPercent = True
@@ -270,7 +216,6 @@ def generate_report_aggregated(results, provider, profiling_dir, models_dir):
     wb.save(report_path)
 
     print("Aggregated report generated:", report_path)
-    print(f" • Profiling JSON files are in '{profiling_dir}/'")
     print(f" • Optimized models are in '{models_dir}/'")
 
 
@@ -408,7 +353,7 @@ def get_tensorrt_version():
 # --------------------------------------------------
 
 
-def generate_readme_split(results, provider, output_dir, training_status_map=None, opset_version=None):
+def generate_readme_split(results, provider, output_dir, training_status_map=None, opset_version=None, inference_cases=()):
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     onnx_ver = onnx.__version__
@@ -442,48 +387,21 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
 
     install_cmd = {
         "CUDAExecutionProvider": "pip install onnxruntime-gpu",
-        "OpenVINOExecutionProvider": "pip install onnxruntime-openvino\npip install openvino==2025.1.0",
+        "OpenVINOExecutionProvider": "pip install onnxruntime-openvino",
         "DmlExecutionProvider": "pip install onnxruntime-directml",
-        "TensorrtExecutionProvider": "manual build with CUDA 12.5, cuDNN 9.2.1, TensorRT 10.9.0.34",
+        "TensorrtExecutionProvider": "pip install onnxruntime-gpu  # Also install the compatible TensorRT and CUDA libraries",
         "DnnlExecutionProvider": "manual build from source (oneDNN included, no pre-install needed)"
     }
     install_info = install_cmd.get(provider, "Installation method not specified")
 
     def summarize(subset, tag):
-        counts = defaultdict(int)
-        for _, _, _, status in subset:
-            if status.startswith("SUCCESS (with complexification)"):
-                counts["Executable directly (SUCCESS with complexification)"] += 1
-            elif status.startswith("SUCCESS") and "FALLBACK" not in status:
-                counts["SUCCESS"] += 1
-            elif "WITH FALLBACK" in status:
-                counts["FALLBACK"] += 1
-            elif status.startswith("UNKNOWN"):
-                counts["UNKNOWN"] += 1
-            elif status.startswith("NOT TESTED"):
-                counts["NOT TESTED"] += 1
-            elif status.startswith("SKIPPED"):
-                counts["SKIPPED"] += 1
-            elif status.startswith("FAIL"):
-                counts["FAIL"] += 1
-            else:
-                counts["FAIL"] += 1
-
-        total = sum(counts.values()) or 1
+        counts = Counter(inference_bucket(status) for _, _, _, status in subset)
+        total = len(subset)
         pie_path = os.path.join(output_dir, f"stats_{provider}_{tag}.png")
 
         fig, ax = plt.subplots(figsize=(6, 6))
         labels = [f"{k}: {counts[k]}" for k in counts]
-        colors_map = {
-            "SUCCESS": "#00AA44",
-            "Executable directly (SUCCESS with complexification)": "#2299DD",
-            "FALLBACK": "#FFAA00",
-            "UNKNOWN": "#DEDEDE",
-            "NOT TESTED": "#4D7CFE",
-            "SKIPPED": "#CCCCCC",
-            "FAIL": "#FF0000"
-        }
-        colors = [colors_map.get(k, "#AAAAAA") for k in counts]
+        colors = ["#" + INFERENCE_COLORS[k] for k in counts]
 
         if total > 0:
             ax.pie(counts.values(), labels=labels, autopct='%1.1f%%', startangle=140, colors=colors)
@@ -571,6 +489,8 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
             color = {
                 "SUCCESS": "00AA44",
                 "FALLBACK": "FFAA00",
+                "MIXED": "CC7700",
+                "UNVERIFIED": "7788AA",
                 "FAIL": "FF0000",
                 "NOT TESTED": "7777CC",
                 "SKIPPED": "999999",
@@ -581,23 +501,7 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
             return f"![{label}](https://img.shields.io/badge/{label.replace(' ', '%20')}-{color}?style=flat&logoColor=white)"
     
         for op_name, _, _, status in subset:
-            # Statut exécution (déjà en place)
-            if status.startswith("SUCCESS (with complexification)"):
-                label = "SUCCESS"
-            elif status.startswith("SUCCESS WITH FALLBACK"):
-                label = "FALLBACK"
-            elif status.startswith("SUCCESS"):
-                label = "SUCCESS"
-            elif status.startswith("FAIL"):
-                label = "FAIL"
-            elif status.startswith("NOT TESTED"):
-                label = "NOT TESTED"
-            elif status.startswith("SKIPPED"):
-                label = "SKIPPED"
-            else:
-                label = "UNKNOWN"
-    
-            exec_badge = badge(label)
+            exec_badge = badge(inference_bucket(status))
             link = _doc_link(op_name)
     
             if has_training:
@@ -624,17 +528,25 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
                 lines.append(f"| [`{op_name}`]({link}) | {exec_badge} |")
     
         counts, total, pie_path = summarize(subset, tag)
+        names = {op_name for op_name, _, _, _ in subset}
+        completed = sum(bool(c.get("executed")) for c in inference_cases if c["operator"] in names)
+        labels = {
+            "SUCCESS": "Executable directly (SUCCESS)",
+            "FALLBACK": "Executable via FALLBACK",
+            "MIXED": "MIXED",
+            "UNVERIFIED": "UNVERIFIED",
+            "UNKNOWN": "UNKNOWN (target attribution unproven)",
+            "NOT TESTED": "NOT TESTED",
+            "SKIPPED": "SKIPPED",
+            "FAIL": "FAIL",
+        }
         lines += [
             "",
-            f"### Inference Summary",
-            f"- **Total nodes tested:** {total}",
-            f"- **Executable directly (SUCCESS):** {counts['SUCCESS']} ({round((counts['SUCCESS']/total)*100, 1)}%)",
-            f"- **Executable directly (SUCCESS with complexification):** {counts['Executable directly (SUCCESS with complexification)']} ({round((counts['Executable directly (SUCCESS with complexification)']/total)*100, 1)}%)",
-            f"- **Executable via FALLBACK:** {counts['FALLBACK']} ({round((counts['FALLBACK']/total)*100, 1)}%)",
-            f"- **UNKNOWN (no Node event):** {counts['UNKNOWN']} ({round((counts['UNKNOWN']/total)*100, 1)}%)",
-            f"- **NOT TESTED:** {counts['NOT TESTED']} ({round((counts['NOT TESTED']/total)*100, 1)}%)",
-            f"- **SKIPPED:** {counts['SKIPPED']} ({round((counts['SKIPPED']/total)*100, 1)}%)",
-            f"- **FAIL:** {counts['FAIL']} ({round((counts['FAIL']/total)*100, 1)}%)",
+            "### Inference Summary",
+            f"- **Cases listed:** {total}",
+            f"- **Cases with completed execution:** {completed}",
+            *(f"- **{label}:** {counts[key]} ({100 * counts[key] / max(total, 1):.1f}%)"
+              for key, label in labels.items()),
             "",
             f"![Pie Chart](./{os.path.basename(pie_path)})",
             ""
@@ -652,48 +564,27 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
     # --- Test Methodology (split: Inference / Training) ---
     lines.append("## Test Methodology\n")
     
-    # Inference
-    if provider == "OpenVINOExecutionProvider":
-        lines.append("### Inference")
-        lines.append(
-            "Each ONNX operator is tested using a minimal ONNX model containing only that specific node.\n"
-            "In cases where OpenVINO falls back to CPU for simple models, we re-test the node with a slightly complexified "
-            "model. This model adds a chain of `Mul` or `And` operations (based on input type) that preserve the behavior "
-            "but help OpenVINO recognize and execute the subgraph. This allows better detection of real OpenVINO support."
-        )
-        lines.append("")
-    else:
-        lines.append("### Inference")
-        lines.append(
-            "Each ONNX operator is tested individually using a minimal ONNX model containing only that specific node. "
-            "This ensures a focused and isolated evaluation of operator support for the selected Execution Provider."
-        )
-        lines.append("")
-    
-    # Training
-    lines.append("### Training")
-    lines.append(
-        "To validate training (backward) support with ONNX Runtime Training, we **inject a `Mul` node** just before the "
-        "tested operator: the **first input** of the tested node is multiplied by a **trainable scalar** `__train_C` "
-        "(initialized to **1.0** so the forward values remain unchanged). We focus on the first input because it generally "
-        "carries the data flow; for symmetric binary ops (e.g., `Add`), if training works on the first path it usually "
-        "works on the others as well.\n\n"
-        "We then generate ONNX Runtime **training artifacts** (AdamW), run an inference once to **patch output shapes** if "
-        "needed, feed a **target equal to the model’s own output** (MSE loss on the first output), and perform **one "
-        "optimization step**. A node is marked **SUCCESS** when this step completes; **NOT_TESTED** for explicitly skipped ops "
-        "(e.g., some recurrent ops like GRU/LSTM) or unsupported input types for this method; otherwise it is **FAIL**."
-    )
-    lines.append("")
+    lines += [
+        "### Inference",
+        "The report checks the named target node in the ORT profile with graph optimizations enabled. "
+        "`SUCCESS` requires validated outputs and all observed compute on the target provider. "
+        "`MIXED` and `FALLBACK` require validated outputs and show where compute ran. "
+        "`UNVERIFIED` means placement was observed and output validation was unavailable. "
+        "`UNKNOWN` means the profile did not prove target attribution.",
+        "",
+        "The [case evidence](./inference.json) records model imports, input types and shapes, the profile, "
+        "and the result against the ONNX ReferenceEvaluator. Alternate OpenVINO and TensorRT graphs have "
+        "their own results in the same file.",
+        "",
+    ]
+    if training_status_map is not None:
+        lines += ["### Training", "The optional legacy training check records completion of one optimization step.", ""]
 
 
     lines.append("### Test Configuration\n")
-    lines.append(f"- **ONNX Opset version:** {opset_version}")
-    lines.append("- **ONNX IR version:** 10")
-    lines.append("- **Data types:** Only one type is tested per node. This is usually `float32`, unless the node does not support it — in which case a compatible type is selected.\n")
-    lines.append("> **Note:** Some ONNX nodes may not be available on the selected Execution Provider (EP) for opset version 22. "
-                 "This can lead to fallback behavior even though these nodes were supported in earlier opset versions. "
-                 "This occurs because ONNX Runtime teams may not have implemented or updated certain operators for the latest opset. "
-                 "As a result, test outcomes can vary depending on both the ONNX opset version and the ONNX Runtime version used.\n")
+    lines.append(f"- **Model ONNX opset:** {opset_version}")
+    lines.append("- **Operator schema and IR version:** Recorded per case in `inference.json`.")
+    lines.append("- **Input coverage:** The existing fixtures generally exercise one configuration per operator, often `float32`.\n")
 
     lines.append("## Environment and Installation Details\n")
     lines.append(f"- **ONNX version:** {onnx_ver}")
@@ -784,7 +675,7 @@ def generate_readme_split(results, provider, output_dir, training_status_map=Non
     with open(readme_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
-    print(f"✅ Split README written to: {readme_path}")
+    print(f"Split README written to: {readme_path}")
 
 
 def generate_full_readme_for_opset(opset: int):
@@ -795,7 +686,6 @@ def generate_full_readme_for_opset(opset: int):
         <project_root>/opset_{opset}/<EP>/README.md
     """
     import urllib.parse
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     source_dir   = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(source_dir)
     opset_dir    = os.path.join(project_root, f"opset_{opset}")
@@ -811,13 +701,15 @@ def generate_full_readme_for_opset(opset: int):
         "SUCCESS": re.compile(r"\*\*Executable directly \(SUCCESS\):\*\*\s*(\d+)", re.IGNORECASE),
         "SUCCESS (with complexification)": re.compile(r"\*\*Executable directly \(SUCCESS with complexification\):\*\*\s*(\d+)", re.IGNORECASE),
         "FALLBACK": re.compile(r"\*\*Executable via FALLBACK:\*\*\s*(\d+)", re.IGNORECASE),
-        "UNKNOWN (no Node event)": re.compile(r"\*\*UNKNOWN \(no Node event\):\*\*\s*(\d+)", re.IGNORECASE),
+        "UNKNOWN": re.compile(r"\*\*UNKNOWN(?: \([^)]*\))?:\*\*\s*(\d+)", re.IGNORECASE),
+        "MIXED": re.compile(r"\*\*MIXED:\*\*\s*(\d+)", re.IGNORECASE),
+        "UNVERIFIED": re.compile(r"\*\*UNVERIFIED:\*\*\s*(\d+)", re.IGNORECASE),
         "NOT TESTED": re.compile(r"\*\*NOT TESTED:\*\*\s*(\d+)", re.IGNORECASE),
         "SKIPPED": re.compile(r"\*\*SKIPPED:\*\*\s*(\d+)", re.IGNORECASE),
         "FAIL": re.compile(r"\*\*FAIL:\*\*\s*(\d+)", re.IGNORECASE),
     }
 
-    def parse_section(readme: str, title: str) -> list[int] | None:
+    def parse_section(readme: str, title: str) -> Counter:
         """
         Extrait les compteurs d'inférence UNIQUEMENT depuis le bloc '### Statistics'
         à l'intérieur de la section '## {title}'.
@@ -827,7 +719,7 @@ def generate_full_readme_for_opset(opset: int):
         h2_pat = re.compile(rf"^##\s+{re.escape(title)}\s*$", re.IGNORECASE | re.MULTILINE)
         m = h2_pat.search(readme)
         if not m:
-            return None
+            return Counter()
         sec_start = m.end()
         nxt_h2 = re.search(r"^##\s+", readme[sec_start:], re.MULTILINE)
         sec_end = sec_start + (nxt_h2.start() if nxt_h2 else 0) if nxt_h2 else len(readme)
@@ -837,20 +729,14 @@ def generate_full_readme_for_opset(opset: int):
         h3_stats = re.compile(r"^###\s+(Inference Summary|Statistics)\s*$", re.IGNORECASE | re.MULTILINE)
         ms = h3_stats.search(section)
         if not ms:
-            return None
+            return Counter()
         st_start = ms.end()
         nxt_h3_or_h2 = re.search(r"^(###|##)\s+", section[st_start:], re.MULTILINE)
         st_end = st_start + (nxt_h3_or_h2.start() if nxt_h3_or_h2 else 0) if nxt_h3_or_h2 else len(section)
         stats_block = section[st_start:st_end]
     
         # 3) compte les catégories dans ce bloc uniquement
-        results = {k: 0 for k in regex}
-        for k, pat in regex.items():
-            for val in pat.findall(stats_block):
-                results[k] += int(val)
-    
-        # Retourne 7 valeurs (SUCCESS, SUCCESS with complexification, FALLBACK, UNKNOWN, NOT TESTED, SKIPPED, FAIL)
-        return [results[k] for k in regex]
+        return Counter({key: sum(map(int, pat.findall(stats_block))) for key, pat in regex.items()})
 
 
     # --- Training : on ne l’affiche que pour CPU / CUDA, et séparément Basic/MS ---
@@ -909,92 +795,40 @@ def generate_full_readme_for_opset(opset: int):
 
     rows_basic, rows_ms = [], []
 
-    def fmt_row(arr7: list[int]) -> list[str]:
-        # indices: 0=SUCCESS,1=SUCCESS(w/complex),2=FALLBACK,3=UNKNOWN,4=NOT TESTED,5=SKIPPED,6=FAIL
-        if not arr7 or len(arr7) != 7:
-            arr7 = (arr7 or []) + [0] * (7 - len(arr7 or []))
-            arr7 = arr7[:7]
-        total = sum(arr7) or 1
-        success_total = arr7[0] + arr7[1]
-        fallback = arr7[2]
-        fail = arr7[6]
-        not_tested = arr7[4]
-        skipped = arr7[5]
-        supported = success_total + fallback
-        return [
-            f"{success_total} ({round(100*success_total/total)}%)",
-            f"{fallback} ({round(100*fallback/total)}%)",
-            f"{supported} ({round(100*supported/total)}%)",
-            f"{fail} ({round(100*fail/total)}%)",
-            f"{not_tested} ({round(100*not_tested/total)}%)",
-            f"{skipped} ({round(100*skipped/total)}%)",
-        ]
+    columns = ("SUCCESS", "FALLBACK", "MIXED", "UNVERIFIED", "UNKNOWN", "FAIL", "NOT TESTED", "SKIPPED")
+
+    def fmt_row(counts):
+        total = sum(counts.values()) or 1
+        counts["SUCCESS"] += counts["SUCCESS (with complexification)"]
+        return [f"{counts[key]} ({100 * counts[key] / total:.1f}%)" for key in columns]
 
     for ep in ep_folders:
         path = os.path.join(opset_dir, ep, "README.md")
         with open(path, encoding="utf-8") as f:
             content = f.read()
 
-        basic = parse_section(content, "Basic ONNX Nodes") or [0] * 7
-        ms    = parse_section(content, "Microsoft Custom Nodes") or [0] * 7
-
-        # Training uniquement pour CPU/CUDA
-        ep_l = ep.strip().lower()
-        training_enabled = ("cpu" in ep_l) or ("cuda" in ep_l)
-        tr_b_succ = tr_b_tot = tr_m_succ = tr_m_tot = 0
-        if training_enabled:
-            tr_b_succ, tr_b_tot = parse_training_counts(content, "basic")
-            tr_m_succ, tr_m_tot = parse_training_counts(content, "ms")
-
-        rows_basic.append(
-            [ep] + fmt_row(basic)
-            + [f"{tr_b_succ} ({round(100*tr_b_succ/tr_b_tot)}%)" if tr_b_tot else "0 (0%)"]
-        )
-        rows_ms.append(
-            [ep] + fmt_row(ms)
-            + [f"{tr_m_succ} ({round(100*tr_m_succ/tr_m_tot)}%)" if tr_m_tot else "0 (0%)"]
-        )
-
-    # ---------- Rendu ----------
-    cpu_name = platform.processor() or "Unknown"
-    try:
-        import cpuinfo as _cpuinfo
-        cpu_name = _cpuinfo.get_cpu_info().get("brand_raw", cpu_name)
-    except Exception:
-        pass
-
-    gpu_list = []
-    try:
-        res = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
-                             capture_output=True, text=True)
-        gpu_list = [l.strip() for l in res.stdout.strip().splitlines() if l.strip()]
-    except Exception:
-        pass
+        for rows, title, kind in (
+            (rows_basic, "Basic ONNX Nodes", "basic"),
+            (rows_ms, "Microsoft Custom Nodes", "ms"),
+        ):
+            success, total = parse_training_counts(content, kind)
+            training = f"{success} ({100 * success / total:.1f}%)" if total else None
+            rows.append((ep, fmt_row(parse_section(content, title)), training))
 
     def write_table(out, title, rows):
+        has_training = any(training is not None for _, _, training in rows)
         out.write(f"<h3>{title}</h3>\n")
-        out.write("""<table border="1" cellpadding="6" cellspacing="0">
-  <thead>
-    <tr>
-      <th>Execution Provider</th>
-      <th>SUCCESS</th>
-      <th>FALLBACK</th>
-      <th>SUPPORTED</th>
-      <th>FAIL</th>
-      <th>NOT TESTED</th>
-      <th>SKIPPED</th>
-      <th>TRAINING</th>
-    </tr>
-  </thead>
-  <tbody>
-""")
-        for row in rows:
-            ep = row[0]
+        headers = ("Execution Provider", *columns, *(("TRAINING",) if has_training else ()))
+        out.write('<table border="1" cellpadding="6" cellspacing="0">\n<thead><tr>')
+        out.write("".join(f"<th>{header}</th>" for header in headers))
+        out.write("</tr></thead>\n<tbody>\n")
+        for ep, cells, training in rows:
             ep_link = f'<a href="./{urllib.parse.quote(ep)}/" target="_blank">{ep}</a>'
-            out.write(f"<tr><td>{ep_link}</td>"
-                      f"<td>{row[1]}</td><td>{row[2]}</td><td>{row[3]}</td>"
-                      f"<td>{row[4]}</td><td>{row[5]}</td><td>{row[6]}</td>"
-                      f"<td><strong>{row[7]}</strong></td></tr>\n")
+            out.write(f"<tr><td>{ep_link}</td>")
+            out.write("".join(f"<td>{cell}</td>" for cell in cells))
+            if has_training:
+                out.write(f"<td>{training or '—'}</td>")
+            out.write("</tr>\n")
         out.write("</tbody></table>\n")
 
     # Ecriture du README d’opset
@@ -1010,7 +844,7 @@ def generate_full_readme_for_opset(opset: int):
 <h2>🧪 What’s Tested</h2>
 <ul>
   <li>Each ONNX operator is tested in isolation across all available EPs.</li>
-  <li>Status per operator: <code>SUCCESS</code>, <code>FALLBACK</code>, <code>FAIL</code>, <code>NOT TESTED</code>, <code>SKIPPED</code>, <code>UNKNOWN</code>.</li>
+  <li>Outcomes include direct success, fallback, mixed placement, unverified outputs, unknown attribution and failures.</li>
   <li>Per-EP datasets include logs, optional optimized models, and a README with details.</li>
 </ul>
 
@@ -1020,30 +854,17 @@ def generate_full_readme_for_opset(opset: int):
   Minimal one-node ONNX model per op. A small “complexification” (e.g., extra <code>Mul</code>/<code>And</code>)
   can be added to trigger some compilers (OpenVINO/TensorRT) and reveal actual EP coverage.
 </p>
-<h3>Training</h3>
 <p>
-  When available (CPU/CUDA), a trainable scalar is injected before the tested node and a 1-step optimization (AdamW, MSE)
-  validates basic backward. The training result appears only in the last column; it does not affect inference percentages.
+  The provider reports specify the runtime version, hardware and validation criteria used for each run.
+  Historical reports can use earlier success criteria.
 </p>
 
 <h2>📦 EPs with results in this opset</h2>
 <ul>
 """)
-        for row in rows_basic:
-            ep = row[0]
+        for ep in ep_folders:
             out.write(f'<li><a href="./{urllib.parse.quote(ep)}/" target="_blank">{ep}</a></li>\n')
         out.write("</ul>\n")
-
-        out.write(f"""
-<h2>System / Versions</h2>
-<ul>
-  <li><strong>Test Date:</strong> {now}</li>
-  <li><strong>CPU:</strong> {cpu_name}</li>
-  <li><strong>GPU:</strong> {', '.join(gpu_list) if gpu_list else 'No NVIDIA GPU detected'}</li>
-  <li><strong>ONNX:</strong> {onnx.__version__} | <strong>ONNX Runtime:</strong> {ort.__version__}</li>
-  <li><strong>ONNX Opset:</strong> {opset} | <strong>ONNX IR:</strong> 10</li>
-</ul>
-""")
 
         write_table(out, "ONNX Core Operators", rows_basic)
         write_table(out, "Microsoft Custom Operators", rows_ms)
@@ -1078,7 +899,7 @@ def generate_full_readme_for_opset(opset: int):
 
 </div>""")
 
-    print(f"✅ Full README (opset {opset}) written to: {output_path}")
+    print(f"Full README (opset {opset}) written to: {output_path}")
 
 
 
@@ -1145,21 +966,34 @@ def generate_root_readme():
 <h2>🧪 What’s Tested</h2>
 <ul>
   <li>Each ONNX operator is tested in isolation using a minimal single-node model.</li>
-  <li>Status per operator: <code>SUCCESS</code>, <code>FALLBACK</code>, <code>FAIL</code>, <code>NOT TESTED</code>, <code>SKIPPED</code>, <code>UNKNOWN</code>.</li>
+  <li>Outcomes include direct success, fallback, mixed placement, unverified outputs, unknown attribution and failures.</li>
   <li>Per-EP datasets include logs, optimized models (when applicable), and a README.</li>
 </ul>
 
-<h2>📐 How’s Tested</h2>
-<h3>Inference</h3>
+<h2>📐 Inference methodology</h2>
 <p>
-  Each operator is tested with a minimal ONNX graph. For EPs like OpenVINO/TensorRT, a <em>complexification</em> pass can add a small chain
-  of <code>Mul</code>/<code>And</code> nodes (type-dependent) to make the backend compile more of the graph and reveal actual EP coverage.
+  Each run targets an ONNX opset at the model level. ONNX resolves the schema revision of each operator from the
+  model's imports. Fixtures with incompatible imports are listed separately from executable cases.
 </p>
-<h3>Training</h3>
 <p>
-  When ONNX Runtime Training is available, a trainable scalar <code>__train_C</code> is injected via a <code>Mul</code> on the first input of the tested node (initialized to 1.0).
-  We generate artifacts (AdamW) and run a single optimization step with an MSE loss on the first output. Operators that complete this step are marked <strong>SUCCESS</strong>;
-  explicitly skipped or unsupported patterns are <strong>SKIPPED</strong>; others are <strong>FAIL</strong>.
+  ORT profiling tracks each named target node and the providers that ran the graph. The ONNX ReferenceEvaluator checks
+  output types, shapes and values on supported fixtures. A case requires both attribution and validation to count as a
+  direct success. Each provider report links to the placement and validation evidence for individual cases.
+</p>
+<p>
+  Inference is the default. The separate legacy training check is opt-in via <code>--training</code> on eligible builds.
+  Existing fixtures generally cover one input configuration per operator.
+</p>
+<h3>Running a coverage pass</h3>
+<p>
+  Install <code>onnx[reference]</code>, the ORT wheel for the target provider, openpyxl and matplotlib in an isolated Python environment.
+  In the <code>Source</code> folder, run the following command after making the GPU runtime libraries available.
+</p>
+<pre><code>python main.py --eps CUDAExecutionProvider --opsets 28 22 20</code></pre>
+<p>
+  The runner checks each requested model opset before testing operators. An opset the installed runtime cannot load
+  is reported as blocked, and other accepted opsets can still run. Coverage results stay tied to the package and provider
+  reported for that run.
 </p>
 
 <p><em>For detailed results and EP lists, please navigate to the per-opset dashboards:</em></p>
@@ -1200,4 +1034,4 @@ def generate_root_readme():
 
 </div>""")
 
-    print(f"✅ Global root README written to: {output_path}")
+    print(f"Global root README written to: {output_path}")

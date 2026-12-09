@@ -25,7 +25,7 @@ def stringconcat_model_builder(op_type, cfg=None):
 
     model = onnx.helper.make_model(
         graph,
-        opset_imports=[onnx.helper.make_operatorsetid("", 20)]
+        opset_imports=[onnx.helper.make_operatorsetid("", ONNX_OPSET_VERSION)]
     )
     model.ir_version = ONNX_RUNTIME_IR_VERSION
     return model

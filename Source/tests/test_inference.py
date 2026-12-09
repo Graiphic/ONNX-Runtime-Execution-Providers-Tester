@@ -1,0 +1,64 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+from onnx import TensorProto, helper
+
+from inference import name_targets, read_placement, validate_outputs
+
+
+CPU = "CPUExecutionProvider"
+CUDA = "CUDAExecutionProvider"
+
+
+def kernel(node, op, provider):
+    return {"cat": "Node", "name": f"{node}_kernel_time", "args": {"op_name": op, "provider": provider}}
+
+
+class PlacementTests(unittest.TestCase):
+    def placement(self, events, targets=None):
+        if targets is None:
+            targets = {"target": "Add"}
+        with TemporaryDirectory() as directory:
+            profile = Path(directory) / "profile.json"
+            profile.write_text(json.dumps({"traceEvents": events}), encoding="utf-8")
+            return read_placement(profile, targets, CUDA)["placement"]
+
+    def test_copies_do_not_count_as_compute(self):
+        self.assertEqual(self.placement([kernel("target", "Add", CUDA), kernel("copy", "MemcpyToHost", CPU)]), "DIRECT")
+
+    def test_fallback_is_observed_on_the_named_target(self):
+        self.assertEqual(self.placement([kernel("target", "Add", CPU)]), "FALLBACK")
+
+    def test_both_target_instances_are_required(self):
+        targets = {"target": "Add", "second": "Add"}
+        events = [kernel("target", "Add", CUDA)]
+        self.assertEqual(self.placement(events, targets), "UNKNOWN")
+        self.assertEqual(self.placement(events + [kernel("second", "Add", CPU)], targets), "MIXED")
+
+    def test_empty_fused_and_same_type_unrelated_profiles_are_unknown(self):
+        for events in ([], [kernel("target", "FusedAdd", CUDA)], [kernel("helper", "Add", CUDA)]):
+            with self.subTest(events=events):
+                self.assertEqual(self.placement(events), "UNKNOWN")
+
+    def test_missing_provider_is_unknown(self):
+        self.assertEqual(self.placement([kernel("target", "Add", None)]), "UNKNOWN")
+
+
+class ValidationTests(unittest.TestCase):
+    def test_output_must_match_shape_dtype_and_values(self):
+        value = helper.make_tensor_value_info("x", TensorProto.FLOAT, [2])
+        output = helper.make_tensor_value_info("y", TensorProto.FLOAT, [2])
+        node = helper.make_node("Relu", ["x"], ["y"])
+        model = helper.make_model(helper.make_graph([node], "relu", [value], [output]),
+                                  opset_imports=[helper.make_opsetid("", 22)], ir_version=10)
+        self.assertEqual(name_targets(model, "Relu"), {"__coverage_target_0": "Relu"})
+        feed = {"x": np.array([-1, 2], dtype=np.float32)}
+        expected = np.array([0, 2], dtype=np.float32)
+        self.assertEqual(validate_outputs(model, feed, [expected])["result"], "PASS")
+        for actual in (expected + 1, expected.astype(np.float64), expected.reshape(1, 2)):
+            with self.subTest(actual=actual):
+                self.assertEqual(validate_outputs(model, feed, [actual])["result"], "MISMATCH")
+        self.assertEqual(validate_outputs(model, feed, None)["result"], "UNVERIFIED")

@@ -6,6 +6,8 @@ import json
 import pkgutil
 import importlib
 from collections import defaultdict
+from uuid import uuid4
+from zlib import crc32
 
 
 import numpy as np
@@ -13,6 +15,7 @@ import onnx
 import onnx.helper
 import onnxruntime as ort
 
+from inference import ATOL, RTOL, name_targets, read_placement, validate_outputs
 from report import (
     generate_report,
     generate_report_aggregated,
@@ -127,12 +130,23 @@ def map_execution_provider(provider_name: str) -> str:
 # Default builders & generators
 # ---------------------------------------------------------------------
 
+class FixtureUnavailable(ValueError):
+    """The operator needs a fixture beyond the default unary float model."""
+
+
 def default_model_builder(op_type: str, cfg=None) -> onnx.ModelProto:
     """
     Creates a minimal ONNX model with a single node of type `op_type`.
     Input: tensor 'X' [1,1] float
     Output: 'Y' (shape inferred by ORT)
     """
+    if "." in op_type:
+        raise FixtureUnavailable("No registered builder for this domain")
+    schema = onnx.defs.get_schema(op_type, ONNX_OPSET_VERSION, "")
+    if not (schema.min_input <= 1 <= schema.max_input and schema.min_output <= 1 <= schema.max_output):
+        raise FixtureUnavailable("The schema does not accept a single input and output")
+    if any(attribute.required for attribute in schema.attributes.values()):
+        raise FixtureUnavailable("The schema requires attributes")
     dtype = onnx.TensorProto.FLOAT
     inp = onnx.helper.make_tensor_value_info("X", dtype, [1, 1])
     out = onnx.helper.make_tensor_value_info("Y", dtype, None)
@@ -171,7 +185,12 @@ class OpTest:
 
     def generate_model(self) -> onnx.ModelProto:
         builder = SpecialModelBuilders.get(self.op_type, default_model_builder)
-        return builder(self.op_type)
+        previous_rng = np.random.get_state()
+        try:
+            np.random.seed(crc32(self.op_type.encode("utf-8")))
+            return builder(self.op_type)
+        finally:
+            np.random.set_state(previous_rng)
 
     def generate_input(self, session: ort.InferenceSession) -> dict:
         gen = SpecialInputGenerators.get(self.op_type, default_input_generator)
@@ -252,32 +271,6 @@ def complexify_model_for_openvino(model: onnx.ModelProto) -> onnx.ModelProto:
         graph.node.insert(0, node)
 
     return model
-
-
-def executed_on_provider_strict(op_name: str, events: list, provider: str) -> str:
-    """
-    Determines strict execution status for a given op and provider:
-      - SUCCESS (all nodes on provider and op present)
-      - SUCCESS WITH FALLBACK (some nodes on other EPs)
-      - SUCCESS (with complexification) (no Node event for op but all nodes on provider)
-    """
-    nodes = [e for e in events if e.get("cat") == "Node"]
-
-    fallback_eps = {
-        e["args"]["provider"]
-        for e in nodes
-        if e["args"].get("provider") != provider
-        and e["args"].get("op_name") not in ("MemcpyFromHost", "MemcpyToHost")
-    }
-    if fallback_eps:
-        return "SUCCESS WITH FALLBACK"
-
-    # op explicitly present on provider
-    if any(e["args"].get("op_name") == op_name and e["args"]["provider"] == provider for e in nodes):
-        return "SUCCESS"
-
-    # otherwise consider as success via complexification
-    return "SUCCESS (with complexification)"
 
 
 # ---------------------------------------------------------------------
@@ -616,261 +609,228 @@ def _run_training_for_provider(
 # Main test runner (inference + reports + optional training)
 # ---------------------------------------------------------------------
 
+def run_inference_case(model, targets, provider, profile_prefix, make_feed, optimized_path=None):
+    options = ort.SessionOptions()
+    options.enable_profiling = True
+    options.profile_file_prefix = str(profile_prefix)
+    options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+    options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    options.log_severity_level = 4
+    if optimized_path is not None:
+        options.optimized_model_filepath = str(optimized_path)
+    if provider == "DmlExecutionProvider":
+        options.enable_mem_pattern = False
+
+    providers = [provider]
+    if provider == "OpenVINOExecutionProvider":
+        providers = [(provider, {"device_type": "CPU"})]
+    elif provider == "TensorrtExecutionProvider":
+        providers.extend(["CUDAExecutionProvider", "CPUExecutionProvider"])
+
+    result = {"target_nodes": targets, "executed": False}
+    stage = "session creation"
+    try:
+        session = ort.InferenceSession(model.SerializeToString(), options, providers=providers)
+        session.disable_fallback()
+        result["session_providers"] = session.get_providers()
+        if provider not in result["session_providers"]:
+            result["status"] = "NOT TESTED (requested provider failed to initialize)"
+            session.end_profiling()
+            return result
+
+        try:
+            stage = "generate_input"
+            feed = dict(make_feed(session))
+            callback = feed.pop("__iobinding__", None)
+            result["inputs"] = {
+                name: {"dtype": str(value.dtype), "shape": list(value.shape)}
+                for name, value in feed.items() if isinstance(value, np.ndarray)
+            }
+            stage = "run"
+            actual = callback(session) if callback else session.run(None, feed)
+            result["executed"] = True
+            result["validation"] = validate_outputs(model, None if callback else feed, actual)
+        finally:
+            result["profile"] = session.end_profiling()
+    except Exception as error:
+        result["status"] = f"FAIL {stage}: {error}"
+        return result
+
+    try:
+        result.update(read_placement(result["profile"], targets, provider))
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        result.update(placement="UNKNOWN", profile_error=str(error))
+
+    validation = result["validation"]["result"]
+    placement = result["placement"]
+    if validation == "MISMATCH":
+        result["status"] = "FAIL (reference output mismatch)"
+    elif placement == "UNKNOWN":
+        result["status"] = "UNKNOWN (target attribution unproven)"
+    elif validation == "UNVERIFIED":
+        result["status"] = f"UNVERIFIED ({placement})"
+    else:
+        result["status"] = {"DIRECT": "SUCCESS", "FALLBACK": "SUCCESS WITH FALLBACK", "MIXED": "MIXED"}[placement]
+    return result
+
+
 def run_tests_and_generate_reports(
     provider: str = "DnnlExecutionProvider",
     test_file: str = "test.txt",
     profiling_dir: str = "profiling",
     models_dir: str = "models",
+    enable_training: bool = False,
 ):
-    """
-    Runs single-node inference tests for the given provider, writes reports,
-    then (if available and relevant) runs training checks and augments README.
-    """
-    is_openvino = "OpenVINO" in provider
-    if is_openvino:
+    """Run inference for the selected provider and optionally run legacy training."""
+    if provider == "OpenVINOExecutionProvider":
         try:
             import onnxruntime.tools.add_openvino_win_libs as ov_utils
             ov_utils.add_openvino_libs_to_path()
         except ImportError:
             print(f"[warn] OpenVINO helper not found for provider '{provider}'.")
 
-    # clean profiling dir
-    if os.path.exists(profiling_dir):
-        for f in os.listdir(profiling_dir):
-            p = os.path.join(profiling_dir, f)
-            if os.path.isfile(p):
-                os.remove(p)
-    os.makedirs(profiling_dir, exist_ok=True)
-    os.makedirs(models_dir, exist_ok=True)
-
-    # load skip/not-tested once
+    profiling_dir = Path(profiling_dir) / uuid4().hex[:12]
+    profiling_dir.mkdir(parents=True)
     skip_table = load_skip_table()
     untested_table = load_not_tested_table()
     skip_list = set(skip_table.get("ALL", [])) | set(skip_table.get(provider, []))
     untested_list = set(untested_table.get("ALL", [])) | set(untested_table.get(provider, []))
 
-    # auto-register ops/*
-    import ops  # noqa: F401
+    import ops
     for _, name, _ in pkgutil.iter_modules(ops.__path__):
         importlib.import_module(f"ops.{name}")
 
-    # gather ops to test
     basic_ops, microsoft_ops = load_ops(test_file)
     ops_to_test = basic_ops + microsoft_ops
-    results = []
+    missing_fixtures = set()
+    if Path(test_file).resolve() == Path(__file__).with_name("test.txt").resolve():
+        schemas = {schema.name for schema in onnx.defs.get_all_schemas_with_history()
+                   if schema.domain == "" and schema.since_version <= ONNX_OPSET_VERSION}
+        missing_fixtures = {
+            name for name in schemas.difference(basic_ops)
+            if not onnx.defs.get_schema(name, ONNX_OPSET_VERSION, "").deprecated
+        }
+        ops_to_test = sorted(set(basic_ops) | missing_fixtures) + microsoft_ops
+    cases = []
+    skip_optimized = provider in {"OpenVINOExecutionProvider", "TensorrtExecutionProvider", "DnnlExecutionProvider"}
 
-    # inference pass
-    for op in ops_to_test:
+    for index, op in enumerate(ops_to_test):
+        case = {"operator": op}
+        cases.append(case)
         if op in skip_list:
-            results.append((op, provider, None, "FAIL (skipped: known crash)"))
+            case["status"] = "SKIPPED (known crash)"
             continue
         if op in untested_list:
-            results.append((op, provider, None, "NOT TESTED (model unavailable)"))
+            case["status"] = "NOT TESTED (model unavailable)"
+            continue
+        if op in missing_fixtures:
+            case["status"] = "NOT TESTED (no repository fixture)"
             continue
 
         tester = OpTest(op)
-
-        # build + save
         try:
             model = tester.generate_model()
-            tester.save_model(model, directory=models_dir)
-        except Exception as e:
-            results.append((op, provider, None, f"FAIL generate_model: {e}"))
+            targets = name_targets(model, op)
+            imports = {entry.domain or "ai.onnx": entry.version for entry in model.opset_import}
+            if op.startswith("com.microsoft.") and "ai.onnx" not in imports:
+                model.opset_import.append(onnx.helper.make_opsetid("", ONNX_OPSET_VERSION))
+                imports["ai.onnx"] = ONNX_OPSET_VERSION
+            case.update(opset_imports=imports, ir_version=model.ir_version)
+            if imports.get("ai.onnx") != ONNX_OPSET_VERSION:
+                case["status"] = "NOT TESTED (fixture uses a different model opset)"
+                continue
+            if not op.startswith("com.microsoft."):
+                schema = onnx.defs.get_schema(op, ONNX_OPSET_VERSION, "")
+                case["schema_since_version"] = schema.since_version
+                if schema.deprecated:
+                    case["status"] = "NOT TESTED (schema is deprecated in this model opset)"
+                    continue
+            case["model"] = tester.save_model(model, directory=models_dir)
+        except onnx.defs.SchemaError as error:
+            case["status"] = f"NOT TESTED (no schema in requested model opset: {error})"
+            continue
+        except FixtureUnavailable as error:
+            case["status"] = f"NOT TESTED (fixture unavailable: {error})"
+            continue
+        except Exception as error:
+            case["status"] = f"FAIL generate_model: {error}"
             continue
 
-        # session options
-        opts = ort.SessionOptions()
-        opts.enable_profiling = True
-        opts.profile_file_prefix = os.path.join(profiling_dir, f"profile_{op}")
-        opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
-        opts.log_severity_level = 4
+        case["input_seed"] = crc32(op.encode("utf-8"))
+        np.random.seed(case["input_seed"])
+        optimized_path = None if skip_optimized else Path(models_dir) / f"{op}_optimized.onnx"
+        profile_prefix = profiling_dir / f"{index}_{op}"
+        case.update(run_inference_case(model, targets, provider, profile_prefix, tester.generate_input, optimized_path))
 
-        skip_optimized = provider in {"OpenVINOExecutionProvider", "TensorrtExecutionProvider", "DnnlExecutionProvider"}
-        if not skip_optimized:
-            opts.optimized_model_filepath = os.path.join(models_dir, f"{op}_optimized.onnx")
-
-        # session creation (special cases)
-        try:
-            if is_openvino:
-                sess = ort.InferenceSession(
-                    model.SerializeToString(),
-                    sess_options=opts,
-                    providers=[provider],
-                    provider_options=[{"device_type": "CPU"}],
-                )
-            elif provider == "TensorrtExecutionProvider":
-                sess = ort.InferenceSession(
-                    model.SerializeToString(),
-                    sess_options=opts,
-                    providers=[
-                        "TensorrtExecutionProvider",
-                        "CUDAExecutionProvider",
-                        "CPUExecutionProvider",
-                    ],
-                )
-            else:
-                sess = ort.InferenceSession(
-                    model.SerializeToString(),
-                    sess_options=opts,
-                    providers=[provider],
-                )
-        except Exception as e:
-            results.append((op, provider, None, f"FAIL session creation: {e}"))
-            continue
-
-        # inputs
-        try:
-            feed = tester.generate_input(sess)
-        except Exception as e:
-            results.append((op, provider, None, f"FAIL generate_input: {e}"))
-            continue
-
-        # run
-        try:
-            iobinding_cb = feed.pop("__iobinding__", None)
-            if iobinding_cb:
-                iobinding_cb(sess)
-            else:
-                sess.run(None, feed)
-            profile_path = sess.end_profiling()
-        except Exception as e:
-            results.append((op, provider, None, f"FAIL run: {e}"))
-            continue
-
-        # parse profile to detect EP usage
-        try:
-            with open(profile_path, "r") as f:
-                root = json.load(f)
-            events = root["traceEvents"] if isinstance(root, dict) and "traceEvents" in root else root
-            op_events = [e for e in events if e.get("cat") == "Node" and e.get("args", {}).get("op_name") == op]
-
-            if op_events:
-                used = op_events[0]["args"]["provider"]
-                status = "SUCCESS" if used == provider else "SUCCESS WITH FALLBACK"
-            else:
-                subops = [
-                    e for e in events
-                    if e.get("cat") == "Node"
-                    and e.get("args", {}).get("op_name") not in ("MemcpyFromHost", "MemcpyToHost")
-                ]
-                if subops:
-                    sub_providers = [e["args"]["provider"] for e in subops]
-                    if all(p == provider for p in sub_providers):
-                        used = provider
-                        status = "SUCCESS (via decomposition)"
-                    else:
-                        used = ",".join(sorted(set(sub_providers)))
-                        status = "SUCCESS WITH FALLBACK (via decomposition)"
-                else:
-                    used = None
-                    status = "UNKNOWN (no Node event)"
-
-            results.append((op, provider, used, status))
-        except Exception as e:
-            results.append((op, provider, None, f"FAIL parsing JSON: {e}"))
-            continue
-
-        # Optional complexification re-test for OpenVINO/TensorRT when fallback detected
-        is_tensorrt = provider == "TensorrtExecutionProvider"
-        if (is_openvino or is_tensorrt) and status.startswith("SUCCESS WITH FALLBACK"):
+        if provider in {"OpenVINOExecutionProvider", "TensorrtExecutionProvider"} and case.get("placement") in {"FALLBACK", "MIXED"}:
             try:
-                feed2 = tester.generate_input(sess)
-                if isinstance(feed2, tuple):
-                    feed2 = feed2[0]
-                if not isinstance(feed2, dict):
-                    raise TypeError(f"generate_input for {op} must return a dict, got {type(feed2)}")
+                complex_model = onnx.ModelProto()
+                complex_model.CopyFrom(model)
+                complexify_model_for_openvino(complex_model)
+                onnx.save(complex_model, Path(models_dir) / f"{op}_complex.onnx")
 
-                complex_model = complexify_model_for_openvino(model)
-                complex_path = os.path.join(models_dir, f"{op}_complex.onnx")
-                onnx.save(complex_model, complex_path)
-                opts2 = ort.SessionOptions()
-                opts2.enable_profiling = True
-                opts2.profile_file_prefix = os.path.join(profiling_dir, f"profile_{op}_complex")
+                def complex_feed(session):
+                    feed = dict(tester.generate_input(session))
+                    ref = feed[model.graph.input[0].name]
+                    feed["noise"] = np.array(1, dtype=ref.dtype)
+                    return feed
 
-                if is_openvino:
-                    sess2 = ort.InferenceSession(
-                        complex_model.SerializeToString(),
-                        sess_options=opts2,
-                        providers=[provider],
-                        provider_options=[{"device_type": "CPU"}],
-                    )
-                else:
-                    sess2 = ort.InferenceSession(
-                        complex_model.SerializeToString(),
-                        sess_options=opts2,
-                        providers=["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"],
-                    )
+                np.random.seed(case["input_seed"])
+                case["complexification"] = run_inference_case(
+                    complex_model, targets, provider, f"{profile_prefix}_complex", complex_feed,
+                )
+            except Exception as error:
+                case["complexification"] = {"status": f"FAIL complexification: {error}"}
 
-                # add 'noise' scalar input when required
-                if "noise" in [i.name for i in sess2.get_inputs()]:
-                    ref = next(iter(feed2.values()))
-                    feed2["noise"] = np.array(1, dtype=ref.dtype)
+    project_root = Path(__file__).resolve().parent.parent
+    base_output_dir = project_root / f"opset_{ONNX_OPSET_VERSION}" / map_execution_provider(provider)
+    base_output_dir.mkdir(parents=True, exist_ok=True)
+    with (base_output_dir / "inference.json").open("w", encoding="utf-8") as stream:
+        json.dump({
+            "model_opset": ONNX_OPSET_VERSION,
+            "provider": provider,
+            "onnx": onnx.__version__,
+            "onnxruntime": ort.__version__,
+            "ort_build": ort.get_build_info(),
+            "graph_optimization_level": "ORT_ENABLE_ALL",
+            "validation_tolerance": {"rtol": RTOL, "atol": ATOL},
+            "cases": cases,
+        }, stream, indent=2, ensure_ascii=False)
 
-                sess2.run(None, feed2)
-                profile_path2 = sess2.end_profiling()
-                with open(profile_path2, "r") as f:
-                    root2 = json.load(f)
-                events2 = root2["traceEvents"] if isinstance(root2, dict) else root2
-                status2 = executed_on_provider_strict(op, events2, provider)
-                results[-1] = (op, provider, provider, status2)
-            except Exception as e:
-                print(f"[Complexification re-test] {op}: {e}")
-
-    # output dirs
-    map_name = map_execution_provider(provider)
-    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    base_output_dir = os.path.join(project_root, f"opset_{ONNX_OPSET_VERSION}", map_name)
-    os.makedirs(base_output_dir, exist_ok=True)
-
-    # reports (excel + readme)
+    results = [(c["operator"], provider, ",".join(c.get("providers", [])), c["status"]) for c in cases]
+    print(f"Profiles written to {profiling_dir}")
     generate_report(results, provider, base_output_dir, models_dir)
     generate_report_aggregated(results, provider, base_output_dir, models_dir)
 
-
-    # Construire la carte d’inférence : op -> bool(success)
-    def _infer_outcome(status: str) -> str:
-        s = status.upper()
-        if s.startswith("SUCCESS WITH FALLBACK") or "FALLBACK" in s:
-            return "SUCCESS_WITH_FALLBACK"
-        if s.startswith("SUCCESS"):
-            return "SUCCESS"
-        return "FAIL"
-
-    inference_outcome_map = {}
-    for (op_name, _prov, _used, status) in results:
-        outcome = _infer_outcome(status)
-        prev = inference_outcome_map.get(op_name)
-        if prev is None:
-            inference_outcome_map[op_name] = outcome
-        else:
-            # priorité: SUCCESS > SUCCESS_WITH_FALLBACK > FAIL
-            rank = {"SUCCESS": 2, "SUCCESS_WITH_FALLBACK": 1, "FAIL": 0}
-            if rank[outcome] > rank[prev]:
-                inference_outcome_map[op_name] = outcome
-    
     training_status_map = None
-    if has_ort_training() and provider in ("CPUExecutionProvider", "CUDAExecutionProvider"):
-        training_artifacts_dir = os.path.join(base_output_dir, "training_artifacts")
-        _basic, _ms = load_ops(test_file)
-        all_ops = _basic + _ms
-        _, training_status_map = _run_training_for_provider(
-            provider=provider,
-            ops_to_test=all_ops,
-            models_dir=models_dir,
-            base_output_dir=base_output_dir,
-            artifacts_root=training_artifacts_dir,
-            inference_outcome_map=inference_outcome_map,  # <<< nouveau param
-        )
+    if enable_training and provider in {"CPUExecutionProvider", "CUDAExecutionProvider"}:
+        if has_ort_training():
+            inference_outcome_map = {
+                c["operator"]: {"DIRECT": "SUCCESS", "FALLBACK": "SUCCESS_WITH_FALLBACK", "MIXED": "SUCCESS_WITH_FALLBACK"}.get(c.get("placement"), "FAIL")
+                for c in cases if not c["status"].startswith("FAIL")
+            }
+            _, training_status_map = _run_training_for_provider(
+                provider=provider,
+                ops_to_test=ops_to_test,
+                models_dir=models_dir,
+                base_output_dir=base_output_dir,
+                artifacts_root=base_output_dir / "training_artifacts",
+                inference_outcome_map=inference_outcome_map,
+            )
+        else:
+            print(f"[warn] Training requested but unavailable for {provider} in this environment.")
 
-
-    # README with extra training badges if available
-    generate_readme_split(results, provider, base_output_dir, training_status_map=training_status_map, opset_version=ONNX_OPSET_VERSION)
+    generate_readme_split(
+        results, provider, base_output_dir, training_status_map=training_status_map,
+        opset_version=ONNX_OPSET_VERSION, inference_cases=cases,
+    )
 
 
 def run_all_providers_and_generate_reports(
     test_file: str = "test.txt",
     base_profiling_dir: str = "profiling",
     base_models_dir: str = "models",
+    enable_training: bool = False,
 ):
     """
     Detects available providers and runs the test suite (inference + optional training) for each.
@@ -889,6 +849,7 @@ def run_all_providers_and_generate_reports(
             test_file=test_file,
             profiling_dir=profiling_dir,
             models_dir=models_dir,
+            enable_training=enable_training,
         )
 
 # === ADD: exécution ciblée sur une liste d'EP et une liste d'opsets ===
@@ -898,6 +859,7 @@ def run_selected_providers_and_generate_reports(
     base_profiling_dir: str = "profiling",
     base_models_dir: str = "models",
     opsets: list[int] = (22,),
+    enable_training: bool = False,
 ):
     """
     Exécute la suite pour une sélection d'EP (noms ORT exacts) et pour N opsets.
@@ -927,4 +889,5 @@ def run_selected_providers_and_generate_reports(
                 test_file=test_file,
                 profiling_dir=profiling_dir,
                 models_dir=models_dir,
+                enable_training=enable_training,
             )

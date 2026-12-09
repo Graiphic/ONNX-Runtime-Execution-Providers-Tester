@@ -1,0 +1,1255 @@
+{
+  "date": "2026-12-09",
+  "platform": "Windows x86-64",
+  "python": "3.12",
+  "source_base_commit": "22c6901b0af3dd62065ea70671d9197f5d2b2395",
+  "source_sha256": {
+    "Source/classic_nodes.txt": "fb98b185eb9e7e0577862e9cf81fd98befc6db7686f5fced70c4738bcb0c4594",
+    "Source/inference.py": "38b8a7143d97e7c758b54037f0ab5a4a282061647d1c7d6ab8f638a0965813b6",
+    "Source/main.py": "e97ceef031ebf72ba4a990684c8215ab8417c95405bba85c662fcc88508bb953",
+    "Source/main_no_report.py": "fab3523e2c6fd6cd7e61471dddcd87c0607f884574e87cf3eeca813970cbde61",
+    "Source/microsoft_nodes.txt": "fb47c18583d398a2e17150389661807e00dbb750ca79cd38da80b97c857549cb",
+    "Source/ops/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Source/ops/affinegrid.py": "4aa0a3a3b2ac762e36d48578dc841e60810afb297192ad080612893ddf87559e",
+    "Source/ops/arg_ops.py": "346c68ec27cb98c738f11ed8d5747b30d45af096a99e9e7235f911ef5bcf0a5d",
+    "Source/ops/averagepool.py": "0c1e2a4425d3596e3bf85bc1a353b124078ef320d8e0ba715aad5294ccc2b26c",
+    "Source/ops/batchnorm.py": "54d2208de12e07748743b81bc6038705c3c98b69eada6edb5863e980bfa04d6a",
+    "Source/ops/bernoulli.py": "14ae547d8131e8d9b56c307c671f2817d6d2e8f6f0259c46e9cefbab4b17cdca",
+    "Source/ops/binary.py": "fe3b3df6ad1d9d9eada14ee0f4c2186bc30b47c92c06ac9c0817078d171a7639",
+    "Source/ops/bitshift.py": "a4b72e2bf250ee3e1935cab410f04b4f732298dc4b7da8362cd2c24ead247c34",
+    "Source/ops/bitwisenot.py": "138da372d3f9dcdf2e35e68d60136f4e3d7d7f632388afae79ed6796d1467db6",
+    "Source/ops/blackmanwindow.py": "9fc61364271af611a196f339ede4bebbb20fb3eb0067dd266a78892955cee824",
+    "Source/ops/cast.py": "2c9c7bdcf2b3d30992d21973de504c32af01fdd8dc00327bae023c2acb27b878",
+    "Source/ops/castlike.py": "b7d3242e8599bd5f6d8a8a62b4217359a187a4e9834f6437d9477509e7743cb2",
+    "Source/ops/centercroppad.py": "748921e2ecb00f37222fbe88ee48ab54d1804c5366ca3d6d2825cfc445243fbf",
+    "Source/ops/clip.py": "11629d86412282f08fb69c167573e9b5e7681223f4d3099cb3e3c29637fb6f8f",
+    "Source/ops/col2im.py": "9dbbe005400691f02dcdb3c06fbe9c6a5b1e6acf13b37e7bb6754d4eaefdc630",
+    "Source/ops/comparison.py": "a8fb375b46135ec0c38db9a62d73ef0ccacd093c7ff6c81448f508cb7357ec2c",
+    "Source/ops/compress.py": "5602291af2850814575cfdec5af6f4a522cc1d4ca3218e359cc5285e4da76551",
+    "Source/ops/concat.py": "58e213b3c37d74e85bc34e13b3d6fdd2b1c719c6a63a6a82c6f2d37c208e25a6",
+    "Source/ops/concatfromsequence.py": "c5f922fd94622cae42adf6d4e6b4237b70d032e2f1c3b95f49bfa706fb90ddcf",
+    "Source/ops/constant.py": "bc414a78e943913c1e19c3583c2a9ef779b505413af1d60f786d72e86863f5cb",
+    "Source/ops/constantofshape.py": "38660604f836660b39f7bcad2e2915aa8ac5aa2a37f6b97843a1a7872c90a536",
+    "Source/ops/conv.py": "bb6cc84fead68946e60ce4d254e1bc21cc3a0a22a7a0e296f8353fb0a7f8310b",
+    "Source/ops/convinteger.py": "3d4580d183e3dd0436287c1c9be3dbc6b8d1b2906184c02a186c3ab70d50a1b1",
+    "Source/ops/convtranspose.py": "ee99d47361dc319b22a0e57c17f538c6416dd05c47fa48f0f548efedc1521606",
+    "Source/ops/crop.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Source/ops/crop_and_resize.onnx": "41f70ff4515c8985a0b63d44b62ce30e13b26c058d278c12c6e892e3ef38142a",
+    "Source/ops/cumsum.py": "fad7b2bc9e6dd7a95d471b58212879606920a2b735e6c7648d98244ed3fb8de1",
+    "Source/ops/deformconv.py": "4724cbf2cb93fa23cf014f7acbb1e6de43b14291701a9190c1698071c200618e",
+    "Source/ops/depthtospace.py": "7d1bcd748b0a361711c8041b56385d7b5f58d0d121a43328cab8af424234aa62",
+    "Source/ops/dequantizelinear.py": "d70027ea8e9032630e189344a8a7569f73889cacbe28af7a2ed522271a5115ab",
+    "Source/ops/det.py": "21f277a6298b8ed6c7cef573ceb192e4565e1506fc405c580213a1ac638edbd6",
+    "Source/ops/dft.py": "7b373fc57e04d45a6abde397f7c2023ddd8763640dbbb54045f1f9a63c58105f",
+    "Source/ops/dropout.py": "d866dcebd4d15c1248aa3e803e86880a4be8aa831d1bedac52ca8d67370444ec",
+    "Source/ops/dynamicquantizelinear.py": "68f8793f3939666a6c17932976582ca3f200e9e59624de45f66e6219b75b2c6d",
+    "Source/ops/einsum.py": "c5ba5a8b22243a94f81328d9151c001b86e5f7bb8a856053d99156e881a17202",
+    "Source/ops/expand.py": "b25f18666cc44e0c40dcd61b61cb53adb29490747cecb7d81d7c11d1985f8eaf",
+    "Source/ops/eyelike.py": "c13336a0107600f09b051816a41ff9042cd752058df31f55292354bdd6c3e111",
+    "Source/ops/flatten.py": "888c2a60a8f4c0434643d3ce908282fece52a51f9c21ab7aa8a8f58cc775484e",
+    "Source/ops/gather.py": "f137309c0abb7a08134ab05ce563fdb383390032407b3f73fae4232fae6c9317",
+    "Source/ops/gather_elements.py": "997f6dbe2ede9296e9a4cae348e3c8397feb1d3046d07bfee6d4b089d3834fac",
+    "Source/ops/gathernd.py": "899f2aba70098d03cee2271a8374e5e5104a05c7d8ab4c8c8d2cac30825342a5",
+    "Source/ops/gemm.py": "8c95075e4d6cda53b08b6948e214fa548e10f4108c90ac27ecb560b63a0e574d",
+    "Source/ops/global_pool.py": "5f0b828b180738179fd6750ad36eb010d036f59b923084c728471a9baf3f6d8f",
+    "Source/ops/gridsample.py": "1902dfe9704a2d5f7bc627ba5d1f378da06c810aca1f003e45f210f847488753",
+    "Source/ops/groupnorm.py": "1686ee4f6ee06d2cc7d3a51d95465b884ba101f4f6202d5c56af51472803a253",
+    "Source/ops/gru.py": "8fa544e053f65f9619f1832dce9275c2061079c016b183632d3646824ba6c9f5",
+    "Source/ops/hammingwindow.py": "61f5d6fb2c102c9438286ac78ec8235f6dca048720ccebe823e3de6e76a05cc2",
+    "Source/ops/hannwindow.py": "23ca6d32b5581a073f6eaa6b151c4d5dd5579e800c1ff2f10196cf7d60212fab",
+    "Source/ops/if.py": "1a9a89add04bc806e54cd3e0b184d592a0e05b798dc6ff45f45ae28ca449ce5d",
+    "Source/ops/imagedecoder.py": "fbc8382d491ecfdeb990685a211af23567e0007b33f97a23b5fb28f3ae929b52",
+    "Source/ops/instancenorm.py": "c735d9e676159fe9ced732c8296415cf27544a68ad331a41d8254570eeaa741a",
+    "Source/ops/layernorm.py": "e5b5739db333a07b86500812e4cc15215be35fb705264055db5db2905e648262",
+    "Source/ops/loop.py": "4be83210d7be0992f3b3b8f326e7e16557f18465044c3ce091fcd42b7280157f",
+    "Source/ops/lpnormalization.py": "6978f9073ee91ac48723753c043478cea384b4e4fb6f74a63aab9459937563ab",
+    "Source/ops/lppool.py": "96bb0b4c673034257bccd2b3c0ecda1c5e1ca4afda60dabdae6e3a6a62a2e498",
+    "Source/ops/lpppool.py": "b7cecc401ce3d9e808ec57baf99d9f129ae7635e511fb5d26f63b0b403ca2bc9",
+    "Source/ops/lrn.py": "d775a073c6b00127be5a8652d4a3eb92d65ac338aaf40c16dcfe06ac6e974667",
+    "Source/ops/lstm.py": "df1061e2ef32fb840a475d772b0fe657cf53f1f6223707feddd5ed6c6990153e",
+    "Source/ops/matmul.py": "94b2c4a7a831ccc689b6887157a5e1d1a2e6f5074a02ff01080a3ba3c0f7035c",
+    "Source/ops/matmulinteger.py": "b440e1fa4bd6e6bdb2aed2b7d9610d403b213508fd64c4fd6a9535b824018a37",
+    "Source/ops/maxpool.py": "154af0a11e42553c47095def22f633e2f1572ca3e311bbb82b664e4aeb0a0726",
+    "Source/ops/maxroipool.py": "13774479d1cc4f5afe3e42c908cda0709f77a4afe38b744a7dfc45dafa1d3f0f",
+    "Source/ops/maxunpool.py": "ba925c964d5846341bd6c7fe17c36a3072c81f077f6997883a67393e61dd2d86",
+    "Source/ops/meanvariancenormalization.py": "1fe14411c2884806f9fa28480f1df2a4b31141239cc3f79e5f895d63db4445b4",
+    "Source/ops/melweightmatrix.py": "486930fdc19c12846fe5263c9d1c1231491a55ff9bc7d6f872250b833b5a9e07",
+    "Source/ops/microsoft_attention.py": "802169ee3629325c4afcb7df9615d8242261035710fd51df873aba3ef852462a",
+    "Source/ops/microsoft_attnlstm.py": "eb471daab0a44c54d8443de31b93abe3c33a2d94f52eafc17d1fdfd52592e734",
+    "Source/ops/microsoft_beamsearch.py": "e7eb47438789884f207bd759a1e97594ab1a2c16163459f68fcab2cf3ed4ebb4",
+    "Source/ops/microsoft_biasadd.py": "7819a6e0fcff3e0fef06dc9ae681035d8d680dd947e3324383e43efb3732e6e6",
+    "Source/ops/microsoft_biasdropout.py": "970f20c53d08a34113d1382f262ea4d0349ab4020241b19516016301f92ad913",
+    "Source/ops/microsoft_biasgelu.py": "ec4015bbc61f0505a5ec37628fbbe5dde7e2a5534ba1a3835e995885bdbb0b6a",
+    "Source/ops/microsoft_biassoftmax.py": "bad12bdf04ec315c59ce17f8d02f9da7e715e17585596ebe5b4fb2022057d01f",
+    "Source/ops/microsoft_biassplitgelu.py": "ebbe3f41242f99ee6100577f3c68e7b553fc55dc3522c483f51cb56f1f1fe642",
+    "Source/ops/microsoft_bifurcationdetector.py": "247e71b28e2f6791b5bebce68247c55c4c660ffcbab8143380977b0c1d66aa4e",
+    "Source/ops/microsoft_bitmaskbiasdropout.py": "092ab65435a3984cd5476ffb19f1411012744106a50f97a658145f91d207d703",
+    "Source/ops/microsoft_bitmaskdropout.py": "3df92e1f2bfad7fff7ebbac29240735191b0b8b4778300f75a5d35917dfbd543",
+    "Source/ops/microsoft_cdist.py": "8ba15924bd18d8137dce19f23b7572180a5c7bf8f324d5a33887db2e6e08ed76",
+    "Source/ops/microsoft_complexmul.py": "e951175933ad5bd56677ae317bf1af66aec0bf36b640049f338919bc35179821",
+    "Source/ops/microsoft_complexmulconj.py": "bb5d4f1bf0c5235ba8ad150b5fd417f1ee41406494c2ff8f3ed7c0386a00d2ae",
+    "Source/ops/microsoft_convtransposewithdynamicpads.py": "60504d2be448874b6b4534eaa3253d8e86783a637d15537e2d7da9e508373211",
+    "Source/ops/microsoft_cropandresize.py": "90b1842f3633ac92074b3382382755ecca6436119dd31f6e7824d4cb433297db",
+    "Source/ops/microsoft_decoderattention.py": "290786b6fcef8f96505d8e5ccdd55ad89eb553a9d39ece03987b91e87be04d41",
+    "Source/ops/microsoft_decodermaskedmultiheadattention.py": "38b7f2ef38c8e8522ff86c2960a29e8c0666d6dead6f25cb1200814289a4e1d4",
+    "Source/ops/microsoft_decodermaskedselfattention.py": "bccb292ae65e5c7b58a49d544c07028de447e5c41e400534e07c6d2b929799cb",
+    "Source/ops/microsoft_dequantizebfp.py": "35266d39f2eaabcbd2c7523a1164490053216f67490e6ae5f9583107ddd52137",
+    "Source/ops/microsoft_dequantizelinear.py": "21564c9d449c4b1ba18677c0f958bb35c76704682052e53ae96143a523c293a4",
+    "Source/ops/microsoft_dequantizewithorder.py": "2608426d9718e32a7ac2474ab8cf2546ea6fcee3c0e2e6e9264543948f916051",
+    "Source/ops/microsoft_dynamicquantizelstm.py": "833fbf25743f4bad5ba8f97e321a4f5ee6fee2b2984b254373a56027edc6b0f0",
+    "Source/ops/microsoft_dynamicquantizematmul.py": "eb4ae7a7edbfb0c7e01df7bc38a73e65d801a7f453ff9d435f0753c324d55c0a",
+    "Source/ops/microsoft_dynamictimewarping.py": "5e996f9d5dce0397bb7ed348045d7068c613731b0121afeb5f3ca34c5acc77b0",
+    "Source/ops/microsoft_embedlayernormalization.py": "df1bb5e6745ed0bed8aba682bfd1fb0155a05a79019ef97dbb4c6f85c26bdebf",
+    "Source/ops/microsoft_expanddims.py": "4127a05019061e16e4ae1151a8ad993fad17d8df69b8fadeeb2ab336e0c06960",
+    "Source/ops/microsoft_fastgelu.py": "d9fbd70d3f355bd1a15829e85cd937053e6ab302df688d28f2f6f102e164088d",
+    "Source/ops/microsoft_fusedconv.py": "b0824317943891ff5a4c16366cf2e48f4e03babab37a1498a7f37dfc3595cd9d",
+    "Source/ops/microsoft_fusedgemm.py": "c20a96d0ce27893d11155f855e00e5e1733f45b9671e351973ad59f84c73c699",
+    "Source/ops/microsoft_fusedmatmul.py": "983761b75c91499ab82535e525b4573f08ad14dfbbb13d27a12031a213ae4937",
+    "Source/ops/microsoft_fusedmatmulactivation.py": "5824da4007a6fc56089ac15be8b75788f6fd83e735f81517864c2c32ec498cfd",
+    "Source/ops/microsoft_gatedrelativepositionbias.py": "9062b90a8193f3ff790ff0c00192556e5eb85f2dca091e4dd5372ea6d47bffdb",
+    "Source/ops/microsoft_gatherblockquantized.py": "f048d7c511d59811f272d8430a085e1436cbd7f1951d0db4ddde1493cd15eaca",
+    "Source/ops/microsoft_gathernd.py": "2cc3f1f0c554f5a61ab6e08f7cff7e76736d971f4b4a073622958a354848aea1",
+    "Source/ops/microsoft_gelu.py": "ccfda5369ab9ae7721c874721f25fdeb65eedea1428062cd52b483e13595dacd",
+    "Source/ops/microsoft_gemmarotaryembedding.py": "1ab1082313114822423a8732899f0714bc2413cb55ae47007550e82160881d57",
+    "Source/ops/microsoft_gemmfastgelu.py": "efa18f767c8a01eddae338e2ef1ba7b85a2b6f12b0dbd58c43372e3560126535",
+    "Source/ops/microsoft_gemmfloat8.py": "b8ff348e6cee28154184c535ebe02cfe5cbf267ded7abaa26c9a8ac74e4fe5e8",
+    "Source/ops/microsoft_greedysearch.py": "0eb7b0c09e401ca76fbeddad5fb7109e474558f421b415f36ce84e0ae5c1d80d",
+    "Source/ops/microsoft_gridsample.py": "71dae1aa32bdff2d25fad1f17b2aaa0e414ecd4c5dd4ee2b9859c922507ca1e6",
+    "Source/ops/microsoft_groupnorm.py": "cec5854442bc60f07c0386da4b5e25329a11330d7b1085ae0455ff8710fc326f",
+    "Source/ops/microsoft_groupqueryattention.py": "e12c61cf690cb166acf47ac1dd7ad9c65b86fac8650a9c673a4a2058315eb929",
+    "Source/ops/microsoft_inverse.py": "0f1feec7b9fae490dd0ac8cb2e120090ef2f75cc827620ad51dbe3f4e6571545",
+    "Source/ops/microsoft_irfft.py": "f727b42a3c73f8b0ef361982e815c3d9b655aeade5c7ff5c53c00deb36f403ed",
+    "Source/ops/microsoft_longformerattention.py": "dff6f604789a9b7413b02856253a6d36b5a7f6ecb56158931e7bef550444cbf5",
+    "Source/ops/microsoft_matmulbnb4.py": "6069aed846bcdba5f833a73807a41b2e799399d880eb09990119060f3dd16bed",
+    "Source/ops/microsoft_matmulfpq4.py": "31526b6614c0f1f0ea6abba661cb6cbea38b40aa7b20607f878f1c4b5cc99cd9",
+    "Source/ops/microsoft_matmulinteger16.py": "eb3dacc1ba78671eea39b35abd99c6f8cd9f5b75243517fde656ef2473331330",
+    "Source/ops/microsoft_matmulintegertofloat.py": "b9954522c109d52ee7175773272de2cc321e9ea0f2da5a93be50922696a04402",
+    "Source/ops/microsoft_matmulnbits.py": "012beef969d2a7fe9ce2bd5e451f5db067e7b2ec742f34e922b641bbf0297e30",
+    "Source/ops/microsoft_maxpoolwithmask.py": "197e5741f9ae43b78892b41315e65f1f941c0377842c0137fa43eaf58946a178",
+    "Source/ops/microsoft_moe.py": "02d0f421edabed72edf87b2dc9b8eb4154322070907e491be582fab65dfcbea8",
+    "Source/ops/microsoft_mulinteger.py": "7c0abbd6c019f9db4d236199c52fe3a7061b87aaa0509af91db9b0c76e44336c",
+    "Source/ops/microsoft_multiheadattention.py": "4618ef900475048aaeed411c0a121605c91f70a3623b2254dedaa0453bd62fcd",
+    "Source/ops/microsoft_murmurhash3.py": "eda9eb5ddab2b8cbe88a577b2c2bf3115223a95e3a0fe1c8fe6c1cfa142e5a71",
+    "Source/ops/microsoft_ngramrepeatblock.py": "e1025fe2c63aafc426d69644b32da28c3b2a07c04558cf05875089978dcf473b",
+    "Source/ops/microsoft_nhwcconv.py": "5d3251439627e014a6c9c1008c6fc2ac1ef25b241e723d907e563899bcbc13d7",
+    "Source/ops/microsoft_nhwcfusedconv.py": "ff6427dd92b15f731c498186c3e7b6a8a20f088ea4c2c094b0d148921bddf190",
+    "Source/ops/microsoft_nhwcmaxpool.py": "5cb584b2ad3065c1cd51e98756e197df803c7b934d124a7c0d4d73dc4a1be02f",
+    "Source/ops/microsoft_packedattention.py": "7a21815f9bd6fbfe44e8cc135e238299db027cd34b2ff3e6d58830d6d0118061",
+    "Source/ops/microsoft_packedmultiheadattention.py": "46568ebe9f6f0c2e830ac2cb51a2bfbf383483d5c1f67b90225b2a8c0ff80d19",
+    "Source/ops/microsoft_pad.py": "ef2caa3cbd15c4168624645750af7d2c2751382b8c0d23951f6fb8dffcd754ae",
+    "Source/ops/microsoft_qattention.py": "70bfc712a73614ab0794c6f2411bb318f93c022811b4632655ad387b303010d9",
+    "Source/ops/microsoft_qgemm.py": "5cee9d9251495dd88570d32578de854f8dd73ed433f2c27f791d8ab18a17b1a8",
+    "Source/ops/microsoft_qlinearadd.py": "55b58d3ccb157f326eca39c701e070a837e8b1f37c2075d3222662ad21af8dc4",
+    "Source/ops/microsoft_qlinearaveragepool.py": "3e3479592007066bd7693f50ace423855193974f017071bb030cad00a3b97e01",
+    "Source/ops/microsoft_qlinearconcat.py": "0c48f3ec84f51c2a0077be14fc065c0b479c3396772836481688b22f0a2fdada",
+    "Source/ops/microsoft_qlinearconv.py": "73bb25ed6a032519a143e2d6b626bd83802da421b67bc8a9816eb513831f3ee7",
+    "Source/ops/microsoft_qlinearglobalaveragepool.py": "d3c76c33f8ba2a4fd80b8a795711da74d2872eb48fc1d858ab90fe2c5c496b28",
+    "Source/ops/microsoft_qlinearleakyrelu.py": "eb5b79af1ed14ad2f93e2f8183fde42872b189b64007dd9de5389e5edc507238",
+    "Source/ops/microsoft_qlinearmul.py": "0f79225239626962545c41a661c50d47d92d3880da84e3930fdd2c4f21abec1a",
+    "Source/ops/microsoft_qlinearreducemean.py": "eb0deaf9385d6304bcc8d733c37fd75b2510b845b894b9d4df877e1084c9a786",
+    "Source/ops/microsoft_qlinearsigmoid.py": "2d8b18c144a1a32eb58a4770c0b5f122452e5f79ed8550567e18c64fbe250627",
+    "Source/ops/microsoft_qlinearsoftmax.py": "28b868cc8e3b09e972e83d2e858898d4f015ef0183819ae542b622dd87d94252",
+    "Source/ops/microsoft_qlinearwhere.py": "508d5621b2ecc5d0d3e3ea83e93a2f01c0f6f3de40b51b78174501175963ebc7",
+    "Source/ops/microsoft_qmoe.py": "3b32af3d329261fd03abb86b4da539f0ef785d603d0b9b0635601bc2ccbbda45",
+    "Source/ops/microsoft_qorderedattention.py": "b690835cc62ea731b7e5fbb554a962dac17212ec35dc8b38e6111656579e7fb9",
+    "Source/ops/microsoft_qorderedgelu.py": "1ac42635f0072639913c941c4b2f64172f67617a057da6345f51809b537ac239",
+    "Source/ops/microsoft_qorderedlayernormalization.py": "f1fd4db4f97a27cf974c07edc9576171aa97a14c78d6586378cf5ed19f84205f",
+    "Source/ops/microsoft_qorderedlongformerattention.py": "b2008ee9372038ef09895c6342fa3b2466853ffa122ec021f0e30d1c5f128af9",
+    "Source/ops/microsoft_qorderedmatmul.py": "fb38e670e122c3289dd9f5aa3f674e42a0f452bab6f28a5a218add07879609b3",
+    "Source/ops/microsoft_quantizebfp.py": "220a0ff0f3bb52815cd5eb64e3c3b1fa3022adae5555470958ce35b60960d5c3",
+    "Source/ops/microsoft_quantizelinear.py": "55df1bb8d98d0ba64269a0745e9c7e62d1ef9f59a43d19ec35799b5f443abb93",
+    "Source/ops/microsoft_quantizewithorder.py": "156879dd02c7240de687fbaabeeeb62f23fe67e93d89650a9760689d503a8d3a",
+    "Source/ops/microsoft_quickgelu.py": "714e7b912aab5affd5b5d906601160f4fbb2b268682a492e63a3b4def2167e49",
+    "Source/ops/microsoft_range.py": "0fcb1f72030f9496ba2d99f78fbc45912e4982708d9d43cb9d0f595f1d7e8be6",
+    "Source/ops/microsoft_reducesuminteger.py": "19d83e58227fa1b94198afdcf832a9a49e4e5307c092f5da233b6df5e08e5555",
+    "Source/ops/microsoft_relativepositionbias.py": "064b7de9ffeee7910c4d86bcda9539e1b0b9ac7f52d533c2628b3bec7ed12e47",
+    "Source/ops/microsoft_removepadding.py": "029237033098ca673468d88f67a695154903ab378218208cab30ab28c9e7b04b",
+    "Source/ops/microsoft_restorepadding.py": "611b0b57a2773f1814a2d05b9823b21bddd292e5954e10d760231e92c7be4a2a",
+    "Source/ops/microsoft_rfft.py": "4ef0ae8a4faa717e648b89dc556821c247e0294eb3520ef61d1f667c699063f3",
+    "Source/ops/microsoft_rotaryembedding.py": "daba5cef0a2925acaead97c871f04d3eb0fe10cd32d33f4718cf664e8e635e1d",
+    "Source/ops/microsoft_sampleop.py": "942b2902644d78c0587880a6154433fc1e02bb1f628d46c4a26e70e976be4154",
+    "Source/ops/microsoft_sampling.py": "3cef7c6f32c746ef7ac500df971753c1a6375d8130fa8eb87c226f468f544daf",
+    "Source/ops/microsoft_skipgroupnorm.py": "da46aa013df1c8da8f6a06cb5903ee66e3a18a156254ad14d7eab1772a755f8a",
+    "Source/ops/microsoft_skiplayernormalization.py": "79ae34156b88af3767890ba8624fbe174e816727651a7894bd6200e0db21bb77",
+    "Source/ops/microsoft_skipsimplifiedlayernormalization.py": "6bc190a1bcfc60a2570ba953f9a18a3d88c2a3c9e35883eeb909a1e506590158",
+    "Source/ops/microsoft_snpe.py": "9fe4dcdc3c7a535c5cbbeb20b3623402f705c607b8f8abf8eae7d355241cc760",
+    "Source/ops/microsoft_sparseattention.py": "cd8603a2d8d1d0ff72aca6cf32cb2b6b5ca5529ff8a923f2a77be3cddc04bee1",
+    "Source/ops/microsoft_sparsetodensematmul.py": "0d06b9a20bb84892748a9ea9fdb069c1333760bc3f9b3166552c459497c72c72",
+    "Source/ops/microsoft_tokenizer.py": "8016077354ec9300af4530e2748273f3a3533b261dc9ea6edceec864c9779052",
+    "Source/ops/microsoft_torchembedding.py": "7aa3e7fa849604cd2eb3259904db2c511d295788ef165f6e174c5523d089e77b",
+    "Source/ops/microsoft_transposematmul.py": "d1e554f0637221eb9eeed27296bc79df2da9daa035e3b8bb4ff277090dffd082",
+    "Source/ops/microsoft_trilu.py": "81b1ced315f5c7c8efdcd27fd3c6ef4fbd75fe29a86eccf1d5728c5fc4775c0e",
+    "Source/ops/microsoft_unfoldtensor.py": "2d2a8d7080f3ecb5b70198221d44222587aed036fc3f4dbc976b8d672eb31817",
+    "Source/ops/microsoft_unique.py": "5cdab1c5778dec70fe012747720c2ede0290c6273c06c3944f723d4a584c5a7d",
+    "Source/ops/microsoft_whisperbeamsearch.py": "11cecbed810978ed81830550b5d04e58699f41b4c5e00a8553ad8cb847b71301",
+    "Source/ops/microsoft_wordconvembedding.py": "f79a8536442336d2e0d7ba84e8b10a2801c3dd99e169ace453ca4abddbb1d2e2",
+    "Source/ops/mod.py": "3425d785df81656d79b7a30353203377ae02dc6e80394d747d9547432995a58c",
+    "Source/ops/multinomial.py": "bbb1e48eaf21816b75334b61daa4cfb6cc4470f9561424ee51492c5802995fe8",
+    "Source/ops/nary_elementwise.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Source/ops/negativeloglikelihoodloss.py": "1b7774d70f7a25b969afe39f278b4ebf2fd79bf8463dbcfa23f8d250fa02a4f1",
+    "Source/ops/nonmaxsuppression.py": "b6b3c20f9c5c0d7eb1e6db386c521c01e4bf809f6a0a377d0915811433c9fa3e",
+    "Source/ops/nonzero.py": "bd26d1a177ac81db0b41347f86fd95ccf8e2f0326988817567931a03df042d38",
+    "Source/ops/onehot.py": "f7a7375142495c13ad5688775e5003bea9ada7d8d94673a9584bc88508a9213c",
+    "Source/ops/optional.py": "052ab1a1045a8e5cfc26dc5bb799d81abe27f7daaf232d2052feaf74e68b823a",
+    "Source/ops/optionalgetelement.py": "20baf53644087570fa3956676b8028e9fdb0d925e8f2a62136a0d9010c30a559",
+    "Source/ops/optionalhaselement.py": "8755b9200926573e7fbaa3d38d93bb85c3f83b75edc90fdd9b556ee52478006f",
+    "Source/ops/pad.py": "1e0a76ff4f815983b26cde663b4e6fb44c29f66699b87ed31dacff7bd15be489",
+    "Source/ops/prelu.py": "17a3e817abac8a7161c83eb3898be90b4e521c4fa4eddcabcc527ae894aebbd2",
+    "Source/ops/qlinearconv.py": "875729ced4bcec48896b04cb8a83443cb4d2509eec43abf1df814b0af3a96dad",
+    "Source/ops/qlinearmatmul.py": "a4b26d3bf11be8d139309c9bb69072cddcbbb0284e979d0621624af5aceb0870",
+    "Source/ops/quantizelinear.py": "62fc4f442bced1ee6af38ccef813e3bacae1324f0d235fadc6eda4cf8ad484e4",
+    "Source/ops/randomnormal.py": "2ef1f37a32c174463e4c727be54e859e585bdd3550db1a8fbfd506f0c7413420",
+    "Source/ops/randomnormallike.py": "695f998394fec3d51e5ab133d60c72fa9937717a91da11513d802c266b6b96ce",
+    "Source/ops/randomuniform.py": "39f3eaa8671c746283e87dc312002a06b7958e9c6b01f42e54b2b486d550d102",
+    "Source/ops/randomuniformlike.py": "e93725f0ac883efab7af2369e1eb4608d98de7aa87295a5bf39f57dadd406ba6",
+    "Source/ops/range.py": "acb9a7293265e132a65e6334f885f5d3edb625e40087b2fd7632af77009fe056",
+    "Source/ops/reduction.py": "3838321daf51b32d66858798a0ad51523301c30f1433671cb86f16883c4d0e8a",
+    "Source/ops/regexfullmatch.py": "d747fe32bda3b508e3c4fe2abc88d01ebf769bc1bbceb6ff3c69859018002ff9",
+    "Source/ops/reshape.py": "ec87ec062cfb05574b492556d7682c53796a6d6df366fa199ea03e78ff611a4e",
+    "Source/ops/resize.py": "d805bb73cf5e5d8e2a87d2db7001421e2a3333d5ba323af673dcea5cb418cc7f",
+    "Source/ops/reversesequence.py": "65902ab642f1bf1923d7b2378dc73a616cbe4d782d1528932a7f29f0e183c198",
+    "Source/ops/rnn.py": "4d89d30a7ec0a73a07c1467f8f8507792e9773e2bbd79a4b60210f4095513681",
+    "Source/ops/roialign.py": "3c782665b2d4cf4dced9f5dcdd9ade3e0d871f08ad61dcb315f507035fa49100",
+    "Source/ops/scan.py": "dff1d1fdd7392a58409061684252d1621f203f605457d0fc80c8e3a4f5310ce1",
+    "Source/ops/scatter.py": "4dccb3f71c19f8711daf5fb8fdaf850545def9db31273504fa86542720e667a5",
+    "Source/ops/scatter_elements.py": "3609593ce3bc7f985c94410815710673e335c754acc690c830a01a84dd0293d0",
+    "Source/ops/scatternd.py": "2ac748d8ac3071bd071a9305ce264da5644d7852f2dd1636b1cb4f31b2b14c2f",
+    "Source/ops/sequenceat.py": "8eae73085dc78107b749c0541331120d5d425c624a7498bbcbf3f0d82899c85b",
+    "Source/ops/sequenceconstruct.py": "5abb6f172b333a73eb997d6fa41247317cce590ab7a22055b4925cb07e5e36b0",
+    "Source/ops/sequenceempty.py": "030abd2f4431b0b78a1a14c4953c498fbab5747ff147c6853f271714865b2427",
+    "Source/ops/sequenceerase.py": "0e424074b43bd91ce9a6fe6c09d1d1a71553f12a8641c676074b9a5518cfbf8f",
+    "Source/ops/sequenceinsert.py": "37e212c2c864892c596b843168d65944e00601d9a2542c9573fcf0adbd7bbf07",
+    "Source/ops/sequencelength.py": "46efd233412cebaacef6474b9670c9dab1d751519a202ee74ae61524f0e37f09",
+    "Source/ops/sequencemap.py": "2a92179087bebf99f0148fcd13b835724c8028f64627893fe3a721e8b2031338",
+    "Source/ops/shape.py": "e6814eb88e96982c7e48716b84422c9171fe80273a198dabc85fd2260fd5207b",
+    "Source/ops/size.py": "8571205aff43cb16726487041e46d099009aefadd45828fcec7a92d3d670cf43",
+    "Source/ops/slice.py": "afa5cafbbe8e1400ea2c26b475c905396f8e1cd65b172cd635f00a2d078f0237",
+    "Source/ops/softmaxcrossentropyloss.py": "1646dab19dba5baa9fe024002914ce5b7da790f731862a7bd7b93dd66f520769",
+    "Source/ops/spacetodepth.py": "df19fc7dfc3132b462e453b532a504f0620315f9507803e5e747a32162b461ba",
+    "Source/ops/sparse_attention_demo.onnx": "00e1fc48c4f06d3c422d9c25bfb12e2a5b6071b51d133caaf8261f2b5f278dd4",
+    "Source/ops/sparse_attention_fixed.onnx": "00e1fc48c4f06d3c422d9c25bfb12e2a5b6071b51d133caaf8261f2b5f278dd4",
+    "Source/ops/sparse_attention_init.onnx": "60b39e161cfbb02707f825e677af3f81ac1c5b83b6276da58a8f14e6ba3424aa",
+    "Source/ops/sparse_attention_io_binding.onnx": "7740a7e8b7bbe57135efabaf5d560ff2601e3035cf8f91a30121484e3b7d7b47",
+    "Source/ops/sparse_to_dense.onnx": "7ad8836d49b8c36b6aaf479b5cda890cdf9f654a46c5d9fd6c9aa0e90af296a8",
+    "Source/ops/split.py": "132e2bbb75f0045ec66d83786dc499f04d13284b423c7360b194de0608dad18a",
+    "Source/ops/splittosequence.py": "e7f1a25d8d71770a8be1df6100e8f3ba45387372c137674a017f074a2010e88f",
+    "Source/ops/squeeze_unsqueeze.py": "c80c33508ee7fd66ed2618df33ac91bb05276b86e7c1752b3147fe0de227b2a5",
+    "Source/ops/stft.py": "25ff689b15186cce99c73edc0c3e06fcb71b26e177900f82d24f8e65be5211f5",
+    "Source/ops/stringconcat.py": "9d68ec72e9e8b403203c30538367990bd81f9bd14c1280c3bcc43fce91f5661e",
+    "Source/ops/stringnormalizer.py": "d3859c099f6a7f1d1f6e401b46dd84d0f9d14848b6d7af96055325c0f7b0f0bc",
+    "Source/ops/stringsplit.py": "d56a0f9a86425c70e8ee0e67ea44d30e2e5eeeece61fd3653c3d586fb5aee339",
+    "Source/ops/tfidfvectorizer.py": "256d042f3597d4a4bc37718b0b4d61209269082aecc0d7c89ec304896343bb81",
+    "Source/ops/tile.py": "595e4d632377b13b7978c37abdc06146bcd85c81d177a47f4160f08414967bf4",
+    "Source/ops/topk.py": "4d05219bcbad855a4c4c6dfeec4cda2a894d81cb403a1a98438ed757ca356dbf",
+    "Source/ops/transpose.py": "a1ca403cf75df431d37bedbd2d9b6bf17dec0bccca1bf1ebfd6fe0ce7fef8701",
+    "Source/ops/trilu.py": "45eb1d02e89867165fd65a3c63ec09c2698463a0ea7acfa4f6684402fc8003b0",
+    "Source/ops/unary_bool.py": "3f27ca8e637a5901159125b1c4ed0457ea4ed49aaefdb7e002a8a28f1caf66f5",
+    "Source/ops/unique.py": "046551f4f4dcf4196b005278e4916a4b0c94408726e24b8127575b14589cb20a",
+    "Source/ops/upsample.py": "8e98daea1700a6ad02226091ebcc8dc416e3ae127781137cb493a7d1f17b72bf",
+    "Source/ops/variadic_elementwise.py": "3a6a5d238008b3070993f35e6811e1fec00f9087639d8fe9a9abfc5bedab174c",
+    "Source/ops/where.py": "9aa078fbba42bfe3b134beb2279cfb8194571a4bfa1eb6a232b07e347c46e6cc",
+    "Source/report.py": "cf10a6734d71744ba8c025b8f93f5ff838f7bbe8ae051aaf5a9c71bb1dbd9d69",
+    "Source/skip_nodes.json": "96e8723efffc30cf25d810fa65efa611aa05a60f671f4d3a43e333ea244e1285",
+    "Source/test.txt": "b12f174768ebfe0664ed0150d999f467045320b1ef3671fdde2447b4da0c62e8",
+    "Source/tests/test_inference.py": "ca3c2063c30b345de7f348671942764766d27db0327f500bc7ecd9c051d76e79",
+    "Source/tiny_gpt2_sampling.onnx": "10ae14d9be837f618183e67ee012ece0e7f761b4ec4579490404cfb8b28d4fdf",
+    "Source/untested_nodes.json": "d148f8857c096920aeba3ed80789be9a39ff7ba9de10f3b00b9756ce8c1ff597",
+    "Source/utils.py": "4478589bfd5377d7c65381f7d094974c587634c3146a72bf2811c2543aca79ec"
+  },
+  "gpu": "NVIDIA GeForce RTX 2070, 610.88, 7.5",
+  "tensorrt_runtime": "tensorrt-cu13-libs==10.13.3.9 (NVIDIA index, standard plugins registered before ORT)",
+  "openvino_runtime": "openvino==2025.4.1 (OpenVINO legacy execution provider, CPU device)",
+  "runs": [
+    {
+      "environment": "cpu",
+      "provider": "CPUExecutionProvider",
+      "opset": 29,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 28
+    },
+    {
+      "environment": "cpu",
+      "provider": "CPUExecutionProvider",
+      "opset": 28,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 203,
+        "completed_execution": 174,
+        "direct_validated": 157,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 13,
+        "unknown_with_validated_output_and_ep_only_profile": 11,
+        "direct_unverified": 4,
+        "validation": {
+          "PASS": 170,
+          "NOT_REACHED": 29,
+          "UNVERIFIED": 4
+        },
+        "fixtures_with_invalid_input_count": [
+          "Attention",
+          "RMSNormalization",
+          "RotaryEmbedding"
+        ],
+        "outcomes": {
+          "SUCCESS": 157,
+          "FAIL": 19,
+          "NOT TESTED": 10,
+          "UNKNOWN": 13,
+          "UNVERIFIED": 4
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 58,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 58,
+        "validation": {
+          "UNVERIFIED": 58,
+          "NOT_REACHED": 49
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 58,
+          "FAIL": 41,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "cpu",
+      "provider": "CPUExecutionProvider",
+      "opset": 22,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 179,
+        "direct_validated": 162,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 11,
+        "unknown_with_validated_output_and_ep_only_profile": 9,
+        "direct_unverified": 4,
+        "validation": {
+          "PASS": 173,
+          "NOT_REACHED": 17,
+          "UNVERIFIED": 4,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 162,
+          "NOT TESTED": 6,
+          "FAIL": 13,
+          "UNKNOWN": 11,
+          "UNVERIFIED": 4
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 58,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 58,
+        "validation": {
+          "UNVERIFIED": 58,
+          "NOT_REACHED": 49
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 58,
+          "FAIL": 41,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "cpu",
+      "provider": "CPUExecutionProvider",
+      "opset": 20,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 186,
+        "direct_validated": 162,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 11,
+        "unknown_with_validated_output_and_ep_only_profile": 8,
+        "direct_unverified": 11,
+        "validation": {
+          "PASS": 172,
+          "NOT_REACHED": 10,
+          "UNVERIFIED": 12,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 162,
+          "NOT TESTED": 7,
+          "UNKNOWN": 11,
+          "FAIL": 5,
+          "UNVERIFIED": 11
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 58,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 58,
+        "validation": {
+          "UNVERIFIED": 58,
+          "NOT_REACHED": 49
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 58,
+          "FAIL": 41,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "cuda",
+      "provider": "CUDAExecutionProvider",
+      "opset": 29,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 28
+    },
+    {
+      "environment": "cuda",
+      "provider": "CUDAExecutionProvider",
+      "opset": 28,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 203,
+        "completed_execution": 180,
+        "direct_validated": 121,
+        "fallback_validated": 38,
+        "mixed_validated": 0,
+        "unknown_attribution": 13,
+        "unknown_with_validated_output_and_ep_only_profile": 7,
+        "direct_unverified": 5,
+        "validation": {
+          "PASS": 171,
+          "NOT_REACHED": 23,
+          "UNVERIFIED": 9
+        },
+        "fixtures_with_invalid_input_count": [
+          "Attention",
+          "RMSNormalization",
+          "RotaryEmbedding"
+        ],
+        "outcomes": {
+          "SUCCESS": 121,
+          "SUCCESS WITH FALLBACK": 38,
+          "FAIL": 13,
+          "UNKNOWN": 13,
+          "NOT TESTED": 10,
+          "UNVERIFIED": 8
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 79,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 47,
+        "validation": {
+          "UNVERIFIED": 79,
+          "NOT_REACHED": 28
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 79,
+          "FAIL": 20,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "cuda",
+      "provider": "CUDAExecutionProvider",
+      "opset": 22,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 185,
+        "direct_validated": 125,
+        "fallback_validated": 39,
+        "mixed_validated": 0,
+        "unknown_attribution": 11,
+        "unknown_with_validated_output_and_ep_only_profile": 5,
+        "direct_unverified": 5,
+        "validation": {
+          "PASS": 174,
+          "NOT_REACHED": 11,
+          "UNVERIFIED": 9,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 125,
+          "SUCCESS WITH FALLBACK": 39,
+          "NOT TESTED": 6,
+          "UNKNOWN": 11,
+          "FAIL": 7,
+          "UNVERIFIED": 8
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 79,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 47,
+        "validation": {
+          "UNVERIFIED": 79,
+          "NOT_REACHED": 28
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 79,
+          "FAIL": 20,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "cuda",
+      "provider": "CUDAExecutionProvider",
+      "opset": 20,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 186,
+        "direct_validated": 130,
+        "fallback_validated": 33,
+        "mixed_validated": 0,
+        "unknown_attribution": 10,
+        "unknown_with_validated_output_and_ep_only_profile": 5,
+        "direct_unverified": 6,
+        "validation": {
+          "PASS": 172,
+          "NOT_REACHED": 10,
+          "UNVERIFIED": 12,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 130,
+          "SUCCESS WITH FALLBACK": 33,
+          "NOT TESTED": 7,
+          "UNKNOWN": 10,
+          "FAIL": 5,
+          "UNVERIFIED": 11
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 79,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 47,
+        "validation": {
+          "UNVERIFIED": 79,
+          "NOT_REACHED": 28
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 79,
+          "FAIL": 20,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "trt",
+      "provider": "TensorrtExecutionProvider",
+      "opset": 29,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 28
+    },
+    {
+      "environment": "trt",
+      "provider": "TensorrtExecutionProvider",
+      "opset": 28,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 203,
+        "completed_execution": 178,
+        "direct_validated": 0,
+        "fallback_validated": 39,
+        "mixed_validated": 0,
+        "unknown_attribution": 135,
+        "unknown_with_validated_output_and_ep_only_profile": 125,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 167,
+          "NOT_REACHED": 25,
+          "UNVERIFIED": 10,
+          "MISMATCH": 1
+        },
+        "fixtures_with_invalid_input_count": [
+          "Attention",
+          "RMSNormalization",
+          "RotaryEmbedding"
+        ],
+        "outcomes": {
+          "UNKNOWN": 135,
+          "SUCCESS WITH FALLBACK": 39,
+          "FAIL": 16,
+          "NOT TESTED": 10,
+          "UNVERIFIED": 3
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 78,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 6,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 78,
+          "NOT_REACHED": 29
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 72,
+          "FAIL": 20,
+          "SKIPPED": 1,
+          "NOT TESTED": 8,
+          "UNKNOWN": 6
+        }
+      }
+    },
+    {
+      "environment": "trt",
+      "provider": "TensorrtExecutionProvider",
+      "opset": 22,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 184,
+        "direct_validated": 0,
+        "fallback_validated": 43,
+        "mixed_validated": 0,
+        "unknown_attribution": 135,
+        "unknown_with_validated_output_and_ep_only_profile": 125,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 171,
+          "NOT_REACHED": 12,
+          "UNVERIFIED": 10,
+          "MISMATCH": 3
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 135,
+          "SUCCESS WITH FALLBACK": 43,
+          "NOT TESTED": 6,
+          "FAIL": 9,
+          "UNVERIFIED": 3
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 78,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 6,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 78,
+          "NOT_REACHED": 29
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 72,
+          "FAIL": 20,
+          "SKIPPED": 1,
+          "NOT TESTED": 8,
+          "UNKNOWN": 6
+        }
+      }
+    },
+    {
+      "environment": "trt",
+      "provider": "TensorrtExecutionProvider",
+      "opset": 20,
+      "onnxruntime": "1.32.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 184,
+        "direct_validated": 0,
+        "fallback_validated": 42,
+        "mixed_validated": 0,
+        "unknown_attribution": 134,
+        "unknown_with_validated_output_and_ep_only_profile": 124,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 169,
+          "NOT_REACHED": 12,
+          "UNVERIFIED": 12,
+          "MISMATCH": 3
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 134,
+          "SUCCESS WITH FALLBACK": 42,
+          "NOT TESTED": 7,
+          "FAIL": 8,
+          "UNVERIFIED": 5
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 78,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 6,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 78,
+          "NOT_REACHED": 29
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 72,
+          "FAIL": 20,
+          "SKIPPED": 1,
+          "NOT TESTED": 8,
+          "UNKNOWN": 6
+        }
+      }
+    },
+    {
+      "environment": "dml",
+      "provider": "DmlExecutionProvider",
+      "opset": 29,
+      "onnxruntime": "1.24.4",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 25
+    },
+    {
+      "environment": "dml",
+      "provider": "DmlExecutionProvider",
+      "opset": 28,
+      "onnxruntime": "1.24.4",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 25
+    },
+    {
+      "environment": "dml",
+      "provider": "DmlExecutionProvider",
+      "opset": 22,
+      "onnxruntime": "1.24.4",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 177,
+        "direct_validated": 108,
+        "fallback_validated": 52,
+        "mixed_validated": 2,
+        "unknown_attribution": 9,
+        "unknown_with_validated_output_and_ep_only_profile": 2,
+        "direct_unverified": 2,
+        "validation": {
+          "PASS": 171,
+          "NOT_REACHED": 19,
+          "UNVERIFIED": 4,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 108,
+          "SUCCESS WITH FALLBACK": 52,
+          "NOT TESTED": 6,
+          "FAIL": 15,
+          "UNKNOWN": 9,
+          "UNVERIFIED": 4,
+          "MIXED": 2
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 61,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 27,
+        "validation": {
+          "UNVERIFIED": 61,
+          "NOT_REACHED": 46
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 61,
+          "FAIL": 37,
+          "NOT TESTED": 8,
+          "SKIPPED": 1
+        }
+      }
+    },
+    {
+      "environment": "dml",
+      "provider": "DmlExecutionProvider",
+      "opset": 20,
+      "onnxruntime": "1.24.4",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 185,
+        "direct_validated": 140,
+        "fallback_validated": 21,
+        "mixed_validated": 2,
+        "unknown_attribution": 9,
+        "unknown_with_validated_output_and_ep_only_profile": 4,
+        "direct_unverified": 4,
+        "validation": {
+          "PASS": 171,
+          "NOT_REACHED": 11,
+          "UNVERIFIED": 12,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "SUCCESS": 140,
+          "SUCCESS WITH FALLBACK": 21,
+          "NOT TESTED": 7,
+          "UNKNOWN": 9,
+          "FAIL": 6,
+          "UNVERIFIED": 11,
+          "MIXED": 2
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 61,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 27,
+        "validation": {
+          "UNVERIFIED": 61,
+          "NOT_REACHED": 46
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 61,
+          "FAIL": 37,
+          "NOT TESTED": 8,
+          "SKIPPED": 1
+        }
+      }
+    },
+    {
+      "environment": "dml",
+      "provider": "DmlExecutionProvider",
+      "opset": 25,
+      "onnxruntime": "1.24.4",
+      "onnx": "1.23.2",
+      "numpy": "2.5.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 198,
+        "completed_execution": 177,
+        "direct_validated": 94,
+        "fallback_validated": 65,
+        "mixed_validated": 2,
+        "unknown_attribution": 10,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 2,
+        "validation": {
+          "PASS": 171,
+          "NOT_REACHED": 21,
+          "UNVERIFIED": 4,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [
+          "Attention",
+          "RMSNormalization",
+          "RotaryEmbedding"
+        ],
+        "outcomes": {
+          "SUCCESS": 94,
+          "SUCCESS WITH FALLBACK": 65,
+          "FAIL": 18,
+          "UNKNOWN": 10,
+          "UNVERIFIED": 4,
+          "MIXED": 2,
+          "NOT TESTED": 5
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 62,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 0,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 27,
+        "validation": {
+          "UNVERIFIED": 62,
+          "NOT_REACHED": 45
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNVERIFIED": 62,
+          "FAIL": 36,
+          "NOT TESTED": 8,
+          "SKIPPED": 1
+        }
+      }
+    },
+    {
+      "environment": "ov",
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 29,
+      "onnxruntime": "1.24.1",
+      "onnx": "1.23.2",
+      "numpy": "2.3.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 25
+    },
+    {
+      "environment": "ov",
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 28,
+      "onnxruntime": "1.24.1",
+      "onnx": "1.23.2",
+      "numpy": "2.3.5",
+      "status": "blocked_opset",
+      "reported_max_opset": 25
+    },
+    {
+      "environment": "ov",
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 22,
+      "onnxruntime": "1.24.1",
+      "onnx": "1.23.2",
+      "numpy": "2.3.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 176,
+        "direct_validated": 0,
+        "fallback_validated": 49,
+        "mixed_validated": 1,
+        "unknown_attribution": 120,
+        "unknown_with_validated_output_and_ep_only_profile": 113,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 168,
+          "NOT_REACHED": 20,
+          "UNVERIFIED": 6,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 120,
+          "SUCCESS WITH FALLBACK": 49,
+          "NOT TESTED": 6,
+          "FAIL": 16,
+          "UNVERIFIED": 4,
+          "MIXED": 1
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 55,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 13,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 55,
+          "NOT_REACHED": 52
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 13,
+          "FAIL": 44,
+          "UNVERIFIED": 42,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "ov",
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 20,
+      "onnxruntime": "1.24.1",
+      "onnx": "1.23.2",
+      "numpy": "2.3.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 196,
+        "completed_execution": 182,
+        "direct_validated": 0,
+        "fallback_validated": 50,
+        "mixed_validated": 1,
+        "unknown_attribution": 119,
+        "unknown_with_validated_output_and_ep_only_profile": 111,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 167,
+          "NOT_REACHED": 14,
+          "UNVERIFIED": 13,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 119,
+          "SUCCESS WITH FALLBACK": 50,
+          "NOT TESTED": 7,
+          "FAIL": 9,
+          "UNVERIFIED": 10,
+          "MIXED": 1
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 55,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 13,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 55,
+          "NOT_REACHED": 52
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 13,
+          "FAIL": 44,
+          "UNVERIFIED": 42,
+          "NOT TESTED": 8
+        }
+      }
+    },
+    {
+      "environment": "ov",
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 25,
+      "onnxruntime": "1.24.1",
+      "onnx": "1.23.2",
+      "numpy": "2.3.5",
+      "status": "complete",
+      "standard_onnx": {
+        "listed": 198,
+        "completed_execution": 176,
+        "direct_validated": 0,
+        "fallback_validated": 49,
+        "mixed_validated": 1,
+        "unknown_attribution": 120,
+        "unknown_with_validated_output_and_ep_only_profile": 113,
+        "direct_unverified": 0,
+        "validation": {
+          "PASS": 168,
+          "NOT_REACHED": 22,
+          "UNVERIFIED": 6,
+          "MISMATCH": 2
+        },
+        "fixtures_with_invalid_input_count": [
+          "Attention",
+          "RMSNormalization",
+          "RotaryEmbedding"
+        ],
+        "outcomes": {
+          "UNKNOWN": 120,
+          "SUCCESS WITH FALLBACK": 49,
+          "FAIL": 19,
+          "UNVERIFIED": 4,
+          "NOT TESTED": 5,
+          "MIXED": 1
+        }
+      },
+      "microsoft_contrib": {
+        "listed": 107,
+        "completed_execution": 55,
+        "direct_validated": 0,
+        "fallback_validated": 0,
+        "mixed_validated": 0,
+        "unknown_attribution": 13,
+        "unknown_with_validated_output_and_ep_only_profile": 0,
+        "direct_unverified": 0,
+        "validation": {
+          "UNVERIFIED": 55,
+          "NOT_REACHED": 52
+        },
+        "fixtures_with_invalid_input_count": [],
+        "outcomes": {
+          "UNKNOWN": 13,
+          "FAIL": 44,
+          "UNVERIFIED": 42,
+          "NOT TESTED": 8
+        }
+      }
+    }
+  ],
+  "onnx_backend_controls": {
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "results": [
+      {
+        "fixture": "test_attention_4d",
+        "operator": "Attention",
+        "provider": "CPUExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 23,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "status": "PASS"
+      },
+      {
+        "fixture": "test_attention_4d",
+        "operator": "Attention",
+        "provider": "CUDAExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 23,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CUDAExecutionProvider"
+        ],
+        "status": "PASS"
+      },
+      {
+        "fixture": "test_rms_normalization_default_axis",
+        "operator": "RMSNormalization",
+        "provider": "CPUExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 28,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "status": "PASS"
+      },
+      {
+        "fixture": "test_rms_normalization_default_axis",
+        "operator": "RMSNormalization",
+        "provider": "CUDAExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 28,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CUDAExecutionProvider"
+        ],
+        "status": "PASS"
+      },
+      {
+        "fixture": "test_rotary_embedding",
+        "operator": "RotaryEmbedding",
+        "provider": "CPUExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 28,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "status": "PASS"
+      },
+      {
+        "fixture": "test_rotary_embedding",
+        "operator": "RotaryEmbedding",
+        "provider": "CUDAExecutionProvider",
+        "original_fixture_opset": 23,
+        "tested_model_opset": 28,
+        "schema_since_version": 23,
+        "placement": "DIRECT",
+        "providers": [
+          "CUDAExecutionProvider"
+        ],
+        "status": "PASS"
+      }
+    ]
+  }
+}

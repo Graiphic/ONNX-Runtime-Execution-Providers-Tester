@@ -9,14 +9,12 @@ def dequantizelinear_model_builder(op_type, cfg=None):
     x = onnx.helper.make_tensor_value_info("x", TensorProto.UINT8, [2, 3])
     x_scale = onnx.helper.make_tensor_value_info("x_scale", TensorProto.FLOAT, [])
     x_zp = onnx.helper.make_tensor_value_info("x_zero_point", TensorProto.UINT8, [])
-    y = onnx.helper.make_tensor_value_info("y", TensorProto.FLOAT, None)
+    y = onnx.helper.make_tensor_value_info("y", TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "DequantizeLinear",
         inputs=["x", "x_scale", "x_zero_point"],
         outputs=["y"],
-        axis=1,
-        block_size=0  # non utilisé ici (per-tensor)
     )
 
     graph = onnx.helper.make_graph(

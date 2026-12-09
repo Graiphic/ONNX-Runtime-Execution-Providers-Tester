@@ -1,0 +1,314 @@
+# Typed Inference Results — `OpenVINOExecutionProvider`
+
+[Original inference report](README.md) · [Typed campaign](../../TYPED_RESULTS.md) · [Per-fixture evidence](typed-results.jsonl) · [Declared type inventory](../typed-inventory.json)
+
+**Model opset 25** · **ONNX Runtime 1.24.1** · **2,668 fixture outcomes**
+
+The report includes **8 rechecked outcomes**. [Recheck methodology and transitions](../../audit/TYPED_RECHECKS.md).
+
+## Test Methodology
+
+Profiling tracks target operator placement. A direct, mixed, fallback or unknown-placement badge requires an output validated against a reference. `UNVERIFIED` means the fixture returned outputs without a usable reference. The records include the exact schema type parameters exercised in each fixture.
+
+## Standard ONNX Operators by Schema Type
+
+| Schema type | Declared | With fixture | Returned outputs | Direct and validated | Fallback and validated | Mixed and validated | Validated, attribution unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `tensor(float16)` | 171 | 171 | 152 | 0 | 40 | 1 | 100 |
+| `tensor(bfloat16)` | 157 | 157 | 25 | 0 | 22 | 1 | 2 |
+| `optional(seq(tensor(bfloat16)))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(seq(tensor(bool)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(complex128)))` | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| `optional(seq(tensor(complex64)))` | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| `optional(seq(tensor(double)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(float)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(float16)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(int16)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(int32)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(int64)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(int8)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(string)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(uint16)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(uint32)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(uint64)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(seq(tensor(uint8)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(bfloat16))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(bool))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(complex128))` | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(complex64))` | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(double))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(float))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(float16))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(float4e2m1))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(float8e4m3fn))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(float8e4m3fnuz))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(float8e5m2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(float8e5m2fnuz))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(float8e8m0))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(int16))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(int2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(int32))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(int4))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(int64))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(int8))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(string))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(uint16))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(uint2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(uint32))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(uint4))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `optional(tensor(uint64))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `optional(tensor(uint8))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
+| `seq(tensor(bfloat16))` | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(bool))` | 15 | 15 | 14 | 0 | 13 | 1 | 0 |
+| `seq(tensor(complex128))` | 15 | 15 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(complex64))` | 15 | 15 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(double))` | 15 | 15 | 15 | 0 | 13 | 1 | 1 |
+| `seq(tensor(float))` | 15 | 15 | 15 | 0 | 13 | 1 | 1 |
+| `seq(tensor(float16))` | 15 | 15 | 14 | 0 | 13 | 1 | 0 |
+| `seq(tensor(float4e2m1))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(float8e4m3fn))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(float8e4m3fnuz))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(float8e5m2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(float8e5m2fnuz))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(float8e8m0))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(int16))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
+| `seq(tensor(int2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(int32))` | 15 | 15 | 14 | 0 | 13 | 1 | 0 |
+| `seq(tensor(int4))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(int64))` | 15 | 15 | 14 | 0 | 13 | 1 | 0 |
+| `seq(tensor(int8))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
+| `seq(tensor(string))` | 15 | 15 | 15 | 0 | 13 | 1 | 1 |
+| `seq(tensor(uint16))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
+| `seq(tensor(uint2))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(uint32))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
+| `seq(tensor(uint4))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `seq(tensor(uint64))` | 15 | 15 | 14 | 0 | 12 | 1 | 1 |
+| `seq(tensor(uint8))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
+| `tensor(bool)` | 69 | 69 | 58 | 0 | 30 | 2 | 32 |
+| `tensor(complex128)` | 48 | 48 | 0 | 0 | 0 | 0 | 0 |
+| `tensor(complex64)` | 48 | 48 | 0 | 0 | 0 | 0 | 0 |
+| `tensor(double)` | 168 | 162 | 106 | 0 | 95 | 1 | 7 |
+| `tensor(float)` | 175 | 171 | 158 | 0 | 55 | 1 | 100 |
+| `tensor(float4e2m1)` | 19 | 19 | 1 | 0 | 0 | 0 | 1 |
+| `tensor(float8e4m3fn)` | 23 | 23 | 13 | 0 | 10 | 1 | 2 |
+| `tensor(float8e4m3fnuz)` | 23 | 23 | 13 | 0 | 10 | 1 | 2 |
+| `tensor(float8e5m2)` | 23 | 23 | 13 | 0 | 10 | 1 | 2 |
+| `tensor(float8e5m2fnuz)` | 23 | 23 | 13 | 0 | 10 | 1 | 2 |
+| `tensor(float8e8m0)` | 19 | 18 | 0 | 0 | 0 | 0 | 0 |
+| `tensor(int16)` | 88 | 87 | 71 | 0 | 23 | 1 | 46 |
+| `tensor(int2)` | 18 | 15 | 5 | 0 | 4 | 0 | 1 |
+| `tensor(int32)` | 115 | 108 | 96 | 0 | 39 | 1 | 54 |
+| `tensor(int4)` | 19 | 18 | 11 | 0 | 1 | 0 | 10 |
+| `tensor(int64)` | 114 | 112 | 103 | 0 | 58 | 2 | 56 |
+| `tensor(int8)` | 94 | 93 | 79 | 0 | 29 | 1 | 49 |
+| `tensor(string)` | 55 | 55 | 42 | 0 | 37 | 1 | 2 |
+| `tensor(uint16)` | 86 | 85 | 69 | 0 | 23 | 1 | 44 |
+| `tensor(uint2)` | 18 | 17 | 5 | 0 | 4 | 0 | 1 |
+| `tensor(uint32)` | 98 | 95 | 73 | 0 | 25 | 1 | 42 |
+| `tensor(uint4)` | 19 | 18 | 10 | 0 | 1 | 0 | 9 |
+| `tensor(uint64)` | 98 | 95 | 63 | 0 | 58 | 1 | 4 |
+| `tensor(uint8)` | 95 | 94 | 78 | 0 | 28 | 1 | 47 |
+
+The table counts distinct standard ONNX operators. A type may be declared for a data input, a metadata input, an output, or a container. The same operator can appear in more than one outcome column when different fixtures use that type. Per-fixture input and output types, shapes, providers, and validation are recorded in the JSONL file.
+
+## Fixture Outcomes
+
+| Outcome | Fixtures |
+| --- | ---: |
+| `EXECUTION_ERROR` | 28 |
+| `FALLBACK_VALIDATED` | 815 |
+| `MIXED_VALIDATED` | 57 |
+| `OUTPUT_MISMATCH` | 38 |
+| `PYTHON_BINDING_UNAVAILABLE` | 1 |
+| `SESSION_ERROR` | 925 |
+| `UNATTRIBUTED_VALIDATED` | 640 |
+| `UNVERIFIED` | 164 |
+
+## Corrected Repository Fixtures
+
+| Fixture | Observed result |
+| --- | --- |
+| `Attention` | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) `SESSION_ERROR` |
+| `DequantizeLinear` | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) `UNATTRIBUTED_VALIDATED (UNKNOWN)` |
+| `RMSNormalization` | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) `FALLBACK_VALIDATED (FALLBACK)` |
+| `RotaryEmbedding` | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) `FALLBACK_VALIDATED (FALLBACK)` |
+| `com.microsoft.DecoderMaskedSelfAttention` | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) `SESSION_ERROR` |
+| `com.microsoft.QOrderedLongformerAttention` | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) `SESSION_ERROR` |
+
+## Basic ONNX Nodes — FP16 and BF16
+
+Each badge corresponds to an observed outcome. More than one badge means multiple fixtures produced different outcomes. A dash means the schema has no parameter with that exact tensor type.
+
+| ONNX Node | FP16 | BF16 |
+| --- | --- | --- |
+| [`Abs`](https://onnx.ai/onnx/operators/onnx__Abs.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Acos`](https://onnx.ai/onnx/operators/onnx__Acos.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Acosh`](https://onnx.ai/onnx/operators/onnx__Acosh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Add`](https://onnx.ai/onnx/operators/onnx__Add.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`AffineGrid`](https://onnx.ai/onnx/operators/onnx__AffineGrid.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ArgMax`](https://onnx.ai/onnx/operators/onnx__ArgMax.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ArgMin`](https://onnx.ai/onnx/operators/onnx__ArgMin.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Asin`](https://onnx.ai/onnx/operators/onnx__Asin.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Asinh`](https://onnx.ai/onnx/operators/onnx__Asinh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Atan`](https://onnx.ai/onnx/operators/onnx__Atan.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Atanh`](https://onnx.ai/onnx/operators/onnx__Atanh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Attention`](https://onnx.ai/onnx/operators/onnx__Attention.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`AveragePool`](https://onnx.ai/onnx/operators/onnx__AveragePool.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`BatchNormalization`](https://onnx.ai/onnx/operators/onnx__BatchNormalization.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Bernoulli`](https://onnx.ai/onnx/operators/onnx__Bernoulli.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`BlackmanWindow`](https://onnx.ai/onnx/operators/onnx__BlackmanWindow.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Cast`](https://onnx.ai/onnx/operators/onnx__Cast.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`CastLike`](https://onnx.ai/onnx/operators/onnx__CastLike.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) ![PYTHON I/O LIMIT](https://img.shields.io/badge/PYTHON%20I/O%20LIMIT-7777CC?style=flat&logoColor=white) |
+| [`Ceil`](https://onnx.ai/onnx/operators/onnx__Ceil.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`CenterCropPad`](https://onnx.ai/onnx/operators/onnx__CenterCropPad.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Clip`](https://onnx.ai/onnx/operators/onnx__Clip.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Col2Im`](https://onnx.ai/onnx/operators/onnx__Col2Im.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Compress`](https://onnx.ai/onnx/operators/onnx__Compress.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | — |
+| [`Concat`](https://onnx.ai/onnx/operators/onnx__Concat.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`ConcatFromSequence`](https://onnx.ai/onnx/operators/onnx__ConcatFromSequence.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`Constant`](https://onnx.ai/onnx/operators/onnx__Constant.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) |
+| [`ConstantOfShape`](https://onnx.ai/onnx/operators/onnx__ConstantOfShape.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Conv`](https://onnx.ai/onnx/operators/onnx__Conv.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ConvTranspose`](https://onnx.ai/onnx/operators/onnx__ConvTranspose.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Cos`](https://onnx.ai/onnx/operators/onnx__Cos.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Cosh`](https://onnx.ai/onnx/operators/onnx__Cosh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`CumSum`](https://onnx.ai/onnx/operators/onnx__CumSum.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`DFT`](https://onnx.ai/onnx/operators/onnx__DFT.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`DeformConv`](https://onnx.ai/onnx/operators/onnx__DeformConv.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`DepthToSpace`](https://onnx.ai/onnx/operators/onnx__DepthToSpace.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`DequantizeLinear`](https://onnx.ai/onnx/operators/onnx__DequantizeLinear.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Det`](https://onnx.ai/onnx/operators/onnx__Det.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Div`](https://onnx.ai/onnx/operators/onnx__Div.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Dropout`](https://onnx.ai/onnx/operators/onnx__Dropout.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Einsum`](https://onnx.ai/onnx/operators/onnx__Einsum.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`Elu`](https://onnx.ai/onnx/operators/onnx__Elu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Equal`](https://onnx.ai/onnx/operators/onnx__Equal.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Erf`](https://onnx.ai/onnx/operators/onnx__Erf.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Exp`](https://onnx.ai/onnx/operators/onnx__Exp.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Expand`](https://onnx.ai/onnx/operators/onnx__Expand.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`EyeLike`](https://onnx.ai/onnx/operators/onnx__EyeLike.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Flatten`](https://onnx.ai/onnx/operators/onnx__Flatten.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Floor`](https://onnx.ai/onnx/operators/onnx__Floor.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GRU`](https://onnx.ai/onnx/operators/onnx__GRU.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Gather`](https://onnx.ai/onnx/operators/onnx__Gather.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`GatherElements`](https://onnx.ai/onnx/operators/onnx__GatherElements.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`GatherND`](https://onnx.ai/onnx/operators/onnx__GatherND.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Gelu`](https://onnx.ai/onnx/operators/onnx__Gelu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Gemm`](https://onnx.ai/onnx/operators/onnx__Gemm.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GlobalAveragePool`](https://onnx.ai/onnx/operators/onnx__GlobalAveragePool.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GlobalLpPool`](https://onnx.ai/onnx/operators/onnx__GlobalLpPool.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GlobalMaxPool`](https://onnx.ai/onnx/operators/onnx__GlobalMaxPool.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Greater`](https://onnx.ai/onnx/operators/onnx__Greater.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GreaterOrEqual`](https://onnx.ai/onnx/operators/onnx__GreaterOrEqual.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GridSample`](https://onnx.ai/onnx/operators/onnx__GridSample.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`GroupNormalization`](https://onnx.ai/onnx/operators/onnx__GroupNormalization.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`HammingWindow`](https://onnx.ai/onnx/operators/onnx__HammingWindow.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`HannWindow`](https://onnx.ai/onnx/operators/onnx__HannWindow.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`HardSigmoid`](https://onnx.ai/onnx/operators/onnx__HardSigmoid.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`HardSwish`](https://onnx.ai/onnx/operators/onnx__HardSwish.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Hardmax`](https://onnx.ai/onnx/operators/onnx__Hardmax.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Identity`](https://onnx.ai/onnx/operators/onnx__Identity.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`If`](https://onnx.ai/onnx/operators/onnx__If.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`InstanceNormalization`](https://onnx.ai/onnx/operators/onnx__InstanceNormalization.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`IsInf`](https://onnx.ai/onnx/operators/onnx__IsInf.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`IsNaN`](https://onnx.ai/onnx/operators/onnx__IsNaN.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`LRN`](https://onnx.ai/onnx/operators/onnx__LRN.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LSTM`](https://onnx.ai/onnx/operators/onnx__LSTM.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LayerNormalization`](https://onnx.ai/onnx/operators/onnx__LayerNormalization.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LeakyRelu`](https://onnx.ai/onnx/operators/onnx__LeakyRelu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Less`](https://onnx.ai/onnx/operators/onnx__Less.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LessOrEqual`](https://onnx.ai/onnx/operators/onnx__LessOrEqual.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Log`](https://onnx.ai/onnx/operators/onnx__Log.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LogSoftmax`](https://onnx.ai/onnx/operators/onnx__LogSoftmax.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Loop`](https://onnx.ai/onnx/operators/onnx__Loop.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![MIXED](https://img.shields.io/badge/MIXED-D98932?style=flat&logoColor=white) |
+| [`LpNormalization`](https://onnx.ai/onnx/operators/onnx__LpNormalization.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`LpPool`](https://onnx.ai/onnx/operators/onnx__LpPool.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MatMul`](https://onnx.ai/onnx/operators/onnx__MatMul.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Max`](https://onnx.ai/onnx/operators/onnx__Max.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MaxPool`](https://onnx.ai/onnx/operators/onnx__MaxPool.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MaxRoiPool`](https://onnx.ai/onnx/operators/onnx__MaxRoiPool.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MaxUnpool`](https://onnx.ai/onnx/operators/onnx__MaxUnpool.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Mean`](https://onnx.ai/onnx/operators/onnx__Mean.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MeanVarianceNormalization`](https://onnx.ai/onnx/operators/onnx__MeanVarianceNormalization.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`MelWeightMatrix`](https://onnx.ai/onnx/operators/onnx__MelWeightMatrix.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Min`](https://onnx.ai/onnx/operators/onnx__Min.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Mish`](https://onnx.ai/onnx/operators/onnx__Mish.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Mod`](https://onnx.ai/onnx/operators/onnx__Mod.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Mul`](https://onnx.ai/onnx/operators/onnx__Mul.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Multinomial`](https://onnx.ai/onnx/operators/onnx__Multinomial.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Neg`](https://onnx.ai/onnx/operators/onnx__Neg.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`NegativeLogLikelihoodLoss`](https://onnx.ai/onnx/operators/onnx__NegativeLogLikelihoodLoss.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`NonZero`](https://onnx.ai/onnx/operators/onnx__NonZero.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`OneHot`](https://onnx.ai/onnx/operators/onnx__OneHot.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | — |
+| [`Optional`](https://onnx.ai/onnx/operators/onnx__Optional.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`OptionalGetElement`](https://onnx.ai/onnx/operators/onnx__OptionalGetElement.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`OptionalHasElement`](https://onnx.ai/onnx/operators/onnx__OptionalHasElement.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`PRelu`](https://onnx.ai/onnx/operators/onnx__PRelu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Pad`](https://onnx.ai/onnx/operators/onnx__Pad.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Pow`](https://onnx.ai/onnx/operators/onnx__Pow.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`QLinearMatMul`](https://onnx.ai/onnx/operators/onnx__QLinearMatMul.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`QuantizeLinear`](https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RMSNormalization`](https://onnx.ai/onnx/operators/onnx__RMSNormalization.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RNN`](https://onnx.ai/onnx/operators/onnx__RNN.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RandomNormal`](https://onnx.ai/onnx/operators/onnx__RandomNormal.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RandomNormalLike`](https://onnx.ai/onnx/operators/onnx__RandomNormalLike.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RandomUniform`](https://onnx.ai/onnx/operators/onnx__RandomUniform.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RandomUniformLike`](https://onnx.ai/onnx/operators/onnx__RandomUniformLike.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Reciprocal`](https://onnx.ai/onnx/operators/onnx__Reciprocal.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceL1`](https://onnx.ai/onnx/operators/onnx__ReduceL1.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceL2`](https://onnx.ai/onnx/operators/onnx__ReduceL2.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceLogSum`](https://onnx.ai/onnx/operators/onnx__ReduceLogSum.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceLogSumExp`](https://onnx.ai/onnx/operators/onnx__ReduceLogSumExp.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceMax`](https://onnx.ai/onnx/operators/onnx__ReduceMax.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceMean`](https://onnx.ai/onnx/operators/onnx__ReduceMean.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceMin`](https://onnx.ai/onnx/operators/onnx__ReduceMin.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceProd`](https://onnx.ai/onnx/operators/onnx__ReduceProd.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceSum`](https://onnx.ai/onnx/operators/onnx__ReduceSum.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReduceSumSquare`](https://onnx.ai/onnx/operators/onnx__ReduceSumSquare.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Relu`](https://onnx.ai/onnx/operators/onnx__Relu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Reshape`](https://onnx.ai/onnx/operators/onnx__Reshape.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Resize`](https://onnx.ai/onnx/operators/onnx__Resize.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) ![RUN ERROR](https://img.shields.io/badge/RUN%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ReverseSequence`](https://onnx.ai/onnx/operators/onnx__ReverseSequence.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | — |
+| [`RoiAlign`](https://onnx.ai/onnx/operators/onnx__RoiAlign.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`RotaryEmbedding`](https://onnx.ai/onnx/operators/onnx__RotaryEmbedding.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Round`](https://onnx.ai/onnx/operators/onnx__Round.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`STFT`](https://onnx.ai/onnx/operators/onnx__STFT.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Scan`](https://onnx.ai/onnx/operators/onnx__Scan.html) | ![MIXED](https://img.shields.io/badge/MIXED-D98932?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`ScatterElements`](https://onnx.ai/onnx/operators/onnx__ScatterElements.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`ScatterND`](https://onnx.ai/onnx/operators/onnx__ScatterND.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Selu`](https://onnx.ai/onnx/operators/onnx__Selu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`SequenceAt`](https://onnx.ai/onnx/operators/onnx__SequenceAt.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`SequenceConstruct`](https://onnx.ai/onnx/operators/onnx__SequenceConstruct.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`SequenceInsert`](https://onnx.ai/onnx/operators/onnx__SequenceInsert.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`SequenceMap`](https://onnx.ai/onnx/operators/onnx__SequenceMap.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | — |
+| [`Shape`](https://onnx.ai/onnx/operators/onnx__Shape.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Shrink`](https://onnx.ai/onnx/operators/onnx__Shrink.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | — |
+| [`Sigmoid`](https://onnx.ai/onnx/operators/onnx__Sigmoid.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Sign`](https://onnx.ai/onnx/operators/onnx__Sign.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Sin`](https://onnx.ai/onnx/operators/onnx__Sin.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Sinh`](https://onnx.ai/onnx/operators/onnx__Sinh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Size`](https://onnx.ai/onnx/operators/onnx__Size.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Slice`](https://onnx.ai/onnx/operators/onnx__Slice.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Softmax`](https://onnx.ai/onnx/operators/onnx__Softmax.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`SoftmaxCrossEntropyLoss`](https://onnx.ai/onnx/operators/onnx__SoftmaxCrossEntropyLoss.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Softplus`](https://onnx.ai/onnx/operators/onnx__Softplus.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Softsign`](https://onnx.ai/onnx/operators/onnx__Softsign.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`SpaceToDepth`](https://onnx.ai/onnx/operators/onnx__SpaceToDepth.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Split`](https://onnx.ai/onnx/operators/onnx__Split.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`SplitToSequence`](https://onnx.ai/onnx/operators/onnx__SplitToSequence.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Sqrt`](https://onnx.ai/onnx/operators/onnx__Sqrt.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Squeeze`](https://onnx.ai/onnx/operators/onnx__Squeeze.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Sub`](https://onnx.ai/onnx/operators/onnx__Sub.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Sum`](https://onnx.ai/onnx/operators/onnx__Sum.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Swish`](https://onnx.ai/onnx/operators/onnx__Swish.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Tan`](https://onnx.ai/onnx/operators/onnx__Tan.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Tanh`](https://onnx.ai/onnx/operators/onnx__Tanh.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`TensorScatter`](https://onnx.ai/onnx/operators/onnx__TensorScatter.html) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`ThresholdedRelu`](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Tile`](https://onnx.ai/onnx/operators/onnx__Tile.html) | ![MISMATCH](https://img.shields.io/badge/MISMATCH-DC3333?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`TopK`](https://onnx.ai/onnx/operators/onnx__TopK.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Transpose`](https://onnx.ai/onnx/operators/onnx__Transpose.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Trilu`](https://onnx.ai/onnx/operators/onnx__Trilu.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |
+| [`Unique`](https://onnx.ai/onnx/operators/onnx__Unique.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
+| [`Unsqueeze`](https://onnx.ai/onnx/operators/onnx__Unsqueeze.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`Where`](https://onnx.ai/onnx/operators/onnx__Where.html) | ![UNKNOWN PLACEMENT](https://img.shields.io/badge/UNKNOWN%20PLACEMENT-777777?style=flat&logoColor=white) | ![SESSION ERROR](https://img.shields.io/badge/SESSION%20ERROR-D63F3F?style=flat&logoColor=white) |

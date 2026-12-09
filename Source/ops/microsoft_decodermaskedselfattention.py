@@ -1,50 +1,45 @@
-# ops/decodermaskedmultiheadattention.py
-
 import numpy as np
-import onnx
-import onnx.helper as helper
-from onnx import TensorProto
-from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_VERSION
+from onnx import TensorProto, helper
 
-# paramètres compatibles CPU / TensorRT / CUDA
-BATCH       = 2
-SEQ         = 1
-NUM_HEADS   = 4
-HEAD_SIZE   = 32                  # ← 32 au lieu de 16
-HIDDEN_SIZE = NUM_HEADS * HEAD_SIZE  # 128
+from utils import ONNX_RUNTIME_IR_VERSION, SpecialInputGenerators, SpecialModelBuilders
 
-# ---------- modèle ----------
-def decodermaskedmha_model_builder(op_type, cfg=None):
-    q = helper.make_tensor_value_info("query", TensorProto.FLOAT, [BATCH, SEQ, HIDDEN_SIZE])
-    k = helper.make_tensor_value_info("key",   TensorProto.FLOAT, [BATCH, SEQ, HIDDEN_SIZE])
-    v = helper.make_tensor_value_info("value", TensorProto.FLOAT, [BATCH, SEQ, HIDDEN_SIZE])
-    out = helper.make_tensor_value_info("output", TensorProto.FLOAT, [BATCH, SEQ, HIDDEN_SIZE])
 
+OPERATOR = "DecoderMaskedSelfAttention"
+NUM_HEADS = 2
+HEAD_SIZE = 32
+HIDDEN_SIZE = NUM_HEADS * HEAD_SIZE
+CACHE_SHAPE = (2, 1, NUM_HEADS, 4, HEAD_SIZE)
+
+
+def build_model(_op_type):
+    shapes = {
+        "X": (1, 1, HIDDEN_SIZE), "weights": (HIDDEN_SIZE, 3 * HIDDEN_SIZE),
+        "bias": (3 * HIDDEN_SIZE,), "past": CACHE_SHAPE,
+    }
+    inputs = [helper.make_tensor_value_info(name, TensorProto.FLOAT, shape) for name, shape in shapes.items()]
+    inputs.append(helper.make_tensor_value_info("past_sequence_length", TensorProto.INT32, (1,)))
+    outputs = [
+        helper.make_tensor_value_info("Y", TensorProto.FLOAT, (1, 1, HIDDEN_SIZE)),
+        helper.make_tensor_value_info("present", TensorProto.FLOAT, CACHE_SHAPE),
+    ]
     node = helper.make_node(
-        "DecoderMaskedMultiHeadAttention",
-        inputs=["query", "key", "value"],
-        outputs=["output"],
-        domain="com.microsoft",
-        num_heads=NUM_HEADS,
-        mask_filter_value=-10000.0
+        OPERATOR, ["X", "weights", "bias", "", "past", "", "past_sequence_length"], ["Y", "present"],
+        domain="com.microsoft", num_heads=NUM_HEADS, past_present_share_buffer=1,
     )
+    graph = helper.make_graph([node], OPERATOR, inputs, outputs)
+    return helper.make_model(graph, opset_imports=[helper.make_opsetid("com.microsoft", 1)], ir_version=ONNX_RUNTIME_IR_VERSION)
 
-    graph = helper.make_graph([node], "DecMaskedMhaGraph", [q, k, v], [out])
 
-    return helper.make_model(
-        graph,
-        opset_imports=[helper.make_operatorsetid("com.microsoft", 1)],
-        ir_version=ONNX_RUNTIME_IR_VERSION
-    )
-
-# ---------- générateur d’entrées ----------
-def decodermaskedmha_input_generator(session):
-    r = np.random.randn
+def generate_inputs(_session):
+    rng = np.random.default_rng(42)
     return {
-        "query": r(BATCH, SEQ, HIDDEN_SIZE).astype(np.float32),
-        "key":   r(BATCH, SEQ, HIDDEN_SIZE).astype(np.float32),
-        "value": r(BATCH, SEQ, HIDDEN_SIZE).astype(np.float32)
+        "X": rng.standard_normal((1, 1, HIDDEN_SIZE), dtype=np.float32),
+        "weights": rng.standard_normal((HIDDEN_SIZE, 3 * HIDDEN_SIZE), dtype=np.float32) * 0.1,
+        "bias": np.zeros(3 * HIDDEN_SIZE, dtype=np.float32),
+        "past": np.zeros(CACHE_SHAPE, dtype=np.float32),
+        "past_sequence_length": np.array([0], dtype=np.int32),
     }
 
-SpecialModelBuilders["com.microsoft.DecoderMaskedMultiHeadAttention"]   = decodermaskedmha_model_builder
-SpecialInputGenerators["com.microsoft.DecoderMaskedMultiHeadAttention"] = decodermaskedmha_input_generator
+
+SpecialModelBuilders[f"com.microsoft.{OPERATOR}"] = build_model
+SpecialInputGenerators[f"com.microsoft.{OPERATOR}"] = generate_inputs

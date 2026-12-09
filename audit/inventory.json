@@ -1,0 +1,928 @@
+{
+  "onnx_schema_catalog": "1.23.2",
+  "configurations": [
+    {
+      "provider": "CPUExecutionProvider",
+      "opset": 20,
+      "active_standard_schemas": 190,
+      "listed_active_schemas": 190,
+      "active_schemas_returned_outputs": 186,
+      "active_schemas_direct_validated": 162,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 186,
+        "float32_only_numpy_inputs": 112,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 6,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 153,
+          "int32": 6,
+          "int64": 44,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 58,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 8,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 50,
+          "int16": 1,
+          "int32": 6,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 17
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "CUDAExecutionProvider",
+      "opset": 20,
+      "active_standard_schemas": 190,
+      "listed_active_schemas": 190,
+      "active_schemas_returned_outputs": 186,
+      "active_schemas_direct_validated": 130,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 186,
+        "float32_only_numpy_inputs": 112,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 6,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 153,
+          "int32": 6,
+          "int64": 44,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 79,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 34,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 69,
+          "int16": 1,
+          "int32": 9,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    },
+    {
+      "provider": "TensorrtExecutionProvider",
+      "opset": 20,
+      "active_standard_schemas": 190,
+      "listed_active_schemas": 190,
+      "active_schemas_returned_outputs": 184,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL",
+        "SoftmaxCrossEntropyLoss": "FAIL"
+      },
+      "standard_input_types": {
+        "completed": 184,
+        "float32_only_numpy_inputs": 112,
+        "has_float32_and_other_numpy_dtype": 40,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 5,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 152,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 78,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 33,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 68,
+          "int16": 1,
+          "int32": 8,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    },
+    {
+      "provider": "DmlExecutionProvider",
+      "opset": 20,
+      "active_standard_schemas": 190,
+      "listed_active_schemas": 190,
+      "active_schemas_returned_outputs": 185,
+      "active_schemas_direct_validated": 140,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "DeformConv": "FAIL",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 185,
+        "float32_only_numpy_inputs": 111,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 6,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 152,
+          "int32": 6,
+          "int64": 44,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 61,
+        "float32_only_numpy_inputs": 27,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 7,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 54,
+          "int16": 1,
+          "int32": 6,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 20,
+      "active_standard_schemas": 190,
+      "listed_active_schemas": 190,
+      "active_schemas_returned_outputs": 182,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "CenterCropPad": "FAIL",
+        "DeformConv": "FAIL",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "Loop": "FAIL",
+        "Resize": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL"
+      },
+      "standard_input_types": {
+        "completed": 182,
+        "float32_only_numpy_inputs": 111,
+        "has_float32_and_other_numpy_dtype": 39,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 5,
+        "per_dtype_case_count": {
+          "bool": 8,
+          "float32": 150,
+          "int32": 6,
+          "int64": 42,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 55,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 26,
+        "has_non_float32_numpy_inputs_and_no_float32": 6,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float32": 49,
+          "int16": 1,
+          "int32": 5,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 15
+        },
+        "with_float16_or_bfloat16_input": []
+      }
+    },
+    {
+      "provider": "CPUExecutionProvider",
+      "opset": 22,
+      "active_standard_schemas": 191,
+      "listed_active_schemas": 191,
+      "active_schemas_returned_outputs": 179,
+      "active_schemas_direct_validated": 162,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Bernoulli": "FAIL",
+        "Col2Im": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "RoiAlign": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 179,
+        "float32_only_numpy_inputs": 107,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 4,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 148,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 58,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 8,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 50,
+          "int16": 1,
+          "int32": 6,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 17
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "CUDAExecutionProvider",
+      "opset": 22,
+      "active_standard_schemas": 191,
+      "listed_active_schemas": 191,
+      "active_schemas_returned_outputs": 185,
+      "active_schemas_direct_validated": 125,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 185,
+        "float32_only_numpy_inputs": 110,
+        "has_float32_and_other_numpy_dtype": 42,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 6,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 152,
+          "int32": 6,
+          "int64": 44,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 79,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 34,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 69,
+          "int16": 1,
+          "int32": 9,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    },
+    {
+      "provider": "TensorrtExecutionProvider",
+      "opset": 22,
+      "active_standard_schemas": 191,
+      "listed_active_schemas": 191,
+      "active_schemas_returned_outputs": 184,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Col2Im": "FAIL",
+        "ImageDecoder": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL",
+        "SoftmaxCrossEntropyLoss": "FAIL"
+      },
+      "standard_input_types": {
+        "completed": 184,
+        "float32_only_numpy_inputs": 111,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 5,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 152,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 78,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 33,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 68,
+          "int16": 1,
+          "int32": 8,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    },
+    {
+      "provider": "DmlExecutionProvider",
+      "opset": 22,
+      "active_standard_schemas": 191,
+      "listed_active_schemas": 191,
+      "active_schemas_returned_outputs": 177,
+      "active_schemas_direct_validated": 108,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Bernoulli": "FAIL",
+        "Col2Im": "FAIL",
+        "DeformConv": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "LpNormalization": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "RoiAlign": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)"
+      },
+      "standard_input_types": {
+        "completed": 177,
+        "float32_only_numpy_inputs": 105,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 4,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 146,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 61,
+        "float32_only_numpy_inputs": 27,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 7,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 54,
+          "int16": 1,
+          "int32": 6,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 22,
+      "active_standard_schemas": 191,
+      "listed_active_schemas": 191,
+      "active_schemas_returned_outputs": 176,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Bernoulli": "FAIL",
+        "CenterCropPad": "FAIL",
+        "DeformConv": "FAIL",
+        "ImageDecoder": "FAIL",
+        "Loop": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "Resize": "FAIL",
+        "RoiAlign": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL"
+      },
+      "standard_input_types": {
+        "completed": 176,
+        "float32_only_numpy_inputs": 107,
+        "has_float32_and_other_numpy_dtype": 39,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 3,
+        "per_dtype_case_count": {
+          "bool": 8,
+          "float32": 146,
+          "int32": 6,
+          "int64": 41,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 55,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 26,
+        "has_non_float32_numpy_inputs_and_no_float32": 6,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float32": 49,
+          "int16": 1,
+          "int32": 5,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 15
+        },
+        "with_float16_or_bfloat16_input": []
+      }
+    },
+    {
+      "provider": "DmlExecutionProvider",
+      "opset": 25,
+      "active_standard_schemas": 196,
+      "listed_active_schemas": 196,
+      "active_schemas_returned_outputs": 177,
+      "active_schemas_direct_validated": 94,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Attention": "FAIL",
+        "Bernoulli": "FAIL",
+        "Col2Im": "FAIL",
+        "DeformConv": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "LpNormalization": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "RMSNormalization": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "RoiAlign": "FAIL",
+        "RotaryEmbedding": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "Swish": "NOT TESTED (no repository fixture)",
+        "TensorScatter": "NOT TESTED (no repository fixture)"
+      },
+      "standard_input_types": {
+        "completed": 177,
+        "float32_only_numpy_inputs": 105,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 4,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 146,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 62,
+        "float32_only_numpy_inputs": 27,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 8,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 54,
+          "int16": 1,
+          "int32": 7,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "OpenVINOExecutionProvider",
+      "opset": 25,
+      "active_standard_schemas": 196,
+      "listed_active_schemas": 196,
+      "active_schemas_returned_outputs": 176,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Attention": "FAIL",
+        "Bernoulli": "FAIL",
+        "CenterCropPad": "FAIL",
+        "DeformConv": "FAIL",
+        "ImageDecoder": "FAIL",
+        "Loop": "FAIL",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "RMSNormalization": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "Resize": "FAIL",
+        "RoiAlign": "FAIL",
+        "RotaryEmbedding": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL",
+        "Swish": "NOT TESTED (no repository fixture)",
+        "TensorScatter": "NOT TESTED (no repository fixture)"
+      },
+      "standard_input_types": {
+        "completed": 176,
+        "float32_only_numpy_inputs": 107,
+        "has_float32_and_other_numpy_dtype": 39,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 3,
+        "per_dtype_case_count": {
+          "bool": 8,
+          "float32": 146,
+          "int32": 6,
+          "int64": 41,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 5
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 55,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 26,
+        "has_non_float32_numpy_inputs_and_no_float32": 6,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float32": 49,
+          "int16": 1,
+          "int32": 5,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 15
+        },
+        "with_float16_or_bfloat16_input": []
+      }
+    },
+    {
+      "provider": "CPUExecutionProvider",
+      "opset": 28,
+      "active_standard_schemas": 201,
+      "listed_active_schemas": 201,
+      "active_schemas_returned_outputs": 174,
+      "active_schemas_direct_validated": 157,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Attention": "FAIL",
+        "Bernoulli": "FAIL",
+        "BitCast": "NOT TESTED (no repository fixture)",
+        "CausalConvWithState": "NOT TESTED (no repository fixture)",
+        "Col2Im": "FAIL",
+        "CumProd": "NOT TESTED (no repository fixture)",
+        "DequantizeLinear": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "LinearAttention": "NOT TESTED (no repository fixture)",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "Optional": "FAIL",
+        "OptionalGetElement": "FAIL",
+        "OptionalHasElement": "FAIL",
+        "QuantizeLinear": "FAIL",
+        "RMSNormalization": "FAIL",
+        "RandomNormal": "FAIL",
+        "RandomNormalLike": "FAIL",
+        "RandomUniform": "FAIL",
+        "RandomUniformLike": "FAIL",
+        "RoiAlign": "FAIL",
+        "RotaryEmbedding": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SwiGLU": "NOT TESTED (no repository fixture)",
+        "Swish": "NOT TESTED (no repository fixture)",
+        "TensorScatter": "NOT TESTED (no repository fixture)"
+      },
+      "standard_input_types": {
+        "completed": 174,
+        "float32_only_numpy_inputs": 103,
+        "has_float32_and_other_numpy_dtype": 40,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 4,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 143,
+          "int32": 6,
+          "int64": 43,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 58,
+        "float32_only_numpy_inputs": 23,
+        "has_float32_and_other_numpy_dtype": 27,
+        "has_non_float32_numpy_inputs_and_no_float32": 8,
+        "no_numpy_tensor_input_recorded": 0,
+        "per_dtype_case_count": {
+          "bool": 1,
+          "float16": 1,
+          "float32": 50,
+          "int16": 1,
+          "int32": 6,
+          "int64": 6,
+          "int8": 3,
+          "object": 2,
+          "uint8": 17
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.QMoE"
+        ]
+      }
+    },
+    {
+      "provider": "CUDAExecutionProvider",
+      "opset": 28,
+      "active_standard_schemas": 201,
+      "listed_active_schemas": 201,
+      "active_schemas_returned_outputs": 180,
+      "active_schemas_direct_validated": 121,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Attention": "FAIL",
+        "BitCast": "NOT TESTED (no repository fixture)",
+        "CausalConvWithState": "NOT TESTED (no repository fixture)",
+        "Col2Im": "FAIL",
+        "CumProd": "NOT TESTED (no repository fixture)",
+        "DequantizeLinear": "FAIL",
+        "GlobalLpPool": "FAIL",
+        "ImageDecoder": "FAIL",
+        "LinearAttention": "NOT TESTED (no repository fixture)",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "Optional": "FAIL",
+        "OptionalGetElement": "FAIL",
+        "OptionalHasElement": "FAIL",
+        "QuantizeLinear": "FAIL",
+        "RMSNormalization": "FAIL",
+        "RotaryEmbedding": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SwiGLU": "NOT TESTED (no repository fixture)",
+        "Swish": "NOT TESTED (no repository fixture)",
+        "TensorScatter": "NOT TESTED (no repository fixture)"
+      },
+      "standard_input_types": {
+        "completed": 180,
+        "float32_only_numpy_inputs": 106,
+        "has_float32_and_other_numpy_dtype": 41,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 6,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 147,
+          "int32": 6,
+          "int64": 44,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 79,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 34,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 69,
+          "int16": 1,
+          "int32": 9,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    },
+    {
+      "provider": "TensorrtExecutionProvider",
+      "opset": 28,
+      "active_standard_schemas": 201,
+      "listed_active_schemas": 201,
+      "active_schemas_returned_outputs": 178,
+      "active_schemas_direct_validated": 0,
+      "unlisted_active_schemas": [],
+      "active_schemas_without_outputs": {
+        "Attention": "FAIL",
+        "BitCast": "NOT TESTED (no repository fixture)",
+        "CausalConvWithState": "NOT TESTED (no repository fixture)",
+        "Col2Im": "FAIL",
+        "CumProd": "NOT TESTED (no repository fixture)",
+        "DequantizeLinear": "FAIL",
+        "ImageDecoder": "FAIL",
+        "LinearAttention": "NOT TESTED (no repository fixture)",
+        "MaxRoiPool": "FAIL",
+        "Multinomial": "FAIL",
+        "Optional": "FAIL",
+        "OptionalGetElement": "FAIL",
+        "OptionalHasElement": "FAIL",
+        "QuantizeLinear": "FAIL",
+        "RMSNormalization": "FAIL",
+        "ReduceLogSum": "FAIL",
+        "RotaryEmbedding": "FAIL",
+        "STFT": "NOT TESTED (fixture uses a different model opset)",
+        "SequenceMap": "FAIL",
+        "SoftmaxCrossEntropyLoss": "FAIL",
+        "SwiGLU": "NOT TESTED (no repository fixture)",
+        "Swish": "NOT TESTED (no repository fixture)",
+        "TensorScatter": "NOT TESTED (no repository fixture)"
+      },
+      "standard_input_types": {
+        "completed": 178,
+        "float32_only_numpy_inputs": 107,
+        "has_float32_and_other_numpy_dtype": 39,
+        "has_non_float32_numpy_inputs_and_no_float32": 27,
+        "no_numpy_tensor_input_recorded": 5,
+        "per_dtype_case_count": {
+          "bool": 9,
+          "float32": 146,
+          "int32": 6,
+          "int64": 42,
+          "object": 5,
+          "uint32": 1,
+          "uint8": 4
+        },
+        "with_float16_or_bfloat16_input": []
+      },
+      "microsoft_input_types": {
+        "completed": 78,
+        "float32_only_numpy_inputs": 35,
+        "has_float32_and_other_numpy_dtype": 33,
+        "has_non_float32_numpy_inputs_and_no_float32": 9,
+        "no_numpy_tensor_input_recorded": 1,
+        "per_dtype_case_count": {
+          "bool": 3,
+          "float16": 2,
+          "float32": 68,
+          "int16": 1,
+          "int32": 8,
+          "int64": 6,
+          "int8": 7,
+          "object": 2,
+          "uint8": 16
+        },
+        "with_float16_or_bfloat16_input": [
+          "com.microsoft.GemmaRotaryEmbedding",
+          "com.microsoft.QOrderedLongformerAttention"
+        ]
+      }
+    }
+  ]
+}
