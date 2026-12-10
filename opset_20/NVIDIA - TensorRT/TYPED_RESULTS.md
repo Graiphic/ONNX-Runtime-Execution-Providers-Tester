@@ -13,9 +13,9 @@ Profiling tracks target operator placement. A direct, mixed, fallback or unknown
 ## Standard ONNX Operators by Schema Type
 
 | Schema type | Declared | With fixture | Returned outputs | Direct and validated | Fallback and validated | Mixed and validated | Validated, attribution unknown |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `tensor(float16)` | 164 | 164 | 158 | 0 | 27 | 0 | 113 |
-| `tensor(bfloat16)` | 102 | 102 | 7 | 0 | 3 | 0 | 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tensor(float16)` | 164 | 164 | 158 | 110 | 27 | 0 | 3 |
+| `tensor(bfloat16)` | 102 | 102 | 7 | 2 | 3 | 0 | 1 |
 | `optional(seq(tensor(bfloat16)))` | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `optional(seq(tensor(bool)))` | 6 | 6 | 6 | 0 | 5 | 1 | 0 |
 | `optional(seq(tensor(complex128)))` | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
@@ -72,40 +72,41 @@ Profiling tracks target operator placement. A direct, mixed, fallback or unknown
 | `seq(tensor(uint32))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
 | `seq(tensor(uint64))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
 | `seq(tensor(uint8))` | 15 | 15 | 13 | 0 | 12 | 1 | 0 |
-| `tensor(bool)` | 67 | 66 | 59 | 0 | 21 | 1 | 42 |
+| `tensor(bool)` | 67 | 66 | 59 | 40 | 21 | 1 | 2 |
 | `tensor(complex128)` | 47 | 46 | 0 | 0 | 0 | 0 | 0 |
 | `tensor(complex64)` | 47 | 46 | 0 | 0 | 0 | 0 | 0 |
-| `tensor(double)` | 163 | 156 | 149 | 0 | 26 | 0 | 116 |
-| `tensor(float)` | 168 | 162 | 160 | 0 | 32 | 0 | 122 |
+| `tensor(double)` | 163 | 156 | 149 | 113 | 26 | 0 | 3 |
+| `tensor(float)` | 168 | 162 | 160 | 119 | 32 | 0 | 4 |
 | `tensor(float8e4m3fn)` | 15 | 15 | 1 | 0 | 0 | 0 | 1 |
 | `tensor(float8e4m3fnuz)` | 15 | 15 | 12 | 0 | 9 | 1 | 2 |
 | `tensor(float8e5m2)` | 15 | 15 | 13 | 0 | 9 | 1 | 2 |
 | `tensor(float8e5m2fnuz)` | 15 | 15 | 12 | 0 | 9 | 1 | 2 |
 | `tensor(int16)` | 84 | 82 | 60 | 0 | 54 | 1 | 2 |
-| `tensor(int32)` | 113 | 104 | 95 | 0 | 31 | 0 | 62 |
-| `tensor(int64)` | 111 | 108 | 103 | 0 | 58 | 1 | 63 |
+| `tensor(int32)` | 113 | 104 | 95 | 59 | 31 | 0 | 4 |
+| `tensor(int64)` | 111 | 106 | 103 | 60 | 58 | 1 | 3 |
 | `tensor(int8)` | 92 | 90 | 24 | 0 | 23 | 0 | 1 |
 | `tensor(string)` | 54 | 53 | 38 | 0 | 34 | 0 | 1 |
 | `tensor(uint16)` | 82 | 80 | 58 | 0 | 52 | 1 | 2 |
 | `tensor(uint32)` | 96 | 92 | 65 | 0 | 58 | 1 | 2 |
 | `tensor(uint64)` | 96 | 92 | 65 | 0 | 58 | 1 | 2 |
-| `tensor(uint8)` | 93 | 91 | 75 | 0 | 61 | 0 | 10 |
+| `tensor(uint8)` | 93 | 91 | 75 | 9 | 61 | 0 | 1 |
 
 The table counts distinct standard ONNX operators. A type may be declared for a data input, a metadata input, an output, or a container. The same operator can appear in more than one outcome column when different fixtures use that type. Per-fixture input and output types, shapes, providers, and validation are recorded in the JSONL file.
 
 ## Fixture Outcomes
 
-Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). Percentages use the number of fixtures listed in the domain. [Separate numerical controls](../../audit/REFERENCE_CONTROLS.md)
+Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). This report incorporates **662 cases** replayed using executed TensorRT partitions. [Partition replay](../../audit/TENSORRT_COVERAGE.md#partition-aware-replay)
 
 | Operator domain | Listed | Returned outputs | SUCCESS | FALLBACK | MIXED | UNVERIFIED | UNKNOWN | FAIL | NOT TESTED | SKIPPED |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ONNX Core | 1989 | 1443 (72.5%) | 0 (0.0%) | 733 (36.9%) | 45 (2.3%) | 61 (3.1%) | 582 (29.3%) | 568 (28.6%) | 0 (0.0%) | 0 (0.0%) |
+| ONNX Core | 1989 | 1443 (72.5%) | 541 (27.2%) | 733 (36.9%) | 45 (2.3%) | 61 (3.1%) | 41 (2.1%) | 568 (28.6%) | 0 (0.0%) | 0 (0.0%) |
 | Microsoft Custom | 388 | 226 (58.2%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 226 (58.2%) | 0 (0.0%) | 159 (41.0%) | 0 (0.0%) | 3 (0.8%) |
 
 ### Detailed Runtime Outcomes
 
 | Outcome | Fixtures |
-| --- | ---: |
+| --- | --- |
+| `DIRECT_VALIDATED` | 541 |
 | `EXECUTION_ERROR` | 73 |
 | `FALLBACK_VALIDATED` | 733 |
 | `MIXED_VALIDATED` | 45 |
@@ -113,16 +114,16 @@ Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verd
 | `PROCESS_TERMINATED` | 10 |
 | `SESSION_ERROR` | 622 |
 | `SKIPPED_KNOWN_CRASH` | 3 |
-| `UNATTRIBUTED_VALIDATED` | 582 |
+| `UNATTRIBUTED_VALIDATED` | 41 |
 | `UNVERIFIED` | 287 |
 
 ## Corrected Repository Fixtures
 
 | Fixture | Observed result |
 | --- | --- |
-| `com.microsoft.QOrderedLongformerAttention` | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) `UNVERIFIED (FALLBACK)` |
 | `DequantizeLinear` | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) `FALLBACK_VALIDATED (FALLBACK)` |
 | `com.microsoft.DecoderMaskedSelfAttention` | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) `UNVERIFIED (FALLBACK)` |
+| `com.microsoft.QOrderedLongformerAttention` | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) `UNVERIFIED (FALLBACK)` |
 
 ## Basic ONNX Nodes — FP16 and BF16
 
@@ -130,170 +131,170 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 
 | ONNX Node | FP16 | BF16 |
 | --- | --- | --- |
-| [`Abs`](https://onnx.ai/onnx/operators/onnx__Abs.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Acos`](https://onnx.ai/onnx/operators/onnx__Acos.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Acosh`](https://onnx.ai/onnx/operators/onnx__Acosh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Add`](https://onnx.ai/onnx/operators/onnx__Add.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Abs`](https://onnx.ai/onnx/operators/onnx__Abs.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Acos`](https://onnx.ai/onnx/operators/onnx__Acos.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Acosh`](https://onnx.ai/onnx/operators/onnx__Acosh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Add`](https://onnx.ai/onnx/operators/onnx__Add.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`AffineGrid`](https://onnx.ai/onnx/operators/onnx__AffineGrid.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ArgMax`](https://onnx.ai/onnx/operators/onnx__ArgMax.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ArgMin`](https://onnx.ai/onnx/operators/onnx__ArgMin.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Asin`](https://onnx.ai/onnx/operators/onnx__Asin.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Asinh`](https://onnx.ai/onnx/operators/onnx__Asinh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Atan`](https://onnx.ai/onnx/operators/onnx__Atan.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Atanh`](https://onnx.ai/onnx/operators/onnx__Atanh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`AveragePool`](https://onnx.ai/onnx/operators/onnx__AveragePool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`BatchNormalization`](https://onnx.ai/onnx/operators/onnx__BatchNormalization.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ArgMax`](https://onnx.ai/onnx/operators/onnx__ArgMax.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ArgMin`](https://onnx.ai/onnx/operators/onnx__ArgMin.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Asin`](https://onnx.ai/onnx/operators/onnx__Asin.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Asinh`](https://onnx.ai/onnx/operators/onnx__Asinh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Atan`](https://onnx.ai/onnx/operators/onnx__Atan.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Atanh`](https://onnx.ai/onnx/operators/onnx__Atanh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`AveragePool`](https://onnx.ai/onnx/operators/onnx__AveragePool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`BatchNormalization`](https://onnx.ai/onnx/operators/onnx__BatchNormalization.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Bernoulli`](https://onnx.ai/onnx/operators/onnx__Bernoulli.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`BlackmanWindow`](https://onnx.ai/onnx/operators/onnx__BlackmanWindow.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Cast`](https://onnx.ai/onnx/operators/onnx__Cast.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`CastLike`](https://onnx.ai/onnx/operators/onnx__CastLike.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Ceil`](https://onnx.ai/onnx/operators/onnx__Ceil.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Cast`](https://onnx.ai/onnx/operators/onnx__Cast.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`CastLike`](https://onnx.ai/onnx/operators/onnx__CastLike.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Ceil`](https://onnx.ai/onnx/operators/onnx__Ceil.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`CenterCropPad`](https://onnx.ai/onnx/operators/onnx__CenterCropPad.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Clip`](https://onnx.ai/onnx/operators/onnx__Clip.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Clip`](https://onnx.ai/onnx/operators/onnx__Clip.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Col2Im`](https://onnx.ai/onnx/operators/onnx__Col2Im.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Compress`](https://onnx.ai/onnx/operators/onnx__Compress.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
-| [`Concat`](https://onnx.ai/onnx/operators/onnx__Concat.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Concat`](https://onnx.ai/onnx/operators/onnx__Concat.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ConcatFromSequence`](https://onnx.ai/onnx/operators/onnx__ConcatFromSequence.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`Constant`](https://onnx.ai/onnx/operators/onnx__Constant.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) |
-| [`ConstantOfShape`](https://onnx.ai/onnx/operators/onnx__ConstantOfShape.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ConstantOfShape`](https://onnx.ai/onnx/operators/onnx__ConstantOfShape.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Conv`](https://onnx.ai/onnx/operators/onnx__Conv.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
 | [`ConvTranspose`](https://onnx.ai/onnx/operators/onnx__ConvTranspose.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`Cos`](https://onnx.ai/onnx/operators/onnx__Cos.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Cosh`](https://onnx.ai/onnx/operators/onnx__Cosh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`CumSum`](https://onnx.ai/onnx/operators/onnx__CumSum.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Cos`](https://onnx.ai/onnx/operators/onnx__Cos.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Cosh`](https://onnx.ai/onnx/operators/onnx__Cosh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`CumSum`](https://onnx.ai/onnx/operators/onnx__CumSum.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`DFT`](https://onnx.ai/onnx/operators/onnx__DFT.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`DeformConv`](https://onnx.ai/onnx/operators/onnx__DeformConv.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`DepthToSpace`](https://onnx.ai/onnx/operators/onnx__DepthToSpace.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`DepthToSpace`](https://onnx.ai/onnx/operators/onnx__DepthToSpace.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`DequantizeLinear`](https://onnx.ai/onnx/operators/onnx__DequantizeLinear.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Det`](https://onnx.ai/onnx/operators/onnx__Det.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
-| [`Div`](https://onnx.ai/onnx/operators/onnx__Div.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Div`](https://onnx.ai/onnx/operators/onnx__Div.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Dropout`](https://onnx.ai/onnx/operators/onnx__Dropout.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) |
-| [`Einsum`](https://onnx.ai/onnx/operators/onnx__Einsum.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Elu`](https://onnx.ai/onnx/operators/onnx__Elu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Equal`](https://onnx.ai/onnx/operators/onnx__Equal.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Erf`](https://onnx.ai/onnx/operators/onnx__Erf.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Exp`](https://onnx.ai/onnx/operators/onnx__Exp.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Expand`](https://onnx.ai/onnx/operators/onnx__Expand.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`EyeLike`](https://onnx.ai/onnx/operators/onnx__EyeLike.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Flatten`](https://onnx.ai/onnx/operators/onnx__Flatten.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Floor`](https://onnx.ai/onnx/operators/onnx__Floor.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Einsum`](https://onnx.ai/onnx/operators/onnx__Einsum.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Elu`](https://onnx.ai/onnx/operators/onnx__Elu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Equal`](https://onnx.ai/onnx/operators/onnx__Equal.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Erf`](https://onnx.ai/onnx/operators/onnx__Erf.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Exp`](https://onnx.ai/onnx/operators/onnx__Exp.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Expand`](https://onnx.ai/onnx/operators/onnx__Expand.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`EyeLike`](https://onnx.ai/onnx/operators/onnx__EyeLike.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Flatten`](https://onnx.ai/onnx/operators/onnx__Flatten.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Floor`](https://onnx.ai/onnx/operators/onnx__Floor.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`GRU`](https://onnx.ai/onnx/operators/onnx__GRU.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`Gather`](https://onnx.ai/onnx/operators/onnx__Gather.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`GatherElements`](https://onnx.ai/onnx/operators/onnx__GatherElements.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`GatherND`](https://onnx.ai/onnx/operators/onnx__GatherND.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Gelu`](https://onnx.ai/onnx/operators/onnx__Gelu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Gemm`](https://onnx.ai/onnx/operators/onnx__Gemm.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`GlobalAveragePool`](https://onnx.ai/onnx/operators/onnx__GlobalAveragePool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`GlobalLpPool`](https://onnx.ai/onnx/operators/onnx__GlobalLpPool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`GlobalMaxPool`](https://onnx.ai/onnx/operators/onnx__GlobalMaxPool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Greater`](https://onnx.ai/onnx/operators/onnx__Greater.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`GreaterOrEqual`](https://onnx.ai/onnx/operators/onnx__GreaterOrEqual.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`GridSample`](https://onnx.ai/onnx/operators/onnx__GridSample.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
+| [`Gather`](https://onnx.ai/onnx/operators/onnx__Gather.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`GatherElements`](https://onnx.ai/onnx/operators/onnx__GatherElements.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`GatherND`](https://onnx.ai/onnx/operators/onnx__GatherND.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Gelu`](https://onnx.ai/onnx/operators/onnx__Gelu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Gemm`](https://onnx.ai/onnx/operators/onnx__Gemm.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`GlobalAveragePool`](https://onnx.ai/onnx/operators/onnx__GlobalAveragePool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`GlobalLpPool`](https://onnx.ai/onnx/operators/onnx__GlobalLpPool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`GlobalMaxPool`](https://onnx.ai/onnx/operators/onnx__GlobalMaxPool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Greater`](https://onnx.ai/onnx/operators/onnx__Greater.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`GreaterOrEqual`](https://onnx.ai/onnx/operators/onnx__GreaterOrEqual.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`GridSample`](https://onnx.ai/onnx/operators/onnx__GridSample.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
 | [`HammingWindow`](https://onnx.ai/onnx/operators/onnx__HammingWindow.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`HannWindow`](https://onnx.ai/onnx/operators/onnx__HannWindow.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`HardSigmoid`](https://onnx.ai/onnx/operators/onnx__HardSigmoid.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`HardSwish`](https://onnx.ai/onnx/operators/onnx__HardSwish.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Hardmax`](https://onnx.ai/onnx/operators/onnx__Hardmax.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Identity`](https://onnx.ai/onnx/operators/onnx__Identity.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`If`](https://onnx.ai/onnx/operators/onnx__If.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`HardSigmoid`](https://onnx.ai/onnx/operators/onnx__HardSigmoid.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`HardSwish`](https://onnx.ai/onnx/operators/onnx__HardSwish.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Hardmax`](https://onnx.ai/onnx/operators/onnx__Hardmax.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Identity`](https://onnx.ai/onnx/operators/onnx__Identity.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`If`](https://onnx.ai/onnx/operators/onnx__If.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`InstanceNormalization`](https://onnx.ai/onnx/operators/onnx__InstanceNormalization.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`IsInf`](https://onnx.ai/onnx/operators/onnx__IsInf.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`IsNaN`](https://onnx.ai/onnx/operators/onnx__IsNaN.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`LRN`](https://onnx.ai/onnx/operators/onnx__LRN.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`IsInf`](https://onnx.ai/onnx/operators/onnx__IsInf.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`IsNaN`](https://onnx.ai/onnx/operators/onnx__IsNaN.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`LRN`](https://onnx.ai/onnx/operators/onnx__LRN.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`LSTM`](https://onnx.ai/onnx/operators/onnx__LSTM.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`LayerNormalization`](https://onnx.ai/onnx/operators/onnx__LayerNormalization.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`LeakyRelu`](https://onnx.ai/onnx/operators/onnx__LeakyRelu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Less`](https://onnx.ai/onnx/operators/onnx__Less.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`LessOrEqual`](https://onnx.ai/onnx/operators/onnx__LessOrEqual.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Log`](https://onnx.ai/onnx/operators/onnx__Log.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`LogSoftmax`](https://onnx.ai/onnx/operators/onnx__LogSoftmax.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Loop`](https://onnx.ai/onnx/operators/onnx__Loop.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`LpNormalization`](https://onnx.ai/onnx/operators/onnx__LpNormalization.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`LpPool`](https://onnx.ai/onnx/operators/onnx__LpPool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`MatMul`](https://onnx.ai/onnx/operators/onnx__MatMul.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Max`](https://onnx.ai/onnx/operators/onnx__Max.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`MaxPool`](https://onnx.ai/onnx/operators/onnx__MaxPool.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
+| [`LayerNormalization`](https://onnx.ai/onnx/operators/onnx__LayerNormalization.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`LeakyRelu`](https://onnx.ai/onnx/operators/onnx__LeakyRelu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Less`](https://onnx.ai/onnx/operators/onnx__Less.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`LessOrEqual`](https://onnx.ai/onnx/operators/onnx__LessOrEqual.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Log`](https://onnx.ai/onnx/operators/onnx__Log.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`LogSoftmax`](https://onnx.ai/onnx/operators/onnx__LogSoftmax.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Loop`](https://onnx.ai/onnx/operators/onnx__Loop.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`LpNormalization`](https://onnx.ai/onnx/operators/onnx__LpNormalization.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`LpPool`](https://onnx.ai/onnx/operators/onnx__LpPool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`MatMul`](https://onnx.ai/onnx/operators/onnx__MatMul.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Max`](https://onnx.ai/onnx/operators/onnx__Max.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`MaxPool`](https://onnx.ai/onnx/operators/onnx__MaxPool.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
 | [`MaxRoiPool`](https://onnx.ai/onnx/operators/onnx__MaxRoiPool.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`MaxUnpool`](https://onnx.ai/onnx/operators/onnx__MaxUnpool.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`Mean`](https://onnx.ai/onnx/operators/onnx__Mean.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`MeanVarianceNormalization`](https://onnx.ai/onnx/operators/onnx__MeanVarianceNormalization.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`MeanVarianceNormalization`](https://onnx.ai/onnx/operators/onnx__MeanVarianceNormalization.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`MelWeightMatrix`](https://onnx.ai/onnx/operators/onnx__MelWeightMatrix.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Min`](https://onnx.ai/onnx/operators/onnx__Min.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Mish`](https://onnx.ai/onnx/operators/onnx__Mish.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Mod`](https://onnx.ai/onnx/operators/onnx__Mod.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Mul`](https://onnx.ai/onnx/operators/onnx__Mul.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Min`](https://onnx.ai/onnx/operators/onnx__Min.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Mish`](https://onnx.ai/onnx/operators/onnx__Mish.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Mod`](https://onnx.ai/onnx/operators/onnx__Mod.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Mul`](https://onnx.ai/onnx/operators/onnx__Mul.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Multinomial`](https://onnx.ai/onnx/operators/onnx__Multinomial.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | — |
-| [`Neg`](https://onnx.ai/onnx/operators/onnx__Neg.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Neg`](https://onnx.ai/onnx/operators/onnx__Neg.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`NegativeLogLikelihoodLoss`](https://onnx.ai/onnx/operators/onnx__NegativeLogLikelihoodLoss.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`NonZero`](https://onnx.ai/onnx/operators/onnx__NonZero.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`OneHot`](https://onnx.ai/onnx/operators/onnx__OneHot.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
+| [`NonZero`](https://onnx.ai/onnx/operators/onnx__NonZero.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`OneHot`](https://onnx.ai/onnx/operators/onnx__OneHot.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
 | [`Optional`](https://onnx.ai/onnx/operators/onnx__Optional.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`OptionalGetElement`](https://onnx.ai/onnx/operators/onnx__OptionalGetElement.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`OptionalHasElement`](https://onnx.ai/onnx/operators/onnx__OptionalHasElement.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
-| [`PRelu`](https://onnx.ai/onnx/operators/onnx__PRelu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Pad`](https://onnx.ai/onnx/operators/onnx__Pad.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Pow`](https://onnx.ai/onnx/operators/onnx__Pow.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`PRelu`](https://onnx.ai/onnx/operators/onnx__PRelu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Pad`](https://onnx.ai/onnx/operators/onnx__Pad.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Pow`](https://onnx.ai/onnx/operators/onnx__Pow.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`QuantizeLinear`](https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`RNN`](https://onnx.ai/onnx/operators/onnx__RNN.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
 | [`RandomNormal`](https://onnx.ai/onnx/operators/onnx__RandomNormal.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | — |
 | [`RandomNormalLike`](https://onnx.ai/onnx/operators/onnx__RandomNormalLike.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | — |
 | [`RandomUniform`](https://onnx.ai/onnx/operators/onnx__RandomUniform.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | — |
 | [`RandomUniformLike`](https://onnx.ai/onnx/operators/onnx__RandomUniformLike.html) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) | — |
-| [`Reciprocal`](https://onnx.ai/onnx/operators/onnx__Reciprocal.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Reciprocal`](https://onnx.ai/onnx/operators/onnx__Reciprocal.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ReduceL1`](https://onnx.ai/onnx/operators/onnx__ReduceL1.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ReduceL2`](https://onnx.ai/onnx/operators/onnx__ReduceL2.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ReduceLogSum`](https://onnx.ai/onnx/operators/onnx__ReduceLogSum.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ReduceLogSumExp`](https://onnx.ai/onnx/operators/onnx__ReduceLogSumExp.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ReduceLogSum`](https://onnx.ai/onnx/operators/onnx__ReduceLogSum.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ReduceLogSumExp`](https://onnx.ai/onnx/operators/onnx__ReduceLogSumExp.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ReduceMax`](https://onnx.ai/onnx/operators/onnx__ReduceMax.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ReduceMean`](https://onnx.ai/onnx/operators/onnx__ReduceMean.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`ReduceMin`](https://onnx.ai/onnx/operators/onnx__ReduceMin.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ReduceProd`](https://onnx.ai/onnx/operators/onnx__ReduceProd.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ReduceProd`](https://onnx.ai/onnx/operators/onnx__ReduceProd.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`ReduceSum`](https://onnx.ai/onnx/operators/onnx__ReduceSum.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`ReduceSumSquare`](https://onnx.ai/onnx/operators/onnx__ReduceSumSquare.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Relu`](https://onnx.ai/onnx/operators/onnx__Relu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Reshape`](https://onnx.ai/onnx/operators/onnx__Reshape.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Relu`](https://onnx.ai/onnx/operators/onnx__Relu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Reshape`](https://onnx.ai/onnx/operators/onnx__Reshape.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Resize`](https://onnx.ai/onnx/operators/onnx__Resize.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ReverseSequence`](https://onnx.ai/onnx/operators/onnx__ReverseSequence.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
+| [`ReverseSequence`](https://onnx.ai/onnx/operators/onnx__ReverseSequence.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
 | [`RoiAlign`](https://onnx.ai/onnx/operators/onnx__RoiAlign.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
-| [`Round`](https://onnx.ai/onnx/operators/onnx__Round.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
+| [`Round`](https://onnx.ai/onnx/operators/onnx__Round.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
 | [`STFT`](https://onnx.ai/onnx/operators/onnx__STFT.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Scan`](https://onnx.ai/onnx/operators/onnx__Scan.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ScatterElements`](https://onnx.ai/onnx/operators/onnx__ScatterElements.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ScatterND`](https://onnx.ai/onnx/operators/onnx__ScatterND.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Selu`](https://onnx.ai/onnx/operators/onnx__Selu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
+| [`Scan`](https://onnx.ai/onnx/operators/onnx__Scan.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ScatterElements`](https://onnx.ai/onnx/operators/onnx__ScatterElements.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ScatterND`](https://onnx.ai/onnx/operators/onnx__ScatterND.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Selu`](https://onnx.ai/onnx/operators/onnx__Selu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
 | [`SequenceAt`](https://onnx.ai/onnx/operators/onnx__SequenceAt.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`SequenceConstruct`](https://onnx.ai/onnx/operators/onnx__SequenceConstruct.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`SequenceInsert`](https://onnx.ai/onnx/operators/onnx__SequenceInsert.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`SequenceMap`](https://onnx.ai/onnx/operators/onnx__SequenceMap.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | — |
-| [`Shape`](https://onnx.ai/onnx/operators/onnx__Shape.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) |
-| [`Shrink`](https://onnx.ai/onnx/operators/onnx__Shrink.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Sigmoid`](https://onnx.ai/onnx/operators/onnx__Sigmoid.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Sign`](https://onnx.ai/onnx/operators/onnx__Sign.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Sin`](https://onnx.ai/onnx/operators/onnx__Sin.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Sinh`](https://onnx.ai/onnx/operators/onnx__Sinh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Size`](https://onnx.ai/onnx/operators/onnx__Size.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) |
-| [`Slice`](https://onnx.ai/onnx/operators/onnx__Slice.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Shape`](https://onnx.ai/onnx/operators/onnx__Shape.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
+| [`Shrink`](https://onnx.ai/onnx/operators/onnx__Shrink.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Sigmoid`](https://onnx.ai/onnx/operators/onnx__Sigmoid.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Sign`](https://onnx.ai/onnx/operators/onnx__Sign.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Sin`](https://onnx.ai/onnx/operators/onnx__Sin.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Sinh`](https://onnx.ai/onnx/operators/onnx__Sinh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Size`](https://onnx.ai/onnx/operators/onnx__Size.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
+| [`Slice`](https://onnx.ai/onnx/operators/onnx__Slice.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Softmax`](https://onnx.ai/onnx/operators/onnx__Softmax.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`SoftmaxCrossEntropyLoss`](https://onnx.ai/onnx/operators/onnx__SoftmaxCrossEntropyLoss.html) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Softplus`](https://onnx.ai/onnx/operators/onnx__Softplus.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Softsign`](https://onnx.ai/onnx/operators/onnx__Softsign.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`SpaceToDepth`](https://onnx.ai/onnx/operators/onnx__SpaceToDepth.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Split`](https://onnx.ai/onnx/operators/onnx__Split.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Softplus`](https://onnx.ai/onnx/operators/onnx__Softplus.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Softsign`](https://onnx.ai/onnx/operators/onnx__Softsign.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`SpaceToDepth`](https://onnx.ai/onnx/operators/onnx__SpaceToDepth.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Split`](https://onnx.ai/onnx/operators/onnx__Split.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`SplitToSequence`](https://onnx.ai/onnx/operators/onnx__SplitToSequence.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
-| [`Sqrt`](https://onnx.ai/onnx/operators/onnx__Sqrt.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Squeeze`](https://onnx.ai/onnx/operators/onnx__Squeeze.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Sub`](https://onnx.ai/onnx/operators/onnx__Sub.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Sum`](https://onnx.ai/onnx/operators/onnx__Sum.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Tan`](https://onnx.ai/onnx/operators/onnx__Tan.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Tanh`](https://onnx.ai/onnx/operators/onnx__Tanh.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`ThresholdedRelu`](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Tile`](https://onnx.ai/onnx/operators/onnx__Tile.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`TopK`](https://onnx.ai/onnx/operators/onnx__TopK.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | — |
-| [`Transpose`](https://onnx.ai/onnx/operators/onnx__Transpose.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
-| [`Trilu`](https://onnx.ai/onnx/operators/onnx__Trilu.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Sqrt`](https://onnx.ai/onnx/operators/onnx__Sqrt.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Squeeze`](https://onnx.ai/onnx/operators/onnx__Squeeze.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Sub`](https://onnx.ai/onnx/operators/onnx__Sub.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Sum`](https://onnx.ai/onnx/operators/onnx__Sum.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Tan`](https://onnx.ai/onnx/operators/onnx__Tan.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Tanh`](https://onnx.ai/onnx/operators/onnx__Tanh.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`ThresholdedRelu`](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Tile`](https://onnx.ai/onnx/operators/onnx__Tile.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`TopK`](https://onnx.ai/onnx/operators/onnx__TopK.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | — |
+| [`Transpose`](https://onnx.ai/onnx/operators/onnx__Transpose.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Trilu`](https://onnx.ai/onnx/operators/onnx__Trilu.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 | [`Unique`](https://onnx.ai/onnx/operators/onnx__Unique.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | — |
 | [`Unsqueeze`](https://onnx.ai/onnx/operators/onnx__Unsqueeze.html) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
-| [`Where`](https://onnx.ai/onnx/operators/onnx__Where.html) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-777777?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
+| [`Where`](https://onnx.ai/onnx/operators/onnx__Where.html) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) |
 
 ## Microsoft Custom Nodes
 
@@ -336,13 +337,13 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.FusedMatMulActivation`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMulActivation) | 4 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 4 | — |
 | [`com.microsoft.GatedRelativePositionBias`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatedRelativePositionBias) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
 | [`com.microsoft.GatherBlockQuantized`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherBlockQuantized) | 11 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 11 | — |
-| [`com.microsoft.GatherND`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherND) | 16 | 13 (81.2%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 13 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | `FALLBACK` 6, `UNKNOWN` 7 |
-| [`com.microsoft.Gelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Gelu) | 4 | 3 (75.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `UNKNOWN` 3 |
+| [`com.microsoft.GatherND`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherND) | 16 | 13 (81.2%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 13 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | `DIRECT` 7, `FALLBACK` 6 |
+| [`com.microsoft.Gelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Gelu) | 4 | 3 (75.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `DIRECT` 3 |
 | [`com.microsoft.GemmFastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmFastGelu) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.GemmFloat8`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmFloat8) | 15 | 1 (6.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 14 | `FALLBACK` 1 |
 | [`com.microsoft.GemmaRotaryEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmaRotaryEmbedding) | 1 | 1 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 | `FALLBACK` 1 |
 | [`com.microsoft.GreedySearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GreedySearch) | 1 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
-| [`com.microsoft.GridSample`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GridSample) | 15 | 1 (6.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 14 | `UNKNOWN` 1 |
+| [`com.microsoft.GridSample`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GridSample) | 15 | 1 (6.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 14 | `DIRECT` 1 |
 | [`com.microsoft.GroupNorm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GroupNorm) | 3 | 2 (66.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `FALLBACK` 2 |
 | [`com.microsoft.GroupQueryAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GroupQueryAttention) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.Inverse`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Inverse) | 3 | 3 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 | `FALLBACK` 3 |
@@ -364,7 +365,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.NhwcMaxPool`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.NhwcMaxPool) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
 | [`com.microsoft.PackedAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.PackedAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.PackedMultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.PackedMultiHeadAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
-| [`com.microsoft.Pad`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Pad) | 3 | 3 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 | `UNKNOWN` 3 |
+| [`com.microsoft.Pad`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Pad) | 3 | 3 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 | `DIRECT` 3 |
 | [`com.microsoft.QAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QAttention) | 4 | 3 (75.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 3 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `FALLBACK` 3 |
 | [`com.microsoft.QGemm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QGemm) | 3 | 2 (66.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `FALLBACK` 2 |
 | [`com.microsoft.QLinearAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QLinearAdd) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
@@ -388,7 +389,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.QuantizeLinear`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuantizeLinear) | 7 | 6 (85.7%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 6 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `FALLBACK` 6 |
 | [`com.microsoft.QuantizeWithOrder`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuantizeWithOrder) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
 | [`com.microsoft.QuickGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuickGelu) | 4 | 4 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 4 | `FALLBACK` 4 |
-| [`com.microsoft.Range`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Range) | 5 | 5 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 5 | `FALLBACK` 3, `UNKNOWN` 2 |
+| [`com.microsoft.Range`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Range) | 5 | 5 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 5 | `DIRECT` 2, `FALLBACK` 3 |
 | [`com.microsoft.ReduceSumInteger`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ReduceSumInteger) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.RelativePositionBias`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RelativePositionBias) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
 | [`com.microsoft.RemovePadding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RemovePadding) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `FALLBACK` 2 |
@@ -406,7 +407,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.Tokenizer`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Tokenizer) | 1 | 1 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 | `FALLBACK` 1 |
 | [`com.microsoft.TorchEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.TorchEmbedding) | 12 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 12 | — |
 | [`com.microsoft.TransposeMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.TransposeMatMul) | 4 | 4 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 4 | `FALLBACK` 4 |
-| [`com.microsoft.Trilu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Trilu) | 13 | 11 (84.6%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 11 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `FALLBACK` 5, `UNKNOWN` 6 |
+| [`com.microsoft.Trilu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Trilu) | 13 | 11 (84.6%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 11 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 6, `FALLBACK` 5 |
 | [`com.microsoft.UnfoldTensor`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.UnfoldTensor) | 16 | 13 (81.2%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 13 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | `FALLBACK` 13 |
 | [`com.microsoft.Unique`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Unique) | 15 | 2 (13.3%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 13 | `FALLBACK` 2 |
 | [`com.microsoft.WhisperBeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.WhisperBeamSearch) | 0 | — | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) | — |

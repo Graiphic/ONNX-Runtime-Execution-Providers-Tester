@@ -3,7 +3,6 @@
 import argparse
 import base64
 from contextlib import chdir
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -80,27 +79,18 @@ def run_case(case, op_version):
     target_names = name_targets(model, case['operator'])
     feeds = {name: decode_value(value) for name, value in case['inputs'].items()}
     expected, oracle = reference(case, model, feeds, decode_value)
-    target_matches = []
     with TemporaryDirectory(prefix='ort-trt-control-') as scratch, chdir(scratch):
         options, providers = session_config(TRT, Path(scratch) / 'profile')
-        providers[0][1]['trt_dump_subgraphs'] = 'True'
         session = ort.InferenceSession(model.SerializeToString(), sess_options=options, providers=providers, enable_fallback=False)
         outputs = session.run(None, feeds)
-        placement = read_placement(Path(session.end_profiling()), target_names, TRT)
-        named = {(node.name, node.domain, node.op_type) for node in model.graph.node if node.name in target_names}
-        for event in placement['kernel_events']:
-            event_name = event['node']
-            if event['provider'] != TRT or Path(event_name).name != event_name:
-                continue
-            partition = Path(f'{event_name}.onnx')
-            if partition.is_file():
-                dump = onnx.load(partition, load_external_data=False)
-                actual_nodes = {(node.name, node.domain, node.op_type) for node in dump.graph.node}
-                if matched := sorted(named & actual_nodes):
-                    target_matches.append({'event': event, 'matching_nodes': [list(node) for node in matched],
-                                           'partition_sha256': hashlib.sha256(partition.read_bytes()).hexdigest()})
+        placement = read_placement(Path(session.end_profiling()), target_names, TRT, model=model, partition_dir=Path(scratch))
     compare_typed(outputs, expected)
-    assert {node[0] for partition in target_matches for node in partition['matching_nodes']} == set(target_names) and target_names
+    partitions = placement.get('tensorrt_partitions', [])
+    assert placement['placement'] == 'DIRECT' and partitions
+    assert {node['name'] for partition in partitions for node in partition['targets']} == set(target_names)
+    target_matches = [{'event': {'node': item['event'], 'op': item['op'], 'provider': item['provider']},
+                       'matching_nodes': [[target['name'], target['domain'], target['op']] for target in item['targets']],
+                       'partition_sha256': item['partition_sha256']} for item in partitions]
     return {'model_opset': op_version, 'id': case['id'], 'operator': case['operator'], 'onnxruntime': ort.__version__,
             'model_sha256': digest_bytes(original), 'source_fixture_sha256': digest_bytes(canonical_json(case)),
             'expected_sha256': digest_bytes(canonical_json([encode_value(value) for value in expected])),

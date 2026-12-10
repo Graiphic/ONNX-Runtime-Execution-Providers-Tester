@@ -877,7 +877,7 @@ def generate_full_readme_for_opset(opset: int):
   Both operator tables use the same verdicts and percentages use the number of listed cases in that domain.
   <code>Returned outputs</code> includes all completed inferences. In current reports, <code>SUCCESS</code> requires
   validated outputs and direct attribution. A case that returns outputs without a reference is <code>UNVERIFIED</code>.
-  A TensorRT fused event can leave the original node's attribution <code>UNKNOWN</code>.
+  An executed TensorRT kernel can identify its target through the dumped partition. Missing attribution remains <code>UNKNOWN</code>.
 </p>
 """)
         write_table(out, "ONNX Core Operators", rows_basic)

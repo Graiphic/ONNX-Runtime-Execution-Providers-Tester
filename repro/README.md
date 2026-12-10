@@ -67,6 +67,8 @@ For `CUDAExecutionProvider`, pass `--cuda-dlls` and `--cudnn-dlls` with their Wi
 
 ## Verify TensorRT Partition Controls
 
+Both inference runners enable TensorRT partition dumps in a fresh temporary directory for each case. The profile's executed kernel name identifies the dump, and the original node name, operator type and domain establish target attribution inside it. The JSON result records matched `tensorrt_partitions` and their digests. The original model's output comparison continues to determine numerical validity. [Replay and method](../audit/TENSORRT_COVERAGE.md#partition-aware-replay)
+
 Use the NVIDIA Python environment and the `base` manifest for opset 20, 22 or 28. Set `$cudaDlls`, `$cudnnDlls` and `$tensorrtDlls` to the corresponding Windows DLL directories. The script compares numerical outputs and matches the named original operator in the partition whose kernel actually ran. [Measured controls](../audit/TENSORRT_COVERAGE.md#executed-partition-controls)
 
 ```powershell

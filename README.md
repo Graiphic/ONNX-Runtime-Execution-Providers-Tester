@@ -68,14 +68,14 @@
   <tbody>
     <tr><td>CPU</td><td>1.32.0</td><td>162</td><td>162</td><td>—</td><td>157</td><td>Rejected</td></tr>
     <tr><td>CUDA</td><td>1.32.0</td><td>130</td><td>125</td><td>—</td><td>121</td><td>Rejected</td></tr>
-    <tr><td>TensorRT</td><td>1.32.0</td><td>124¹</td><td>125¹</td><td>—</td><td>125¹</td><td>Rejected</td></tr>
+    <tr><td>TensorRT</td><td>1.32.0</td><td>122</td><td>123</td><td>—</td><td>123</td><td>Rejected</td></tr>
     <tr><td>DirectML</td><td>1.24.4</td><td>140</td><td>108</td><td>94</td><td>Rejected</td><td>Rejected</td></tr>
     <tr><td>OpenVINO CPU</td><td>1.24.1</td><td>111¹</td><td>113¹</td><td>113¹</td><td>Rejected</td><td>Rejected</td></tr>
   </tbody>
 </table>
 
 <p>
-  This table summarizes the original inference pass. Counts show standard ONNX cases with validated outputs and direct attribution. Cells marked ¹ show validated outputs with compute observed only on the requested EP and unknown attribution for the target node. “Rejected” indicates a model-opset load refusal. A dash indicates a configuration outside the campaign.
+  This table summarizes the inference pass with the TensorRT partition replay applied. Counts show standard ONNX cases with validated outputs and direct attribution. Cells marked ¹ show validated outputs with compute observed only on the requested EP and unknown attribution for the target node. “Rejected” indicates a model-opset load refusal. A dash indicates a configuration outside the campaign.
 </p>
 
 <p><img src="./cuda-by-opset.png" alt="CUDA placement and validation by model opset" /></p>

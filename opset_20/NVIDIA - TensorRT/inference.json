@@ -12,8 +12,6 @@
   "cases": [
     {
       "operator": "Abs",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -29,17 +27,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "26276a2041f95d33c302f23a5dbc08570b8e9aaee325a07cfc21b602335b0dad",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Abs_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Abs_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d2db2f2fc51ca942c336505077facd503e7172a5af1c558b5fffdfe1ae56dae7",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Abs"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Acos",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -55,17 +76,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "2074300caaac5d096951c7c958825b1ecabccb4e81d73738c751ae7aca007d39",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Acos_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Acos_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "f6ff586b07a06c7c466ef8257be079b35e1b955273869a8c78a0395fffab6085",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Acos"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Acosh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -81,17 +125,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "964c0c368cedfdd40712d6c9f43054e36a34e998292e0522fd6a1a6ce7c6a57f",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Acosh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Acosh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "a707a08be7337bde7250556105c11adee30404853d8fb897ff460b2ef0142b11",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Acosh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Add",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -114,9 +181,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "d9f3b65e206fdf80375f6a3c0f6a7d7cc86fcd7fa23b0747b80689384c45be95",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Add_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Add_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8ba0851dc5403d9a563c9e4251220c9690a6d9c359f70c4ba0a708a06e75a62e",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Add"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -166,8 +258,6 @@
     },
     {
       "operator": "And",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -190,17 +280,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "34b7ba8dee891aff617a607a8d1c0660d8e7966f65da9b6bb6131f9611124c60",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_And_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_And_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "71be2aa0f7d62580e0023648508bdd2ad4d9c0c28064d8c72bac33a8bbdcd56a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "And"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "ArgMax",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -217,17 +330,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5371cd2485d9566265861e8c4e3b7888d9784798952111dd667c6ba21a5a81d4",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_ArgMax_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_ArgMax_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "7fe2a7e1d2e3eb04e95db738b42331a2cf83681bde862cb0c18dbb1354311acb",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ArgMax"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "ArgMin",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -244,17 +380,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "af400cad16bce800f48786c6f3fa42f94216ba4d67cb2ad5e929791ef7f1c33b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_ArgMin_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_ArgMin_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "f7e7add0c5d60028f9f2cc6c809aa811ec3d401396d3dfb5c988fa0300b6b677",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ArgMin"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Asin",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -270,17 +429,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "63d2af75dc3934f29a73254f451cbb5d031d60c10bfa6d51087ff910e1555497",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Asin_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Asin_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "3ac7a93be0769d4273cd4fba49802a7bfeb68113e0e2b4d429fd60ef97621e97",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Asin"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Asinh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -296,17 +478,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "60ad0a3a9a63fe8d40b4b375a5c4d025ab1941dd3c8778492ee3555667b9c992",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Asinh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Asinh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "76329b175199fe310b7c73144333ee5cdd352ac4fb8ccf2f8f80c47be82f3fc0",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Asinh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Atan",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -322,17 +527,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ef46deed7a32507b63034b296f30326bd42fac2069c6b774519ede4a4f68d198",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Atan_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Atan_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "51f524b870b6de0253bddd61cea80f28178828d4ff3dafb8c8a9b12524933bc2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Atan"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Atanh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -348,9 +576,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "aebc07346eccefb4d426d08345d7b958a369c4b59bb17a53a056d89adceb32d7",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Atanh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Atanh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "7bd87b48ca6e5fba6d960e51711c79ef72248874c871b704c92ec617acce21ec",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Atanh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -366,8 +619,6 @@
     },
     {
       "operator": "AveragePool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -385,17 +636,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "321d6ca43f0d1b973db92805bbf50a1e3ee6db1c33ed5830caf09d00959d2da6",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_averagepool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_averagepool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "ccc48377247d8e0fabf89021f82e9b5aa475f8c7e5737a31ab0df25d9e519a88",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "AveragePool"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "BatchNormalization",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -437,17 +711,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "6a3e2b9f7e8bd0381151fbbf0873964c20c4baf1ef9f5ef47913d6e40b113ac2",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_batchnorm_graph_6539073455407032523_0_0",
+          "op": "TRTKernel_graph_batchnorm_graph_6539073455407032523_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "3c648bc9de5d1a396ca2a1a2b18fa8998b3f952e6498cb540c574ea4f2c11ac2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "BatchNormalization"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Bernoulli",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -464,10 +761,18 @@
           ]
         }
       },
+      "status": "UNKNOWN",
+      "executed": true,
+      "model_sha256": "ec932cae11f46d7dd2add5a93c5b146a1cf53716de70a67d17d7b6a16df570c3",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "placement": "UNKNOWN",
       "providers": [
         "TensorrtExecutionProvider"
       ],
+      "matched_targets": [],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
@@ -675,8 +980,6 @@
     },
     {
       "operator": "BlackmanWindow",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -689,17 +992,40 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "f5e6cda44d8cf56ee587e75124d5235372a1e0c62b7c03a21d6dff848b1f59f8",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_blackmanwindow_graph_1204071518706011036_0_0",
+          "op": "TRTKernel_graph_blackmanwindow_graph_1204071518706011036_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d3ba7e452d5f9dc0e446a0f9949e6cd567ab755d673c3f5457b339737f890253",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "BlackmanWindow"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Cast",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -715,17 +1041,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "59730fa5bd6e0b9560cb9cbff1381e8a56e5c42e81b8fb9d5376df2203555aee",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_cast_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_cast_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "55fa1adb3d2d6779dfc39ce40dd3bd7a3ac8e23b6c128ea1698381ac577d525c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Cast"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "CastLike",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -748,17 +1097,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ca368a95217981ed9a60df55e9ba248ffaa6a2191f7358246a348322d96062e1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_castlike_graph_1623076392714857482_0_0",
+          "op": "TRTKernel_graph_castlike_graph_1623076392714857482_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8d47e1bb8b1c03d57fd4af48300740bbf1c84ada1ba5eefdcfd2deadb08dfb31",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "CastLike"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Ceil",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -774,17 +1146,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "56c9be5246b559e4dc5aa49b3af180acec1cc1dab7f3f01858eb1f2444aa8bc1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Ceil_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Ceil_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8593e07632a1a885fbb438b00309bc4d75476ebf3b7726a0dadf44372d40462a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Ceil"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Celu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -800,17 +1195,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "8d154df08caea6502c62512c6efafba57f16080b5c24ea9f49da0e4cf334c51e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Celu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Celu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "61efbbe7fe49e319c7bebcd63b33032416a28b5432b5318a27eedf07b682f519",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Celu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "CenterCropPad",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -834,17 +1252,23 @@
           ]
         }
       },
+      "status": "UNKNOWN",
+      "executed": true,
+      "model_sha256": "a4578e76ddd82c26db093acc0ba985a167a35466fedee119db1e9957362cca33",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "placement": "UNKNOWN",
       "providers": [
         "TensorrtExecutionProvider"
       ],
+      "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Clip",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -872,9 +1296,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "3477d0da680a5f230d8421280c0e3110f448088cdbd5dfc94f4a640b10ef8a24",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_clip_graph_4599601511368819969_0_0",
+          "op": "TRTKernel_graph_clip_graph_4599601511368819969_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "53ea1bc38d398664e4d62b8b327c55f0b9b7eacc791ceb322f35defa0032c888",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Clip"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -951,8 +1400,6 @@
     },
     {
       "operator": "Concat",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -982,9 +1429,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4dc92a488fa0a4c22c1e28463c0b154625e0ed31c145c4eff522ef28ea418625",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_concat_graph_5893694346076487576_0_0",
+          "op": "TRTKernel_graph_concat_graph_5893694346076487576_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "4efc5ca589442177e50f1d8e6770d682a614772be466f000082b30de1e7e6c19",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Concat"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -1029,8 +1501,6 @@
     },
     {
       "operator": "ConstantOfShape",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1045,17 +1515,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "c2cc7a7e296f9c646d830f69d65a5f9d677bcdfc5d5cc747abc941d56e413ae6",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_constantofshape_graph_1195494867921968083_0_0",
+          "op": "TRTKernel_graph_constantofshape_graph_1195494867921968083_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "4d76d40d95e5c46d6d484b076b0b70f90ce2609bbf5d9831dfdd6c3b4b959adc",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ConstantOfShape"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Conv",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1088,9 +1581,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "0949e599951aa216830469ab84bb75e2024ffc6c8d71ddce1225ea6fd5dbce9d",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_conv_graph_16500608554293032187_0_0",
+          "op": "TRTKernel_graph_conv_graph_16500608554293032187_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "aeb1ebe88cfef519fb6d73373f9661e0a465d908340c38f4d8b5f10b31d2e2d0",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Conv"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -1146,8 +1664,6 @@
     },
     {
       "operator": "ConvTranspose",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1180,17 +1696,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ddaacf5afb5de6739ece84891db4619d8fd7eb661e781532c22e775416d30a9b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_convtranspose_graph_16500608554293032187_0_0",
+          "op": "TRTKernel_graph_convtranspose_graph_16500608554293032187_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "21c1f751a4086540fe9d841c177f3e1965140c9ee6d22619f83ad16c7bf0d7de",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ConvTranspose"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Cos",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1206,17 +1745,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5b18affa483593651b1be000ad0a01896d4a589a1922f91299cbd3f6d6ff9ef1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Cos_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Cos_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "18ed0c1064d52bb535fee780e3c6b48b9f044d11f3ab467704d98f9e0a1c8377",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Cos"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Cosh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1232,17 +1794,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "514361de9148dd5b2a1d6e769cd320aa750a04033cc6a40c759196e8670880e4",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Cosh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Cosh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6dd468a0fb419c78b7132c6c70ba1719847cb3a1e8d4e9ce7aa47602602f0137",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Cosh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "CumSum",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1264,9 +1849,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "3a343e9b7f473fb15bfdc8d808795b53c6118539f24ee69c00adb97be3b86795",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_cumsum_graph_2428331730315624584_0_0",
+          "op": "TRTKernel_graph_cumsum_graph_2428331730315624584_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "708226731fe262c8c502815a608ddbb7e2cc5f068c680e05abfc6439c24a361d",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "CumSum"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -1316,8 +1926,6 @@
     },
     {
       "operator": "DeformConv",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1353,17 +1961,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "d94a237ba69f83589925ef79447466bb760e5d82d81509e509a29910da141ab4",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_deformconv_graph_5340411537134921640_0_0",
+          "op": "TRTKernel_graph_deformconv_graph_5340411537134921640_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "5819ac70d560f01a4690b74b95e9290711043f2bffb290181792fbeb7ba1ab13",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "DeformConv"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "DepthToSpace",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1381,9 +2012,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "670247b69782b7c20a8f479bbddfc9d0bc1017d72502fb049d5d6def02ac4e4a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_depthtospace_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_depthtospace_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "821f204c0d08da0bd3d0d6848f60f40dcfecdb6a5b12c9ca424d6c9642bc7c85",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "DepthToSpace"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -1438,8 +2094,6 @@
     },
     {
       "operator": "Div",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1462,9 +2116,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "364efd97162d24f4f35562f2921b593ad461d04e0ed1f3834c95fe6c6390724a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Div_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Div_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d3551b27981a71c2425ab7751075cfd94dc7815b20fd8b45f8d3cbb8e0058b3c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Div"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -1545,8 +2224,6 @@
     },
     {
       "operator": "Einsum",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1569,17 +2246,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "83c4f3ff4ed9dc5e5ccd71de379191bcb819122241253ee21d6803b32c8feb84",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_einsum_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_einsum_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "a6da794d99b4611e8a14dad21810b7480a6b8dc8506f92060a79b5c6aeda5ad2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Einsum"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Elu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1595,17 +2295,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "54d23ba1373eb53e5b44e4259bf06f149f5f88e25a43fe940e2f512b902a5cdc",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Elu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Elu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "cdc48f8b5a399a4068ef416f8df2bfbccc19569775287433ddb8d81a44222b2a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Elu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Equal",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1628,17 +2351,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "aaf95901ccccc6d43fd47a3eac96e5e20cf3655e8802201af1098ce240afe9e3",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Equal_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Equal_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "1d63d6df69f9dfbd7a818980251203fd0b86fbf74c365e046dcfcdb51edbdca5",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Equal"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Erf",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1654,17 +2400,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "759440768408c3750a6bc5013dbdb3c504e7f17a0669f7311dc3c1a133938c38",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Erf_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Erf_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "98d00df0fcb4d7ae8303926acd821e4ad8948e9d44f463e16c821aec5b7832c5",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Erf"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Exp",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1680,17 +2449,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "fed561ffd2a6efaf24493fd6c243cdebc1fc9fd814d0c3693d1f58501fcc7854",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Exp_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Exp_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "765b2e2285cbdf00a300a242fc2615437bb3dca8cc441f6361ef876fb088522d",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Exp"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Expand",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1712,17 +2504,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "75fb5321876d63b0b8ca644875f03bea7806f695d5f3ea931705fb6b99ee6a40",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_expand_graph_11722283230786401652_0_0",
+          "op": "TRTKernel_graph_expand_graph_11722283230786401652_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "725f1f4e65377278d80ee2df3e2496d1b25248319b5ae34a99b1187117b9f64a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Expand"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "EyeLike",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1738,17 +2553,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a729dcfff6aefea87823f60a1224ae9be66a988831d16ea0aff48a62b4a2341a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_eyelike_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_eyelike_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "42b088af0d09fe425d95f4e50e93aa37737b8489af89fb6869c2db28cee632f2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "EyeLike"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Flatten",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1765,17 +2603,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "d0b3cc65bee0eab37793743f086215b7883f4cdf86d64743f847d744e5d85d34",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_flatten_graph_12276424730023035720_0_0",
+          "op": "TRTKernel_graph_flatten_graph_12276424730023035720_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "f3b3482f9a755cd2e435b5ec0f97435ad57507abe036b49079f5bb03b24b96cc",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Flatten"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Floor",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1791,17 +2652,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "081d9ef57a2132074ee1ccb2ea1c71264617d55b3ab163650afc7efce03df674",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Floor_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Floor_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "cf46286b49d61f2ea104bb0cae7537456b11756a95524897638611c88480216b",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Floor"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GRU",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1849,17 +2733,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5e8fb29c02b013bc1abbcc054884bafd9f9540a6946c9653d901a94a778eb28f",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gru_graph_12823289472805514940_0_0",
+          "op": "TRTKernel_graph_gru_graph_12823289472805514940_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "c17f8f12bf2786a9c8e7b5265716906bb1df80cda509046d237ae7ce9e21084a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GRU"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Gather",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1881,17 +2788,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "00ac78ac7f72aca77b057cd296e3091c65d47e6d871f06aa0a968b7f1885d655",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gather_graph_4899577123046337408_0_0",
+          "op": "TRTKernel_graph_gather_graph_4899577123046337408_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "1bbf7221f906b1ab44dccc0fe295ad52b90b83101677b06877330da2d5b6d181",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Gather"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GatherElements",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1914,17 +2844,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1c889219d21d64a27bd082c4a600dcd06fe1f5df7e443e50a434ec0f86a403cf",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gather_elements_graph_4899577123046337408_0_0",
+          "op": "TRTKernel_graph_gather_elements_graph_4899577123046337408_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "16bccddeb096067b60ed99bdf5a814c7f92050dbe6ae7e01e04b7a4bef4dd26f",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GatherElements"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GatherND",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1948,17 +2901,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "3617c5185e8e86ecff214df63d4735c3ae1ae79474cda080d075c4a0f874e9ec",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gathernd_graph_4899577123046337408_0_0",
+          "op": "TRTKernel_graph_gathernd_graph_4899577123046337408_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "c1eb1ad77048a3c9ec5a588ecff1d5e1c4331d0621e99eb9e0d877013f202c2f",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GatherND"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Gelu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -1974,17 +2950,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "d087724dfc43786e8a60d7ca18923d570318e9ac54748782b181688765d5bf29",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Gelu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Gelu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "f388c62ad1f436c9f56cf175363dd95eb466c698ef5bf65e0498604bb0b76c12",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Gelu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Gemm",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2014,17 +3013,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b361e6bd1f9ad67488b5ec9defb94ea7ac63536042cb9351b4b3b8d449b20cd2",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gemm_graph_4786460719242960385_0_0",
+          "op": "TRTKernel_graph_gemm_graph_4786460719242960385_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "76bb0099e1f8dfbb5d76fb9c48583a7a01a52429cad47d1702992dbe0d1f3369",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Gemm"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GlobalAveragePool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2042,17 +3064,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "0b43d54ac8f3518040e8ae8b69e586739148addb5276d091fd47e43dbf7deab0",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GlobalAveragePool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_GlobalAveragePool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "1220052ae1e7f88e2ca0f425dd2035cd6a1a555afcded2e0a48e965ef41431c0",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GlobalAveragePool"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GlobalLpPool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2070,17 +3115,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "85aefd538a7230c4b4a2eddf5a232c895e48ed7c8deb1e35bcdcfe0c055d7920",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GlobalLpPool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_GlobalLpPool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d6c74de381e55c7c73691aed5fcb08a7b8f9145d2539036441904eca810e4bec",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GlobalLpPool"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GlobalMaxPool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2098,17 +3166,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4042b78eb3916fd4a3b8afe7627d87a553a00e68307a9bf0d1a4c5499fa1978c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GlobalMaxPool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_GlobalMaxPool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2d655ef5af86551f86345e632ac4c7298d00e2dfbab7019f1238e9e832b1476c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GlobalMaxPool"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Greater",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2131,17 +3222,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5f464daa898b121887f7ecef1c6c4cef3f37760e6e5d577289161e604f2e6abb",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Greater_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Greater_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "e1d2c68ab27bf5a47d8450918247b50d4730acc1dbe7c9ae3da1de10310ef407",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Greater"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GreaterOrEqual",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2164,17 +3278,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "9dfde7116c0dd60ebe1e645dd7f612a8a40806b28b9d2a187b6df38c508d0f93",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GreaterOrEqual_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_GreaterOrEqual_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "4495faf5cf29bb24515ca8dd32229835eb952fc106a2f62206dce8b781c15e6c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GreaterOrEqual"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "GridSample",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2201,9 +3338,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4011d471ef561f1409b69d8b6bdf31d87bd2dfa2dfd1fdb984b2014199cfe542",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_gridsample_graph_9450239195725514927_0_0",
+          "op": "TRTKernel_graph_gridsample_graph_9450239195725514927_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "e8e670e02d4a34c539f1057f9a20f0f8e29af9b09698cb51a6fb75c7c89dc404",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "GridSample"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -2221,8 +3383,6 @@
     },
     {
       "operator": "HammingWindow",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2235,17 +3395,40 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1f869adc5fb39cfe730d0e0946a0f8e9c45ab4b023f41b66093bc2a5af514e39",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_hammingwindow_graph_17220037226066869478_0_0",
+          "op": "TRTKernel_graph_hammingwindow_graph_17220037226066869478_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "ebdc20e08cb96335786bcdbb7b736337f0eb38fbb540318b1dd9ce78f8a99f56",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "HammingWindow"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "HannWindow",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2258,17 +3441,40 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "434435542f9428695101f28ec266863aa838073f367524e21668ea9b46b0799b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_hannwindow_graph_17220037226066869478_0_0",
+          "op": "TRTKernel_graph_hannwindow_graph_17220037226066869478_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8448f953c37c588b86b01fde5b50e88fd366bd1c89104ac2b6129adf68bbf039",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "HannWindow"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "HardSigmoid",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2284,17 +3490,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "c259ac5157670c685400467d02a6fe6081d2f96538d0a410abdeaf025e1db2ad",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_HardSigmoid_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_HardSigmoid_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "9c37e845695653ef5ffe0bc4efa6a97efc839543e98a6baef105e26fca86c97f",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "HardSigmoid"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "HardSwish",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2310,17 +3539,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "959cf6ec842261863e6c06d4d7daad25fd1c2b113d28bbf2b19334ec06a2ff6c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_HardSwish_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_HardSwish_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "92d6d684115fae6aa25e9246f505ccc6e5eb7692e88be86ec3abedf12ec6fd4c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "HardSwish"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Hardmax",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2336,17 +3588,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e115817fe292a12c4395755f736d894b65fbb19a2c8c012e87d6f110e6c2ca46",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Hardmax_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Hardmax_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "60b02240718369a8f876cb1a420af28694b170af15d9f4dfa63dca737258ea72",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Hardmax"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Identity",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2362,17 +3637,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "dacd9c00fe7953ef3d08bb6b57601d035b33f758cd5c9417e110312c11902921",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Identity_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Identity_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "7abf8457013c4ab5eee30be9ada11e88358a76bbbbb3837986316e9a9cf93c5d",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Identity"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "If",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2385,9 +3683,34 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "bcdae08c35bbacfc4938483890e7a60b0e4e78e4925b7e7bfb5fce488d7950de",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_if_graph_2309528830885644670_0_0",
+          "op": "TRTKernel_graph_if_graph_2309528830885644670_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "fcd93d1872c4640517fcde5e65d4a7c2d02b8227a9fef9f46dc18a337f355b00",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "If"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -2406,8 +3729,6 @@
     },
     {
       "operator": "InstanceNormalization",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2437,17 +3758,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1fcb2365bc8ba69ded60d37ed4e1cbdcecdb8f7b5a656bfefcbc07f1467f9e40",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_instancenorm_graph_2534547322607204907_0_0",
+          "op": "TRTKernel_graph_instancenorm_graph_2534547322607204907_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "473a4ae74cc271fd47aff152fb4ac204b264117774f8324dbd5727c8d0e295e0",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "InstanceNormalization"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "IsInf",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2463,17 +3807,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "81a17d5eaca218b7fdb4c6430bb35b0845a2e2bdb9d34afb716b260a24d87550",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_IsInf_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_IsInf_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "c6892e571048c55d85401c975c778e1ef1ac83ffd35620e8015f9dfc6c50b353",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "IsInf"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "IsNaN",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2489,17 +3856,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "f313d88136b40e067350f250703a28267728779e19352726c470607a73d817d3",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_IsNaN_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_IsNaN_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6c9a0787a2f8fc24616d44d7ffbf9559feaeac4c5eba4323aabcb2ed650a53d9",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "IsNaN"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LRN",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2517,17 +3907,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "3943655921084790b2b9bddb82b8013f273af6a26a07e1920903457f5a632bff",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_lrn_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_lrn_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8c61960742890aa1ef0c448550de66092c1bdbe92a6e5574fc77f674a54c66e2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LRN"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LSTM",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2583,9 +3996,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "987bcd8280dc20042729ecefb20a2d916b36ffeeb04a943753122e9d64015d8e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_lstm_graph_7076666508887603612_0_0",
+          "op": "TRTKernel_graph_lstm_graph_7076666508887603612_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0183b136dd20f30f8cdce8373c0cb4916ac280760ab77da4f5daff7fb6b9113a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LSTM"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -2641,8 +4079,6 @@
     },
     {
       "operator": "LeakyRelu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2658,17 +4094,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "361806a4caaa3af9ef0cde539593728710b05d32ded23c9622734791dff98828",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_LeakyRelu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_LeakyRelu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "a139dcdd438d0ca8d307a94b2396bd10af613bfe869133738dd5346d9a9761ac",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LeakyRelu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Less",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2691,17 +4150,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ca49727e4c40d63e457d00e047547794a68bf5745189f5c0acce67a3af26d8f3",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Less_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Less_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "cfb5aa7271bf245cfc7990c4adc6829d1efde5e8eef11b69f4a640bd62879205",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Less"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LessOrEqual",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2724,17 +4206,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "f2c70002ba13a19b858f2ac01f6fca65f429c0adfa0d1c9f1e0551a687025fe0",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_LessOrEqual_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_LessOrEqual_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "95a60922ee3eb06478903bdee4b37a273eb0c32b5ec4903183b34b5ebd1f4551",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LessOrEqual"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Log",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2750,17 +4255,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "936bc72cef83ab253e1a288910ede6f4b7b15cb3050764113dded33a849fe21e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Log_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Log_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "10cf2514946900d49c96c0cbe5cc7bb7051a5d516eb782f091a671810d09b032",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Log"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LogSoftmax",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2776,17 +4304,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "112b0d3a2983f22ca0d818bfe6dc013ddf45426f871aac4ddfbd6235e6b5b838",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_LogSoftmax_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_LogSoftmax_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "206a8fb99603a0daa2e9ab3a829e87b11f7133f8d4ac9c3bb1d1dc085d19fb12",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LogSoftmax"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Loop",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2807,17 +4358,40 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1fe7026926449e15bfd13bc0ee0c62f726d7da33bc3916bfb8c387ad81ddf304",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_loop_graph_4886847074649583074_0_0",
+          "op": "TRTKernel_graph_loop_graph_4886847074649583074_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "de7a595ed0f3afd0b3c65889cbcb84980a3cf9d8e3d2aadbf40cd91522987c7a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Loop"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LpNormalization",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2833,17 +4407,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "abbc849762e68d8157c7640403829896f7f3c83fde961e970b8a0137592b37b1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_lpnormalization_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_lpnormalization_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8bfc034658debb7679c87afc9387887121ec1a63aa361836be736f18ea31eb35",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LpNormalization"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "LpPool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2861,17 +4458,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "7de72d579f2d5962c04f91a2747d8e38ec01d5afa88398d6de5ac61f2d59e10b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_lppool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_lppool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "c660f709d2af24adf54e7501ab8204d6e494bcc4034c307f1e9856b8a4226bf1",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "LpPool"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "MatMul",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2894,9 +4514,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "99f1d58e97055069d61ab440af1ea186dea3c50310d8be96c637dc02b4b44188",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_matmul_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_matmul_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "cbb66ffeb9563ff5359a89a285edcc0337d5e8467c0d6b8a4514d8b9cc2bc0fa",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "MatMul"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -2946,8 +4591,6 @@
     },
     {
       "operator": "Max",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -2977,17 +4620,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "7c2e28958b73d4e287ff4a0434e9c7c46d8aef0aa03c46f059a24cef5bf6cdde",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Max_graph_5893694346076487576_0_0",
+          "op": "TRTKernel_graph_Max_graph_5893694346076487576_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "ad9e7663045123230893e4738ed2ac3cf839a11e88e1f60b6ff6126d920de76b",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Max"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "MaxPool",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3005,9 +4671,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "462cb7677cafb7c35830637f9574ad54f699cefc5fbba9ad8ec950730bbd7172",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_maxpool_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_maxpool_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "9ea8ada0e7dad5a507cceca57c0c2a30d5b4e0b5ffbc59d3f18e02115ab5f9ba",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "MaxPool"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -3112,8 +4803,6 @@
     },
     {
       "operator": "Mean",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3143,17 +4832,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e576c2a02095ba928fb8e772ed0ae1cac0e40dad8fe69ff5f8ba8cdf9c76f7e6",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Mean_graph_5893694346076487576_0_0",
+          "op": "TRTKernel_graph_Mean_graph_5893694346076487576_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2d3fc423d5ec964452e0fe827f4b3522931a0168c94dbcf97c46a14ca8dc2809",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Mean"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "MeanVarianceNormalization",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3170,9 +4882,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "7da207eb862412d642317c151f7e25ce66b2413ecda31633494e29430ade1a47",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_mvn_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_mvn_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d5406796223fbfb42ff5a996001d664b6c6cbce4f42058b60def11cb71ca3b38",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "MeanVarianceNormalization"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -3228,8 +4965,6 @@
     },
     {
       "operator": "Min",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3259,17 +4994,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e399d22aed6a0fe9e40db69f43f558d6eb7169029d85ea25be81ec561f959bfa",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Min_graph_5893694346076487576_0_0",
+          "op": "TRTKernel_graph_Min_graph_5893694346076487576_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d3f886cfc95d5b66f3efb2bbcca7aa813fbccab0113bfa16bed9e0dd4fa666cf",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Min"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Mish",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3285,17 +5043,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ae1c5f7cc3bb174e3ecce5f85e862dbab8d819b3e3154096562000e60d035bdb",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Mish_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Mish_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "62a20a9969f14f70b7bb79b48e73802dc4e2e02c246e7e219501b4e043a38fe1",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Mish"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Mod",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3318,17 +5099,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e450a46e532dae564baeb1ba4cedf684ed1fed35a990a1e83f6a26b1944b5bc7",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Mod_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Mod_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "26e9136f7d7d8bea02d5b4cb4772b76103aeec8c3cd65a941f75e0a96c25c510",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Mod"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Mul",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3351,9 +5155,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "cd67f556b7f5a16fa556f18cc678ceef612247a7e846e2098185f557928003d6",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Mul_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Mul_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6fabd614ce875aa37cc3aad89907af6b61d44f78d711697a1eec80b722495eb2",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Mul"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -3396,8 +5225,6 @@
     },
     {
       "operator": "Neg",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3413,17 +5240,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "100353ca00fd327ab588179d8ab2bcc0e00284d409d91a89277a05b90d09247b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Neg_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Neg_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2eb4d3fad8e066d8a0f61345b6d67078b0da105e00b45a8684273012bf4a838c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Neg"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "NegativeLogLikelihoodLoss",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3445,17 +5295,23 @@
           ]
         }
       },
+      "status": "UNKNOWN",
+      "executed": true,
+      "model_sha256": "1f027454e8ea54cffa7b887b175db5eb7a1c5d8fab8898acbefb2c3e711a5854",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "placement": "UNKNOWN",
       "providers": [
         "TensorrtExecutionProvider"
       ],
+      "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "NonMaxSuppression",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3480,17 +5336,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e712892d05521bbfcea555079842d49a6f7c03a9722a172311c955de5a8a1990",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_nms_graph_5914236134447271146_0_0",
+          "op": "TRTKernel_graph_nms_graph_5914236134447271146_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "ec2a9538f86f8b68fd74f164072af8661d8802c7b230c2ce1155201bc3943345",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "NonMaxSuppression"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "NonZero",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3506,17 +5385,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5059a59f720ddb4a50b6021c749850643b32d267ff213f3b496ab3ddf4219695",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_nonzero_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_nonzero_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "c0777b561569d89e19a523fb3ea25e2df0880c45a8e67c10c13b0ffa0838303b",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "NonZero"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Not",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3532,17 +5434,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "be141772adc0a6711429ee22c1f4e29fb2c875249c41aef9fe9c8d3eed9c4053",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Not_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Not_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "5c18d2ebc6a98788564a944ab1cf02c1ee33c2171a881b5539cfcc3158446b24",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Not"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "OneHot",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3557,9 +5482,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "98615d10e45d33ca7fb713e635685eeb2418e51b3c4e7e1b42849aebe7c3be0e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_onehot_graph_15647364381868874752_0_0",
+          "op": "TRTKernel_graph_onehot_graph_15647364381868874752_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "a93f4271e32a9fac335873aa00e3ea27ca6707b2e78723d37bc4920a20f66cd3",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "OneHot"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -3673,8 +5623,6 @@
     },
     {
       "operator": "Or",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3697,17 +5645,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "963e70d1ed5006ce4fbee04a81d33248fda39465daff18d14fa16090bd38d74a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Or_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Or_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "93535d7504c4aa220be577b4c74cfc44ef8debd41a82864224144a064b877452",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Or"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "PRelu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3730,17 +5701,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "0016cb23472cb4af6f22a0994cb1edb1bb400234a108d47be9b43aa0149d1238",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_prelu_graph_17834945983964310822_0_0",
+          "op": "TRTKernel_graph_prelu_graph_17834945983964310822_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b90f4a78bd97dac66d96f7515bafbf2458090ad8c932c60009221fa9c0f276c1",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "PRelu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Pad",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3766,17 +5760,40 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "7243437483a26e263c4182b07e37e413995a08ded43eb8687c6e983e661b0acf",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_pad_graph_17556480776552347450_0_0",
+          "op": "TRTKernel_graph_pad_graph_17556480776552347450_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0e8477b06c4e3d5d8e73aa1a55bd9ada4ba16ae15174061e79b5319c337800e1",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Pad"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Pow",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3799,9 +5816,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "3df96952db9c842c989b77c2a9185ffd83222c2dfa808c0cb2c6d0762431944f",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Pow_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Pow_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "05124e6507ac12061c16ad350c798ce11fea382aff82a4ef07b1436bb9d56ec3",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Pow"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -3933,8 +5975,6 @@
     },
     {
       "operator": "RNN",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -3982,17 +6022,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "841e53d82788680a1c3a7d1555390c5b58b3b6adcc83679b82eca39c0ebc82e2",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_rnn_graph_12823289472805514940_0_0",
+          "op": "TRTKernel_graph_rnn_graph_12823289472805514940_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0cc5bc498eb3ecd4a237be0e4dfcf3aa8fe2c0bc48b7dde50731c163dced61a1",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "RNN"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "RandomNormal",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4000,17 +6063,40 @@
       "schema_since_version": 1,
       "input_seed": 2150628396,
       "inputs": {},
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "f660901a22b9056cdddebac2c317e12a582a71d72f51f7bac576dd0221444dfa",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_randomnormal_graph_12363601245663006117_0_0",
+          "op": "TRTKernel_graph_randomnormal_graph_12363601245663006117_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "dc8b307125c8616a02ef369d803e7c52d9d5ec7d0bfef1e1343e81ce1b92240c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "RandomNormal"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "RandomNormalLike",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4026,17 +6112,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "93f2b29a74c33e1df9c1e308614ee9635c8baa81fe49b89eb3d849db6c2e1323",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_randomnormallike_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_randomnormallike_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "748f65e7acfbf371054f6c371b4692aa71eb8fd742fc2dffb98275f477d65eb8",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "RandomNormalLike"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "RandomUniform",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4044,17 +6153,40 @@
       "schema_since_version": 1,
       "input_seed": 1664260513,
       "inputs": {},
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "c18fffab97164095de590537ad764cb4190950975382d1db86ef28954cb33b54",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_randomuniform_graph_12363601245663006117_0_0",
+          "op": "TRTKernel_graph_randomuniform_graph_12363601245663006117_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "236ef2011cb20f99a521ec19ce5b236c22c9f3928aad3d01c471cbe940a56856",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "RandomUniform"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "RandomUniformLike",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4070,9 +6202,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "929e9051f1a836e3cc9b02c24d41c0d91693aeed25f7fec3c7c5455c81ca39de",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_randomuniformlike_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_randomuniformlike_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0c59204fa100970decc0cdbad4ebf9ccf1731ff4cd0c411b4f183c118d91738a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "RandomUniformLike"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -4120,8 +6277,6 @@
     },
     {
       "operator": "Reciprocal",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4137,9 +6292,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e75cfcba543b8e9cba7c5790d3fa18e493a34078b18804e7bf0e992670afb981",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Reciprocal_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Reciprocal_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "e7f2ce1d04b46fa24bf00e34991a6ec79479697ad51942c0dafcea07eb5d14cf",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Reciprocal"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -4257,8 +6437,6 @@
     },
     {
       "operator": "ReduceLogSumExp",
-      "status": "FAIL",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4281,13 +6459,38 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "FAIL",
+      "executed": true,
+      "model_sha256": "6b5ba2387b85441de57628952c2615c4a1376f91838cb7579a5cf015b9ac2607",
+      "before_partition_replay": {
+        "status": "FAIL",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
       ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_ReduceLogSumExp_graph_5634549338510021792_0_0",
+          "op": "TRTKernel_graph_ReduceLogSumExp_graph_5634549338510021792_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d989cfe5d0ae363bbb191ddeb84b5df4e455602c633d907a3cc503d2137cdeff",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ReduceLogSumExp"
+            }
+          ]
+        }
+      ],
       "validation": "MISMATCH",
       "observed_kernel_event_count": 1,
-      "detail": "reference_output_mismatch"
+      "detail": "FAIL (reference output mismatch)"
     },
     {
       "operator": "ReduceMax",
@@ -4542,8 +6745,6 @@
     },
     {
       "operator": "Relu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4559,17 +6760,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b99b8c5265b2a71beef4b2dad4d57399a5a5136ed074afe12524a97033489e35",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Relu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Relu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b316a1a144b6cc16d9bf949269310674f0d9595a330d4f89c87c74a2c0d7af1e",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Relu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Reshape",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4592,17 +6816,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b9871aafd8f9f73c412fcbc60a63be96a6df12eba98c090a5ff6ab14edaa1ed1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Reshape_graph_7347990411584128070_0_0",
+          "op": "TRTKernel_graph_Reshape_graph_7347990411584128070_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "35b3604d0e44629e7d4a53cc2c017f045afd63dbe1eb1c8918b512c35091fa3f",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Reshape"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Resize",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4638,17 +6885,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1fa7b1122d014bf7b9c0372b98ac6f9a09f534bb2431859df459a27dc0a7993e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_resize_graph_490477447485726227_0_0",
+          "op": "TRTKernel_graph_resize_graph_490477447485726227_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "63437c3f76f7021ec3fe9d697bb95ca647d4bff76df105f463cacc31de8ef962",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Resize"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "ReverseSequence",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4670,9 +6940,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e303428cd9f8dc506734aac064326ede8fde225dd347e9d817383ea688a2fd4b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_reversesequence_graph_9054254207603463736_0_0",
+          "op": "TRTKernel_graph_reversesequence_graph_9054254207603463736_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "3cf964daa4743b7c705cdbf559e4b5311cf2bef584dbfa8de3873c6a27334770",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ReverseSequence"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -4738,8 +7033,6 @@
     },
     {
       "operator": "Round",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4755,9 +7048,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "8706f0dafdbcf9b653a1f97763efdefa06b78b4da1dadf4ad962502c228e39ae",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Round_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Round_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "317e46af9fc04b0f5a59aa71379e4290d878f08d70e1176c2db345c50f3cb230",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Round"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -4774,8 +7092,6 @@
     },
     {
       "operator": "Scan",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4794,9 +7110,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "2b993ccf3249d589697aa8c3e295d8b085e9176af08361c0658d36a1862c85a2",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_scan_graph_15411368646335096004_0_0",
+          "op": "TRTKernel_graph_scan_graph_15411368646335096004_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "123fce42f32440f22757a830c3133129ba22bb701a6fee63abf169980161a718",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Scan"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -4814,8 +7155,6 @@
     },
     {
       "operator": "ScatterElements",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4845,17 +7184,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e1465d713ca30c2d6bc2c2ccf6e12c941a2ee2641caacdbbae56ea83d856de11",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_scatter_elements_graph_7875604056080570126_0_0",
+          "op": "TRTKernel_graph_scatter_elements_graph_7875604056080570126_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "497c0378f7b95514af000cd7acd62ba8d240a05bdc8edd99ef6ac157a0c1571e",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ScatterElements"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "ScatterND",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4885,17 +7247,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a6a07a95cd7534d574570b9910690a6ac62214c7a631734bc3ca12f0aa44980d",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_scatternd_graph_7875604056080570126_0_0",
+          "op": "TRTKernel_graph_scatternd_graph_7875604056080570126_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "d99de3573708cceac2b1a4fc381e3138676899c79551fb1412698d61ac5a657c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ScatterND"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Selu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -4911,9 +7296,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "29d830938ffef40b6eb7e68742e1c9a2611c2b4b06d542a434cf4a73b6349dbe",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Selu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Selu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2d4c30fbac06f5d6ac08a021d7757bac150bfc9dcd3e5cac44a862e0dc9921e9",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Selu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -5180,8 +7590,6 @@
     },
     {
       "operator": "Shrink",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5197,17 +7605,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "72041e99e767f556c9738073a9ca384ab058d2d3a36447bda05d544bba21512d",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Shrink_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Shrink_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b08091f4bf719aa62b21f5800de7a1dc2de22952542886eb03603a25eaae3bed",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Shrink"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Sigmoid",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5223,17 +7654,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ae716b3fe200e2915be74660b2cfa5c4715bcd931a709026a28829e3f3746409",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sigmoid_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Sigmoid_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b71f75891ccf0f4046d53c0368ed377afa08315e191b3df2bb92468ca4a594d4",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sigmoid"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Sign",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5249,17 +7703,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "8d09810e14ef1ebfd49fe3d58c9571cbebed90f6e41a86f1cd54ebfa67916b91",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sign_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Sign_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "923f877a0dc3e82ea1b6a71bab741d3e58119d1c7ea69a069770c8683697bf4c",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sign"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Sin",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5275,17 +7752,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b2c8b5a41c691fce4201efba6d056c1fc9bc10b9317f8be916899dd528510b1e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sin_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Sin_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b80f883e7c11b4cb9fee05319e724af9b3d482983bef5bea96545ae365da223f",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sin"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Sinh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5301,17 +7801,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "15ec7fcdfc17c66fad07bccbbe648a8548ee7979c0b78a392cdcfa9a28e88bd9",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sinh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Sinh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0fc97e95a8b9ac4e78a9b77bfa1ba8f6729e9f34e560bb7513022959e6e12078",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sinh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Size",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5328,17 +7851,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "14900e10a9e41a034411ef1f2478b4c29b821fc2ce042087d838accbbc7b106c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_size_graph_8691363223543211234_0_0",
+          "op": "TRTKernel_graph_size_graph_8691363223543211234_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "295150c81ade308aa2686c6bab6e0bddee0fc7adeee517fff5344e4f5efe00ad",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Size"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Slice",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5378,17 +7924,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1bb8ba91d69b39da8ee034e14c4d47dcb2a24ed705ab9ee4c8b4fdeb1b417ea3",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_slice_graph_2360176764242395906_0_0",
+          "op": "TRTKernel_graph_slice_graph_2360176764242395906_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2817066782fa94c74afd1e3c3033d80133a2b078e787b91f2ffb17678bc84961",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Slice"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Softmax",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5404,9 +7973,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e560504110b0565a38493173c2894ae0113665a92ef96f5a23c1e7df26cc347a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Softmax_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Softmax_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "cc6fa02ce9c0823a4c1a835e4fcafb1076ac4d730520737f2d9bcf34bd5ed4ac",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Softmax"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -5425,8 +8019,6 @@
     },
     {
       "operator": "Softplus",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5442,17 +8034,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "2df61ab66f0052d887a4d616a002fbcf219f81327642892d82e44f158e176aea",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Softplus_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Softplus_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b7f7e1ef9ba31a73bd1bd88afc8755853a6e581b609f1046043ac7667bcf1816",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Softplus"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Softsign",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5468,17 +8083,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "9f8d260939deaffdb5410eec76f94d6cc6b3771e15b97c63daf934c09d467a8e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Softsign_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Softsign_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0bbe2ccda464b5fc51f02e923fc947dee6d6a2222dc243729ddad91368907176",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Softsign"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "SpaceToDepth",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5496,17 +8134,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "ba719e6b34f122a538967cf86b778b1ae3b273b5a871a557bd96605a6fbeab76",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_spacetodepth_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_spacetodepth_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "97a0e485937e3eb101aaf140eea0e93d7c1921bd6b58e494c04aa179c35163bf",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "SpaceToDepth"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Split",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5528,9 +8189,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a02429a11377e53363a586262f872b46336cff3e9cf43bb7579249778dad3026",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_split_graph_1553731312675533634_0_0",
+          "op": "TRTKernel_graph_split_graph_1553731312675533634_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "3612e9ab88cca9d9941a592f56a8357b8bb2b6ee8963423f1983ee4a028a659d",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Split"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -5573,8 +8259,6 @@
     },
     {
       "operator": "Sqrt",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5590,17 +8274,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "70bafbfe167829687273ca55b86a68c140002e3c57cad56f5b825d57d7fc6e15",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sqrt_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Sqrt_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "a888c8e05d8d5fd598d5ae26c01ba805d38f292f22d4dd471c0d7f695df22f9a",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sqrt"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Squeeze",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5617,9 +8324,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5a5a21485f4721c40f20d57b8d34801ac3218aece7e42e0b2fd773206e2e83b7",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_squeeze_graph_14854711278562612688_0_0",
+          "op": "TRTKernel_graph_squeeze_graph_14854711278562612688_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "de5dd092f57b7c8c37e5eb615bc3304af8f753e909e81d8f08ba4376b212f39b",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Squeeze"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -5720,8 +8452,6 @@
     },
     {
       "operator": "Sub",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5744,17 +8474,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "34fdc1539dab219bf4b6a2e1081170f68e45c1ea7812dd4efee4caae2788ada7",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sub_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Sub_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "da8af1a94f8ca33e6a51af8879be1820f9ff543ab91d8c946ad92798b89c0995",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sub"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Sum",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5784,17 +8537,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1e008e711b97c04f02330dcf388737f2755a780db1816b91233b7d4a1bc53751",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Sum_graph_5893694346076487576_0_0",
+          "op": "TRTKernel_graph_Sum_graph_5893694346076487576_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "1ad5f8d0ebd9d95a9672e4434546feddb3352b44718509776f46edbc1a812e16",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Sum"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Tan",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5810,17 +8586,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "bad8ef62189919ca556802284b753078713fadfb98240c39254278410c653281",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Tan_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Tan_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "8d4714747292cdb008ad317dd4e36c4b84958791899ee6f0d442a13e8ced0c11",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Tan"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Tanh",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5836,9 +8635,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "9faa2489c579496f3b16e5532e0e80eed659db3a37dce9c719497e507130e68c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Tanh_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_Tanh_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6cfccd59d6a2c07639d0d5ba9cf639dc6ef9b501bdeab21b50c856c808a8ccbe",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Tanh"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -5874,8 +8698,6 @@
     },
     {
       "operator": "ThresholdedRelu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5891,17 +8713,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "aa2d045ad61e9c1caa2baf86a602fb002420f695451ea142a72db7e5cf053c54",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_ThresholdedRelu_graph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_ThresholdedRelu_graph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "72bf536563e216237259317a92eae38414bf9a07e41989fe6cfa5dd622dad2d6",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "ThresholdedRelu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Tile",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5923,17 +8768,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "3db7d15f24c57c06b4248c50940ba96dad1476bdeb8157d2e78d6e1cab31d9f4",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_tile_graph_278514579503637900_0_0",
+          "op": "TRTKernel_graph_tile_graph_278514579503637900_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "b88ab62178096c9086ba8cb8819df2e18b35c276d650437251e3adee6536f0a3",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Tile"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "TopK",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5955,17 +8823,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4e6b6c34eeb3d97c1ec2f9a48c3d60a42ea8f8cce69389c38092d2f96925d3af",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_topk_graph_5755644102367736388_0_0",
+          "op": "TRTKernel_graph_topk_graph_5755644102367736388_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "df7d1252aa905f766946186d448119c9c675ba39c7196455cee11778b111aaa0",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "TopK"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Transpose",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -5982,17 +8873,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4eede7a22f8707611d2fbc9f43808d261331f16216648f880e3d34c267a0fb70",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_transpose_graph_12276424730023035720_0_0",
+          "op": "TRTKernel_graph_transpose_graph_12276424730023035720_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "1b8163f48b7d1d085734da0b4c35fe754937a994bc18f44541e6950fe14971aa",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Transpose"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Trilu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -6014,9 +8928,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "4e2d56fdac8e3c2f0338d5f57145bb9830dad2d95cb133174b10761214bbc61a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_trilu_graph_8707983590294716679_0_0",
+          "op": "TRTKernel_graph_trilu_graph_8707983590294716679_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "7e366f1730e2a9389b9bd479c923fdba44a356d2cd0e080f81a4f027567dd005",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Trilu"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -6103,8 +9042,6 @@
     },
     {
       "operator": "Where",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -6134,17 +9071,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "e8779e304c5ee304081bc0fa44657f8908b79eb2b3580f4b1757682bc8786d34",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_where_graph_7078620170243332950_0_0",
+          "op": "TRTKernel_graph_where_graph_7078620170243332950_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "020b422ed0cc37fe11782b1134595f4e7270b3029733b77b2dbef94cf038fe62",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Where"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "Xor",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "ai.onnx": 20
@@ -6167,9 +9127,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "bc6a8b0ad7a1195c706af885a6fa7eba30b0e6708a23e7ce7689a86a4739c36a",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_Xor_graph_12269083625053724722_0_0",
+          "op": "TRTKernel_graph_Xor_graph_12269083625053724722_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "5d87acfcae49442c90d9a39298c7d21e95b00c24fbfa03f34c0a86b5e74e5951",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "",
+              "op": "Xor"
+            }
+          ]
+        }
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1
@@ -7538,8 +10523,6 @@
     },
     {
       "operator": "com.microsoft.GatherND",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7562,17 +10545,40 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "ac26b456a2a6b214b1b00a8662d59b348aacc676de41233a8fff065db7388338",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GatherNDGraph_4899577123046337408_0_0",
+          "op": "TRTKernel_graph_GatherNDGraph_4899577123046337408_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6109b784be8a851679e1c179a3aa57c260606587f39c782da404c02feee93a17",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "GatherND"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
     },
     {
       "operator": "com.microsoft.Gelu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7588,9 +10594,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "e56a525ae314b7d6dfc45608370f246fc179f3aff2e4897a04cad2cfaa76143c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GeluGraph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_GeluGraph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "6f2ec18ce437ebe47c23d338023e1712e54d3205bda6f690d82d6257ee6a8179",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "Gelu"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -7738,8 +10769,6 @@
     },
     {
       "operator": "com.microsoft.GridSample",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7766,9 +10795,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "f52803ec4c5f754dd337bfba165efadfac5a98e024872c1ed383f0dde03b8ce1",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_GridSampleGraph_11759281665498598038_0_0",
+          "op": "TRTKernel_graph_GridSampleGraph_11759281665498598038_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "2bcc73a6c76ea255b1fa5f71dff74737f0c46c30bd2919e73b99b73d41288b9d",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "GridSample"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -8625,8 +11679,6 @@
     },
     {
       "operator": "com.microsoft.Pad",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8648,9 +11700,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "74ca00f97583bc1cc1bf93348a11de43718f50fa75a4287f4ca34555b1325d5b",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_PadGraph_2204233320541121546_0_0",
+          "op": "TRTKernel_graph_PadGraph_2204233320541121546_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "0544d6d7514b5bccca76ae38d6ffe3b9e13bc93fd17b1d48c56501405bc57a49",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "Pad"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -9706,8 +12783,6 @@
     },
     {
       "operator": "com.microsoft.Range",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9728,9 +12803,34 @@
           "shape": []
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "9cfe9398403d65ac3131433980b5e715c967a02793ce571e8ef8417f208b766e",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_RangeGraph_2854775831838334526_0_0",
+          "op": "TRTKernel_graph_RangeGraph_2854775831838334526_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "4c95bed17c8660b0199da906e151196200699fa01a9b2bbf7b00db7859fda347",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "Range"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -10300,8 +13400,6 @@
     },
     {
       "operator": "com.microsoft.Trilu",
-      "status": "UNKNOWN",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -10318,9 +13416,34 @@
           ]
         }
       },
-      "placement": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "f169353c725ebfb74ae2bdee1123133a7733ae90d30dc823d16fc875ccd7212c",
+      "before_partition_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
+      "placement": "DIRECT",
       "providers": [
         "TensorrtExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "tensorrt_partitions": [
+        {
+          "event": "TensorrtExecutionProvider_TRTKernel_graph_TriluGraph_17142835288269446779_0_0",
+          "op": "TRTKernel_graph_TriluGraph_17142835288269446779_0",
+          "provider": "TensorrtExecutionProvider",
+          "partition_sha256": "70cd47e93e1499d809c3e8369709fa51e3dedee9990ddb581ec4b79c9cb474fc",
+          "targets": [
+            {
+              "name": "__coverage_target_0",
+              "domain": "com.microsoft",
+              "op": "Trilu"
+            }
+          ]
+        }
       ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1
@@ -10382,12 +13505,12 @@
   "standard_onnx": {
     "listed": 196,
     "completed_execution": 184,
-    "direct_validated": 0,
+    "direct_validated": 122,
     "fallback_validated": 42,
     "mixed_validated": 0,
-    "unknown_attribution": 134,
-    "unknown_with_validated_output_and_ep_only_profile": 124,
-    "direct_unverified": 0,
+    "unknown_attribution": 6,
+    "unknown_with_validated_output_and_ep_only_profile": 2,
+    "direct_unverified": 6,
     "validation": {
       "PASS": 169,
       "NOT_REACHED": 12,
@@ -10396,11 +13519,12 @@
     },
     "fixtures_with_invalid_input_count": [],
     "outcomes": {
-      "UNKNOWN": 134,
+      "SUCCESS": 122,
       "SUCCESS WITH FALLBACK": 42,
       "NOT TESTED": 7,
+      "UNKNOWN": 6,
       "FAIL": 8,
-      "UNVERIFIED": 5
+      "UNVERIFIED": 11
     }
   },
   "microsoft_contrib": {
@@ -10409,20 +13533,21 @@
     "direct_validated": 0,
     "fallback_validated": 0,
     "mixed_validated": 0,
-    "unknown_attribution": 6,
+    "unknown_attribution": 0,
     "unknown_with_validated_output_and_ep_only_profile": 0,
-    "direct_unverified": 0,
+    "direct_unverified": 6,
     "validation": {
       "UNVERIFIED": 78,
       "NOT_REACHED": 29
     },
     "fixtures_with_invalid_input_count": [],
     "outcomes": {
-      "UNVERIFIED": 72,
+      "UNVERIFIED": 78,
       "FAIL": 20,
       "SKIPPED": 1,
-      "NOT TESTED": 8,
-      "UNKNOWN": 6
+      "NOT TESTED": 8
     }
-  }
+  },
+  "partition_replay_date": "2026-12-10",
+  "tensorrt_partition_replayed_cases": 138
 }

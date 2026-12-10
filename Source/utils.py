@@ -15,7 +15,7 @@ import onnx
 import onnx.helper
 import onnxruntime as ort
 
-from inference import ATOL, RTOL, name_targets, read_placement, validate_outputs
+from inference import ATOL, RTOL, capture_tensorrt_partitions, name_targets, read_placement, validate_outputs
 from report import (
     generate_report,
     generate_report_aggregated,
@@ -610,6 +610,13 @@ def _run_training_for_provider(
 # ---------------------------------------------------------------------
 
 def run_inference_case(model, targets, provider, profile_prefix, make_feed, optimized_path=None):
+    profile_prefix = Path(profile_prefix).resolve()
+    optimized_path = Path(optimized_path).resolve() if optimized_path is not None else None
+    with capture_tensorrt_partitions(provider) as partition_dir:
+        return _run_inference_case(model, targets, provider, profile_prefix, make_feed, optimized_path, partition_dir)
+
+
+def _run_inference_case(model, targets, provider, profile_prefix, make_feed, optimized_path, partition_dir):
     options = ort.SessionOptions()
     options.enable_profiling = True
     options.profile_file_prefix = str(profile_prefix)
@@ -625,7 +632,7 @@ def run_inference_case(model, targets, provider, profile_prefix, make_feed, opti
     if provider == "OpenVINOExecutionProvider":
         providers = [(provider, {"device_type": "CPU"})]
     elif provider == "TensorrtExecutionProvider":
-        providers.extend(["CUDAExecutionProvider", "CPUExecutionProvider"])
+        providers = [(provider, {"trt_dump_subgraphs": "True"}), "CUDAExecutionProvider", "CPUExecutionProvider"]
 
     result = {"target_nodes": targets, "executed": False}
     stage = "session creation"
@@ -657,7 +664,7 @@ def run_inference_case(model, targets, provider, profile_prefix, make_feed, opti
         return result
 
     try:
-        result.update(read_placement(result["profile"], targets, provider))
+        result.update(read_placement(result["profile"], targets, provider, model=model, partition_dir=partition_dir))
     except (OSError, ValueError, TypeError, KeyError) as error:
         result.update(placement="UNKNOWN", profile_error=str(error))
 

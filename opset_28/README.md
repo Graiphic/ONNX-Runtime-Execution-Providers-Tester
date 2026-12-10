@@ -45,7 +45,7 @@
 </ul>
 
 <p>
-  Counts are from the original inference pass. Both tables use the same verdicts, and percentages use the number of cases listed in each domain.
+  Counts are from the original inference pass with the <a href="../audit/TENSORRT_COVERAGE.md#partition-aware-replay">TensorRT partition replay</a> applied. Both tables use the same verdicts, and percentages use the number of cases listed in each domain.
   Returned outputs include validated and unverified cases. See the <a href="../METHODOLOGY.md#inference-verdicts">shared verdict legend</a>,
   <a href="../audit/TENSORRT_COVERAGE.md#worked-examples">TensorRT trace examples</a>, and
   <a href="../audit/REFERENCE_CONTROLS.md">separate numerical controls</a>.
@@ -60,7 +60,7 @@
   <tbody>
     <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>203</td><td>174 (85.7%)</td><td>157 (77.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>4 (2.0%)</td><td>13 (6.4%)</td><td>19 (9.4%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
     <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>203</td><td>180 (88.7%)</td><td>121 (59.6%)</td><td>38 (18.7%)</td><td>0 (0.0%)</td><td>8 (3.9%)</td><td>13 (6.4%)</td><td>13 (6.4%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>203</td><td>178 (87.7%)</td><td>0 (0.0%)</td><td>39 (19.2%)</td><td>0 (0.0%)</td><td>3 (1.5%)</td><td>135 (66.5%)</td><td>16 (7.9%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>203</td><td>178 (87.7%)</td><td>123 (60.6%)</td><td>39 (19.2%)</td><td>0 (0.0%)</td><td>9 (4.4%)</td><td>6 (3.0%)</td><td>16 (7.9%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
   </tbody>
 </table>
 
@@ -73,7 +73,7 @@
   <tbody>
     <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>41 (38.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
     <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>72 (67.3%)</td><td>6 (5.6%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

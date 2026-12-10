@@ -17,7 +17,7 @@ import onnx
 from onnx import TensorProto, numpy_helper
 import onnxruntime as ort
 
-from inference import ATOL, RTOL, check_model_opset, compare_outputs, name_targets, read_placement
+from inference import ATOL, RTOL, capture_tensorrt_partitions, check_model_opset, compare_outputs, name_targets, read_placement
 from typed_fixtures import decode_value
 from typed_state import canonical_json, digest_bytes, lock_output, prepare_output, read_manifest, write_atomic
 from utils import load_skip_table
@@ -120,7 +120,7 @@ def session_config(provider, profile_prefix):
     options.profile_file_prefix = str(profile_prefix)
     providers = [provider]
     if provider == TRT:
-        providers = [(provider, {"trt_builder_optimization_level": "0"}), CUDA, CPU]
+        providers = [(provider, {"trt_builder_optimization_level": "0", "trt_dump_subgraphs": "True"}), CUDA, CPU]
     elif provider == OPENVINO:
         providers = [(provider, {"device_type": "CPU"}), CPU]
     elif provider == DML:
@@ -140,6 +140,12 @@ def clean_error(error):
 
 
 def execute(record, provider, profile_prefix, mark_phase=None):
+    profile_prefix = Path(profile_prefix).resolve()
+    with capture_tensorrt_partitions(provider) as partition_dir:
+        return _execute(record, provider, profile_prefix, mark_phase, partition_dir)
+
+
+def _execute(record, provider, profile_prefix, mark_phase, partition_dir):
     result = {key: record[key] for key in ("id", "operator", "schema_since_version", "types", "oracle")}
     result["executed"] = False
     model = onnx.ModelProto.FromString(base64.b64decode(record["model"]))
@@ -178,7 +184,7 @@ def execute(record, provider, profile_prefix, mark_phase=None):
                 mark_phase("profiling")
             profile = Path(session.end_profiling())
             if result["executed"]:
-                result.update(read_placement(profile, targets, provider))
+                result.update(read_placement(profile, targets, provider, model=model, partition_dir=partition_dir))
         except Exception as error:
             if result["executed"]:
                 result.update(placement="UNKNOWN", profile_error=clean_error(error))
@@ -203,6 +209,7 @@ def execute(record, provider, profile_prefix, mark_phase=None):
 
 
 def run(fixtures, output, provider, selected=None, runtime_context=None, restart_on_device_error=False):
+    output = output.resolve()
     inventory, records, identities = read_manifest(fixtures)
     check_model_opset(inventory["model_opset"], ort)
     if provider not in ort.get_available_providers():

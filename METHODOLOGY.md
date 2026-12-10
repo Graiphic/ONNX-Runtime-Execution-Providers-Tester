@@ -8,7 +8,7 @@ The ONNX core and Microsoft custom tables use the same verdicts and calculation.
 
 | Verdict | Meaning |
 | --- | --- |
-| `SUCCESS` | Outputs match the reference, the target is attributed, and all observed compute runs on the requested provider. The TensorRT controls also accept an exact match between the target and an executed partition. |
+| `SUCCESS` | Outputs match the reference, the target is attributed, and all observed compute runs on the requested provider. TensorRT attribution accepts the original target in the dumped partition for an executed kernel. |
 | `FALLBACK` | Outputs match the reference, the target is attributed, and observed compute runs on other providers. |
 | `MIXED` | Outputs match the reference, the target is attributed, and both the requested provider and another provider execute compute. |
 | `UNVERIFIED` | The runtime returned outputs and a numerical reference was unavailable. Placement evidence is recorded separately. |
@@ -17,7 +17,7 @@ The ONNX core and Microsoft custom tables use the same verdicts and calculation.
 | `NOT TESTED` | A suitable fixture, provider session, or Python I/O path was unavailable. |
 | `SKIPPED` | The runner excluded the fixture according to its skip list. |
 
-[Worked TensorRT examples](audit/TENSORRT_COVERAGE.md#worked-examples) · [Shared numerical controls](audit/REFERENCE_CONTROLS.md)
+[TensorRT partition attribution and replay](audit/TENSORRT_COVERAGE.md#partition-aware-replay) · [Worked examples](audit/TENSORRT_COVERAGE.md#worked-examples) · [Shared numerical controls](audit/REFERENCE_CONTROLS.md)
 
 ## Inference Environment
 

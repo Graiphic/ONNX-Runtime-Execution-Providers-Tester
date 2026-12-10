@@ -11,6 +11,7 @@ from inference import name_targets, read_placement, validate_outputs
 
 CPU = "CPUExecutionProvider"
 CUDA = "CUDAExecutionProvider"
+TRT = "TensorrtExecutionProvider"
 
 
 def kernel(node, op, provider):
@@ -45,6 +46,39 @@ class PlacementTests(unittest.TestCase):
 
     def test_missing_provider_is_unknown(self):
         self.assertEqual(self.placement([kernel("target", "Add", None)]), "UNKNOWN")
+
+    def test_tensorrt_joins_executed_partitions_to_named_targets(self):
+        event = f"{TRT}_TRTKernel_graph_example_0_0"
+        target = helper.make_node("Add", ["X", "Y"], ["Z"], name="target")
+        original = helper.make_model(helper.make_graph([target], "fixture", [], []))
+        same_name_other_domain = helper.make_node("Add", ["X", "Y"], ["Z"], name="target", domain="com.microsoft")
+        helper_node = helper.make_node("Add", ["X", "Y"], ["Z"], name="helper")
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            profile = folder / "profile.json"
+            profile.write_text(json.dumps([kernel(event, "TRTKernel_graph_example_0", TRT)]), encoding="utf-8")
+
+            def placement():
+                return read_placement(profile, {"target": "Add"}, TRT, model=original, partition_dir=folder)
+
+            dump = folder / f"{event}.onnx"
+            (folder / "some_unexecuted_partition.onnx").write_bytes(original.SerializeToString())
+            self.assertEqual(placement()["placement"], "UNKNOWN")
+            for unrelated in (same_name_other_domain, helper_node):
+                dump.write_bytes(helper.make_model(helper.make_graph([unrelated], "unrelated", [], [])).SerializeToString())
+                self.assertEqual(placement()["placement"], "UNKNOWN")
+            dump.write_bytes(b"corrupt dump")
+            self.assertEqual(placement()["placement"], "UNKNOWN")
+            dump.write_bytes(original.SerializeToString())
+            result = placement()
+            self.assertEqual(result["placement"], "DIRECT")
+            self.assertEqual(result["matched_targets"], ["target"])
+            self.assertEqual(result["tensorrt_partitions"][0]["event"], event)
+            profile.write_text(json.dumps([kernel(event, "TRTKernel_graph_example_0", TRT), kernel("aux", "Relu", CPU)]), encoding="utf-8")
+            self.assertEqual(placement()["placement"], "MIXED")
+            profile.write_text(json.dumps([kernel("target", "Add", CUDA)]), encoding="utf-8")
+            self.assertEqual(placement()["placement"], "FALLBACK")
+            self.assertNotIn("tensorrt_partitions", placement())
 
 
 class ValidationTests(unittest.TestCase):
