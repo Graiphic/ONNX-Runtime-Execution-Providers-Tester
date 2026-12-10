@@ -1,5 +1,7 @@
 # Typed ONNX Runtime Coverage
 
+[TensorRT campaign and verified partitions](audit/TENSORRT_COVERAGE.md) · [Microsoft custom coverage by provider and operator](MICROSOFT_RESULTS.md)
+
 [Campaign overview](README.md) · [Original inference results](RESULTS.md) · [Typed summary JSON](typed-summary.json) · [Reproduction](repro/README.md)
 
 The typed campaign recorded **38,446 fixture outcomes** across **15 provider/opset configurations**, including **25,711 cases that returned outputs**. CPU, CUDA and TensorRT were tested in model opsets 20, 22 and 28. DirectML and OpenVINO CPU were tested in opsets 20, 22 and 25. The opset 29 load refusals are recorded in the [compatibility dashboard](opset_29/README.md).

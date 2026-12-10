@@ -1,0 +1,663 @@
+{
+  "date": "2026-12-10",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2",
+  "tensorrt": "10.13.3.9",
+  "gpu": "NVIDIA GeForce RTX 2070",
+  "driver": "610.88",
+  "graph_optimization_level": "ORT_DISABLE_ALL",
+  "trt_builder_optimization_level": 0,
+  "controls": [
+    {
+      "model_opset": 20,
+      "id": "Add:test_add_0",
+      "operator": "Add",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "e63e068fdbb95112f069f1acdc6fd4d624aca0a3ce87ef9559dc90aff4a7bf71",
+      "source_fixture_sha256": "11a8a7e2419bbf89171e97cb38f7e4263d04fe4cec0fe9338a3d97da63d1b035",
+      "expected_sha256": "ee2ae3cf35b8633d9df42f0fb3d582b930deba69c8d715d6d59227b8c71ced66",
+      "validation": "PASS",
+      "oracle": "ONNX Backend Test expected outputs",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_test_add_1495553371770883416_0_0",
+            "op": "TRTKernel_graph_test_add_1495553371770883416_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "",
+              "Add"
+            ]
+          ],
+          "partition_sha256": "8f3eb1029d72dfa775d457a77ac7a024c354fa4ae3d60f5ab0472d810614d740"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "operator": "com.microsoft.GatherND",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "89620387d81c47c444c696e752c3cb7dd1f3d5d14bf015d706a728a2657ddc9e",
+      "source_fixture_sha256": "cf717f5b9b9be6fa1fe330970cdd47b1b60e6c0164a3db13ef1bc940bbd7393b",
+      "expected_sha256": "aacfd44f8e6ff446936fda15f1da6342a89fd9e0ebcf2a1a7700abc45e0410c2",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GatherNDGraph_4899577123046337408_0_0",
+            "op": "TRTKernel_graph_GatherNDGraph_4899577123046337408_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GatherND"
+            ]
+          ],
+          "partition_sha256": "6109b784be8a851679e1c179a3aa57c260606587f39c782da404c02feee93a17"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "operator": "com.microsoft.Gelu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "dcf9a6754ef85b8717a048f6aa779fb949bbe6506b6f434ac29457f9f6853976",
+      "source_fixture_sha256": "29fdb4ef8c411e72766b5596e397614e7e4ad95e1fcb14deb3dfc2ad72c8ffae",
+      "expected_sha256": "f6ba64288ccb26194c5a10720eaad0d03db860dd9fc19be6f9105b78993c3936",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GeluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_GeluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Gelu"
+            ]
+          ],
+          "partition_sha256": "6f2ec18ce437ebe47c23d338023e1712e54d3205bda6f690d82d6257ee6a8179"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "operator": "com.microsoft.GridSample",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "e59dc632e11b364efce0d183e14d06c39e64849498ffd22ab827f48532705eeb",
+      "source_fixture_sha256": "1fbdfca763f3611bf9ff493bfc78018414772be519b0b7cc894fe6f0a90f78c9",
+      "expected_sha256": "8d319063191a6eaa57180bbcc4716e2669345278bb6f4c2c72179313800ea214",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GridSampleGraph_11759281665498598038_0_0",
+            "op": "TRTKernel_graph_GridSampleGraph_11759281665498598038_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GridSample"
+            ]
+          ],
+          "partition_sha256": "2bcc73a6c76ea255b1fa5f71dff74737f0c46c30bd2919e73b99b73d41288b9d"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "operator": "com.microsoft.Pad",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "5a926a31a28d6d8a9965039d8a6dd007b4a241b6183d9c639d016bd381977103",
+      "source_fixture_sha256": "298122bf8ce0b274e3c95b16c1fd7f42f217784b48f241214178c225572f89a6",
+      "expected_sha256": "3913ff3944670ff3fc17796a3b6bf1c4e679534bfe7e17f797e748796d714c94",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_PadGraph_2204233320541121546_0_0",
+            "op": "TRTKernel_graph_PadGraph_2204233320541121546_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Pad"
+            ]
+          ],
+          "partition_sha256": "0544d6d7514b5bccca76ae38d6ffe3b9e13bc93fd17b1d48c56501405bc57a49"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "operator": "com.microsoft.Range",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "9c4b770aedea37862264979246603e67501f07a35a23081dd98dc07bbc135e8d",
+      "source_fixture_sha256": "e225ad3c997bf3408c0fbbf2003b67be886c92ea613ed8513494d8c6d0d20910",
+      "expected_sha256": "2ee4bcf90805512d4cbc9f9ac27c5ba526ebf510c479ae34f95ecc39d53f4a77",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_RangeGraph_2854775831838334526_0_0",
+            "op": "TRTKernel_graph_RangeGraph_2854775831838334526_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Range"
+            ]
+          ],
+          "partition_sha256": "4c95bed17c8660b0199da906e151196200699fa01a9b2bbf7b00db7859fda347"
+        }
+      ]
+    },
+    {
+      "model_opset": 20,
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "operator": "com.microsoft.Trilu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "aed2b97ba4f3733732709b19a85944556048e397886d4758f99f95299a3b3b6e",
+      "source_fixture_sha256": "83f1569b9e50bc65cdedcb0c68c6baf9331f3e76059e5299725d14e6636824a1",
+      "expected_sha256": "5df12131129a99c8c9b2430f958145f4182628fbc8ba5dc98b14be8a43930545",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_TriluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_TriluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Trilu"
+            ]
+          ],
+          "partition_sha256": "70cd47e93e1499d809c3e8369709fa51e3dedee9990ddb581ec4b79c9cb474fc"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "Add:test_add_0",
+      "operator": "Add",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "8787c59f70f8e769e3d0ab7f729d69e590bad6cffa9d943930cdfb7ffe6857e8",
+      "source_fixture_sha256": "0aa3151af409bd982b3b8567a45bb48ec5bca7f89fef7122934cbfc3e8ed3424",
+      "expected_sha256": "ee2ae3cf35b8633d9df42f0fb3d582b930deba69c8d715d6d59227b8c71ced66",
+      "validation": "PASS",
+      "oracle": "ONNX Backend Test expected outputs",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_test_add_1495553371770883416_0_0",
+            "op": "TRTKernel_graph_test_add_1495553371770883416_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "",
+              "Add"
+            ]
+          ],
+          "partition_sha256": "c49c9bf694f1bdb375e1bc1e3569c28f601c8a49470555ced50b5cf361ae100a"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "operator": "com.microsoft.GatherND",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "1d79b58e6a315a55c97aeabaa9a0328bbdb262744ceb3ec9e8f344ce888b0676",
+      "source_fixture_sha256": "715fbe2e554cdfa87b0019dba8b197ee90b0bd3d9efb7a8598a63e71f21673ac",
+      "expected_sha256": "aacfd44f8e6ff446936fda15f1da6342a89fd9e0ebcf2a1a7700abc45e0410c2",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GatherNDGraph_4899577123046337408_0_0",
+            "op": "TRTKernel_graph_GatherNDGraph_4899577123046337408_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GatherND"
+            ]
+          ],
+          "partition_sha256": "b157d024a800000cc9e17e071fcbe6eaa7e0453db1f9dbdcc3227e1879502434"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "operator": "com.microsoft.Gelu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "deeda80a84c494fc381c2ab14add254708104e7caa1609433c4b3d5cdf039614",
+      "source_fixture_sha256": "bebffa9c618987696b598856054e4928b084fdd8699602037510ec46089d13d9",
+      "expected_sha256": "f6ba64288ccb26194c5a10720eaad0d03db860dd9fc19be6f9105b78993c3936",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GeluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_GeluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Gelu"
+            ]
+          ],
+          "partition_sha256": "763f5410a4a8fde00ec368a373e6ca54a7b102a8a35c7acdfa4960d5c374c7dd"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "operator": "com.microsoft.GridSample",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "5ef4c705023eee5df814e9d295a25e767620c37f953d0dc4c4e7e81dc1ed3000",
+      "source_fixture_sha256": "59bee75debff5d0058f473ba6a02918c7ea2c9f1e0b26764048a8d53ee550cb4",
+      "expected_sha256": "8d319063191a6eaa57180bbcc4716e2669345278bb6f4c2c72179313800ea214",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GridSampleGraph_11759281665498598038_0_0",
+            "op": "TRTKernel_graph_GridSampleGraph_11759281665498598038_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GridSample"
+            ]
+          ],
+          "partition_sha256": "cd1910171dc0eda7970f98559f57bf5698ad051221c662ee80085ddb6ca809ac"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "operator": "com.microsoft.Pad",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "e4c08abea3399fbd71b1a6a72ca1ea862bee93819764499ef1593a0326f93dad",
+      "source_fixture_sha256": "cd771fa4a0684ce067a898a12fb96a15abdfa246f57741791c21845d3f3349a2",
+      "expected_sha256": "3913ff3944670ff3fc17796a3b6bf1c4e679534bfe7e17f797e748796d714c94",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_PadGraph_2204233320541121546_0_0",
+            "op": "TRTKernel_graph_PadGraph_2204233320541121546_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Pad"
+            ]
+          ],
+          "partition_sha256": "b8c502dcf0ed8960a6422939a68eaf9438c63d6e28816d83dbaead77fd30148e"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "operator": "com.microsoft.Range",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "53a595e5c68b8512cc9044dac309890e68a32313c1b114f28fd81d86339fa917",
+      "source_fixture_sha256": "c7749548d7414bcd9f4a5d5d60a2c3126eabb7f1696377b34c15c323bfff1454",
+      "expected_sha256": "2ee4bcf90805512d4cbc9f9ac27c5ba526ebf510c479ae34f95ecc39d53f4a77",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_RangeGraph_2854775831838334526_0_0",
+            "op": "TRTKernel_graph_RangeGraph_2854775831838334526_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Range"
+            ]
+          ],
+          "partition_sha256": "5046c1d69d5fc78c23544fb7e90715d83c98a58b2c9846910c8a5b63e04bf296"
+        }
+      ]
+    },
+    {
+      "model_opset": 22,
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "operator": "com.microsoft.Trilu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "ca77b161d46f01334045998790f7cc62e47655d5f17b93888c0458e6f714a502",
+      "source_fixture_sha256": "cc81e9101a16f3149d3c01c1dd96040fa1edddf1f554f67f9db425495e9c3343",
+      "expected_sha256": "5df12131129a99c8c9b2430f958145f4182628fbc8ba5dc98b14be8a43930545",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_TriluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_TriluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Trilu"
+            ]
+          ],
+          "partition_sha256": "b3aa7befb88fe696602f1b7db536c2f3103f3e325b3f3c8533087eca308e79ee"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "Add:test_add_0",
+      "operator": "Add",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "7f98691b2d1e54d8445a5cd15fd4ffab9f6856f7f1beecc89afd9f9a44858081",
+      "source_fixture_sha256": "3b08eaa8e6eec74a873045e7bed68c2b3170b3a8969ba66561fdca3beac606c4",
+      "expected_sha256": "ee2ae3cf35b8633d9df42f0fb3d582b930deba69c8d715d6d59227b8c71ced66",
+      "validation": "PASS",
+      "oracle": "ONNX Backend Test expected outputs",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_test_add_1495553371770883416_0_0",
+            "op": "TRTKernel_graph_test_add_1495553371770883416_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "",
+              "Add"
+            ]
+          ],
+          "partition_sha256": "c0cc72cad5354cd087418138ac8cb5ece0392c509be8169191468a17c6b428f5"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "operator": "com.microsoft.GatherND",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "e6a0814fe76ae91d305f1f3ec27ff24268df0a8d0196c9664ef51834679ec0ae",
+      "source_fixture_sha256": "e5cd1682c8fd96d3aa16d7f833f2323f655711569b0a4473d0275d6ffcb8ea19",
+      "expected_sha256": "aacfd44f8e6ff446936fda15f1da6342a89fd9e0ebcf2a1a7700abc45e0410c2",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GatherNDGraph_4899577123046337408_0_0",
+            "op": "TRTKernel_graph_GatherNDGraph_4899577123046337408_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GatherND"
+            ]
+          ],
+          "partition_sha256": "42865babaacd3f7a1e859c3a1d4c299b038a6b41746ac068f5d5d34c766b6671"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "operator": "com.microsoft.Gelu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "6675b20cfd24bb0a5eae1a24362a46b09fcabb46e755aea09122dd45d7a0b568",
+      "source_fixture_sha256": "c0bd86aeca06638f211ef8fd4f55b32fc3825ce2850c281266b929bb046dc7b9",
+      "expected_sha256": "f6ba64288ccb26194c5a10720eaad0d03db860dd9fc19be6f9105b78993c3936",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GeluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_GeluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Gelu"
+            ]
+          ],
+          "partition_sha256": "35c15c1576ba6fb620ce8f97b528e55235d583ea5399d08062f5b8075b678cdc"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "operator": "com.microsoft.GridSample",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "b54afc64a5e7f50ad4f1f16496485f4eb197a6d5145a0e0e69706c20e01c5d0a",
+      "source_fixture_sha256": "c39692c2ee50a36dde65ae951b8ba88c625302d4fc702265c3e3c0ef840ce40d",
+      "expected_sha256": "8d319063191a6eaa57180bbcc4716e2669345278bb6f4c2c72179313800ea214",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_GridSampleGraph_11759281665498598038_0_0",
+            "op": "TRTKernel_graph_GridSampleGraph_11759281665498598038_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "GridSample"
+            ]
+          ],
+          "partition_sha256": "6cfc005cd3e45129ca404f1f0459dfd654839f543725e4d8a536bb4c194717dc"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "operator": "com.microsoft.Pad",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "a8132f2d01775a2c8ea1d304b3d1c101e7c45d3953e75e43864932123c424d5a",
+      "source_fixture_sha256": "3d9988b2ab48a46efab3eb6abb0a5a735526e21742169edbf819b96c971e8905",
+      "expected_sha256": "3913ff3944670ff3fc17796a3b6bf1c4e679534bfe7e17f797e748796d714c94",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_PadGraph_2204233320541121546_0_0",
+            "op": "TRTKernel_graph_PadGraph_2204233320541121546_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Pad"
+            ]
+          ],
+          "partition_sha256": "9204dbd87a2f24bfbed97f03bad15c4c8219e0ea7470e609ac3b8bc4cdcf73ca"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "operator": "com.microsoft.Range",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "7cf8e89eed0f73a8a23104606d48e553c69849936d878ab5f9620469b635b5b3",
+      "source_fixture_sha256": "09ae0a2990a6d84e62324cee3f8f3840cf9e5f212a41600610e209576ad8729a",
+      "expected_sha256": "2ee4bcf90805512d4cbc9f9ac27c5ba526ebf510c479ae34f95ecc39d53f4a77",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_RangeGraph_2854775831838334526_0_0",
+            "op": "TRTKernel_graph_RangeGraph_2854775831838334526_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Range"
+            ]
+          ],
+          "partition_sha256": "18960d0c6c5d20c3aa8c03f3b7d0bc866b631e4d454ff45a887e4a9d79a9ddcb"
+        }
+      ]
+    },
+    {
+      "model_opset": 28,
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "operator": "com.microsoft.Trilu",
+      "onnxruntime": "1.32.0",
+      "model_sha256": "51a4f63abeb20b253979aec0d4f99e8380d36c7eb38e35e57cb5ade81931d2ea",
+      "source_fixture_sha256": "d5f95cf7f6e47479d81dbdc8e5f5a98a22e2e16de0964b450192c47836b8302d",
+      "expected_sha256": "5df12131129a99c8c9b2430f958145f4182628fbc8ba5dc98b14be8a43930545",
+      "validation": "PASS",
+      "oracle": "independent NumPy reference for this fixture",
+      "observed_providers": [
+        "TensorrtExecutionProvider"
+      ],
+      "executed_tensor_rt_partitions": [
+        {
+          "event": {
+            "node": "TensorrtExecutionProvider_TRTKernel_graph_TriluGraph_17142835288269446779_0_0",
+            "op": "TRTKernel_graph_TriluGraph_17142835288269446779_0",
+            "provider": "TensorrtExecutionProvider"
+          },
+          "matching_nodes": [
+            [
+              "__coverage_target_0",
+              "com.microsoft",
+              "Trilu"
+            ]
+          ],
+          "partition_sha256": "845455601d9370480a9773ab4523efaf15b990064dda7f7f2704fdb61b623f8e"
+        }
+      ]
+    }
+  ]
+}

@@ -250,6 +250,8 @@ pip install "onnxruntime-openvino==1.24.1" "onnx[reference]==1.23.2"
 
 ## Microsoft Custom Nodes
 
+**Status interpretation.** `UNVERIFIED` cases returned outputs. Numerical validation requires an independent reference. [Per-operator typed results and placement](TYPED_RESULTS.md#microsoft-custom-nodes) · [Microsoft campaign overview](../../MICROSOFT_RESULTS.md)
+
 | ONNX Node | Inference |
 |:---------:|:---------:|
 | [`com.microsoft.Attention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Attention) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-AAAAAA?style=flat&logoColor=white) |

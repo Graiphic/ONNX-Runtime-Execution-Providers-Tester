@@ -6,6 +6,8 @@
 
 ## Test Methodology
 
+[TensorRT campaign and partition evidence](../../audit/TENSORRT_COVERAGE.md) covers the typed sweep and the separately validated partition controls.
+
 ### Inference
 The report checks the named target node in the ORT profile with graph optimizations enabled. `SUCCESS` requires validated outputs and all observed compute on the target provider. `MIXED` and `FALLBACK` require validated outputs and show where compute ran. `UNVERIFIED` means placement was observed and output validation was unavailable. `UNKNOWN` means the profile did not prove target attribution.
 
@@ -252,6 +254,8 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 ![Pie Chart](./stats_TensorrtExecutionProvider_basic.png)
 
 ## Microsoft Custom Nodes
+
+**Status interpretation.** `UNVERIFIED` cases returned outputs. Numerical validation requires an independent reference. [Per-operator typed results and placement](TYPED_RESULTS.md#microsoft-custom-nodes) · [Microsoft campaign overview](../../MICROSOFT_RESULTS.md)
 
 | ONNX Node | Inference |
 |:---------:|:---------:|

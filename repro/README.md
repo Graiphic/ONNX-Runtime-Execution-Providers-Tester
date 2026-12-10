@@ -64,3 +64,12 @@ foreach ($stage in 'base', 'precision', 'followup', 'remaining', 'nested', 'attr
 ```
 
 For `CUDAExecutionProvider`, pass `--cuda-dlls` and `--cudnn-dlls` with their Windows DLL directories. For `TensorrtExecutionProvider`, also pass `--tensorrt-dlls` with the directory containing `nvinfer_10.dll` and `nvinfer_plugin_10.dll`. The equivalent provider names for the other environments are `DmlExecutionProvider` and `OpenVINOExecutionProvider`. The runner checks the exact model opset against each installed ORT wheel before executing the fixtures.
+
+## Verify TensorRT Partition Controls
+
+Use the NVIDIA Python environment and the `base` manifest for opset 20, 22 or 28. Set `$cudaDlls`, `$cudnnDlls` and `$tensorrtDlls` to the corresponding Windows DLL directories. The script compares numerical outputs and matches the named original operator in the partition whose kernel actually ran. [Measured controls](../audit/TENSORRT_COVERAGE.md#executed-partition-controls)
+
+```powershell
+& $python '../repro/tensorrt_controls.py' --source . --fixtures "$cases/base" `
+    --output "$cases/tensorrt-controls.json" --cuda-dlls $cudaDlls --cudnn-dlls $cudnnDlls --tensorrt-dlls $tensorrtDlls
+```

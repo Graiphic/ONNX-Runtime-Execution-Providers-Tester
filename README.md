@@ -84,6 +84,10 @@
 
 <h2>🧬 Typed Inference Coverage</h2>
 
+<p>
+  <a href="./audit/TENSORRT_COVERAGE.md">TensorRT coverage and validated partition controls</a> · <a href="./MICROSOFT_RESULTS.md">Microsoft custom operators by provider and opset</a>
+</p>
+
 <p><img src="./cuda-fp16-bf16.png" alt="CUDA coverage on FP16 and BF16 fixtures" /></p>
 
 <p>

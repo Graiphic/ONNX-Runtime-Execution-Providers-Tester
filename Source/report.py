@@ -867,6 +867,12 @@ def generate_full_readme_for_opset(opset: int):
         out.write("</ul>\n")
 
         write_table(out, "ONNX Core Operators", rows_basic)
+        out.write("""<p>
+  In current inference reports, <code>SUCCESS</code> requires a numerical output comparison.
+  Microsoft custom cases can return outputs with <code>UNVERIFIED</code> when an independent reference is unavailable.
+  A TensorRT compute event can describe a fused partition with unknown target-node attribution.
+</p>
+""")
         write_table(out, "Microsoft Custom Operators", rows_ms)
 
         out.write("""
