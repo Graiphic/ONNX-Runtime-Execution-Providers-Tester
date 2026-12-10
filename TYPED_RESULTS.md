@@ -1,5 +1,7 @@
 # Typed ONNX Runtime Coverage
 
+[Shared inference verdicts](METHODOLOGY.md#inference-verdicts) · [Validated ONNX and Microsoft controls](audit/REFERENCE_CONTROLS.md)
+
 [TensorRT campaign and verified partitions](audit/TENSORRT_COVERAGE.md) · [Microsoft custom coverage by provider and operator](MICROSOFT_RESULTS.md)
 
 [Campaign overview](README.md) · [Original inference results](RESULTS.md) · [Typed summary JSON](typed-summary.json) · [Reproduction](repro/README.md)

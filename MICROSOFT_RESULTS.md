@@ -1,5 +1,7 @@
 # Microsoft Custom Operators
 
+[Shared inference verdicts](METHODOLOGY.md#inference-verdicts) · [Validated ONNX and Microsoft controls](audit/REFERENCE_CONTROLS.md)
+
 [Campaign overview](README.md) · [Full typed results](TYPED_RESULTS.md) · [TensorRT campaign and controls](audit/TENSORRT_COVERAGE.md)
 
 ## Why the Success Percentages Changed

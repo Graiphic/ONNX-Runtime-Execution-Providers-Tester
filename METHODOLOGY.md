@@ -2,6 +2,23 @@
 
 [Campaign overview](README.md) · [Results](RESULTS.md) · [Coverage and input types](COVERAGE.md)
 
+## Inference Verdicts
+
+The ONNX core and Microsoft custom tables use the same verdicts and calculation. Each percentage divides the count by the cases listed for that provider and operator domain. Returned outputs is a separate measure of completed inference, including cases with and without numerical validation.
+
+| Verdict | Meaning |
+| --- | --- |
+| `SUCCESS` | Outputs match the reference, the target is attributed, and all observed compute runs on the requested provider. The TensorRT controls also accept an exact match between the target and an executed partition. |
+| `FALLBACK` | Outputs match the reference, the target is attributed, and observed compute runs on other providers. |
+| `MIXED` | Outputs match the reference, the target is attributed, and both the requested provider and another provider execute compute. |
+| `UNVERIFIED` | The runtime returned outputs and a numerical reference was unavailable. Placement evidence is recorded separately. |
+| `UNKNOWN` | The trace leaves placement of the original target uncertain. The typed results distinguish cases with validated outputs as `UNATTRIBUTED_VALIDATED`. |
+| `FAIL` | Session creation or execution failed, output comparison failed, or a worker was interrupted or timed out. Detailed results retain the original failure category. |
+| `NOT TESTED` | A suitable fixture, provider session, or Python I/O path was unavailable. |
+| `SKIPPED` | The runner excluded the fixture according to its skip list. |
+
+[Worked TensorRT examples](audit/TENSORRT_COVERAGE.md#worked-examples) · [Shared numerical controls](audit/REFERENCE_CONTROLS.md)
+
 ## Inference Environment
 
 | Configuration | Version and hardware |
@@ -30,17 +47,7 @@ flowchart TD
   F --> G
 ```
 
-The model-level opset determines the applicable schema revision in each domain. Both values are recorded separately. ORT graph optimizations were enabled. The runner matches named target nodes to profiled compute events and excludes memory-copy events from provider attribution. Alternate OpenVINO and TensorRT graphs are logged separately in the case data.
-
-| Status | Meaning |
-|---|---|
-| `SUCCESS` | The target is identified, all observed compute is on the requested EP, and the outputs match. |
-| `FALLBACK` | The target is identified, observed compute runs on another EP, and the outputs match. |
-| `MIXED` | The target is identified, compute is observed across EPs, and the outputs match. |
-| `UNVERIFIED` | Placement is identified and numerical validation is unavailable. |
-| `UNKNOWN` | The profile does not establish attribution of the original target node. |
-| `FAIL` | A step failed or an output disagreed with the reference. |
-| `NOT TESTED` / `SKIPPED` | The case lacked a suitable fixture or was excluded. |
+The model-level opset determines the applicable schema revision in each domain. Both values are recorded separately. The original inference pass enabled ORT graph optimizations. The runner matches named target nodes to profiled compute events and excludes memory-copy events from provider attribution. Alternate OpenVINO and TensorRT graphs are logged separately in the case data.
 
 The numerical comparison checks output shapes, types and values. Floating-point comparisons use `rtol=1e-3` and `atol=1e-7`. Deterministic fixtures with an available ONNX reference are checked against the ONNX ReferenceEvaluator. The separate upstream controls use their expected outputs. [ONNX ReferenceEvaluator](https://onnx.ai/onnx/api/reference.html)
 

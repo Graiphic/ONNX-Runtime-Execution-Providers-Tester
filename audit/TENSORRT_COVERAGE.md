@@ -31,3 +31,14 @@ On December 10, all **21 control cases** validated their outputs, including **18
 | `com.microsoft.Trilu` | 20, 22, 28 | 3 |
 
 `Add` uses the saved ONNX Backend Test output. The Microsoft controls use independent NumPy outputs. `GridSample` uses bilinear interpolation for the archived aligned, in-bounds grid, and the other Microsoft controls use the corresponding array operation or analytical GELU expression. The evidence records the fixture, numerical reference and partition digests. [Control evidence](tensorrt-controls.json) · [Reproduction](../repro/README.md#verify-tensorrt-partition-controls) · [TensorRT partition dump option](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#trt_dump_subgraphs)
+
+## Worked Examples
+
+Both examples use model opset 28 and the provider order TensorRT, CUDA, CPU. The output comparison passed on replay in both cases. [Inputs, outputs and trace events](tensorrt-verdict-examples.json)
+
+| Fixture | Returned output | Profile evidence | Verdict in the original campaign |
+| --- | --- | --- | --- |
+| `Add:test_add_0` | First three `float32` values `[1.091592, 0.040604, 0.165592]`, matching the reference | `TensorrtExecutionProvider` emitted `TRTKernel_graph_test_add_1495553371770883416_0`. The event identifies the compiled partition, and the original `Add` name is absent from the trace. | `UNKNOWN` placement with validated outputs (`UNATTRIBUTED_VALIDATED`). A separate partition dump matches the `Add` node and establishes `SUCCESS` for the targeted control. |
+| `Compress:test_compress_0_0` | `[[3, 4], [5, 6]]` for input `[[1, 2], [3, 4], [5, 6]]` and mask `[false, true, true]` | The named `Compress` target emitted a kernel event on `CUDAExecutionProvider`. | `FALLBACK` with validated outputs (`FALLBACK_VALIDATED`). |
+
+The original opset 28 ONNX core dashboard counted **0 `SUCCESS`, 39 `FALLBACK`, and 135 `UNKNOWN`** for the TensorRT configuration. Those counts describe the first-pass attribution rule. The targeted checks can prove `SUCCESS` for selected compiled cases by matching the dumped partition to the executed event. [Shared verdicts](../METHODOLOGY.md#inference-verdicts) · [Cross-provider controls](REFERENCE_CONTROLS.md)

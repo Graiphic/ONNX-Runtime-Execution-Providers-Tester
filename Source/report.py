@@ -709,7 +709,7 @@ def generate_full_readme_for_opset(opset: int):
         "FAIL": re.compile(r"\*\*FAIL:\*\*\s*(\d+)", re.IGNORECASE),
     }
 
-    def parse_section(readme: str, title: str) -> Counter:
+    def parse_section(readme: str, title: str) -> tuple[Counter, int | None]:
         """
         Extrait les compteurs d'inférence UNIQUEMENT depuis le bloc '### Statistics'
         à l'intérieur de la section '## {title}'.
@@ -719,7 +719,7 @@ def generate_full_readme_for_opset(opset: int):
         h2_pat = re.compile(rf"^##\s+{re.escape(title)}\s*$", re.IGNORECASE | re.MULTILINE)
         m = h2_pat.search(readme)
         if not m:
-            return Counter()
+            return Counter(), None
         sec_start = m.end()
         nxt_h2 = re.search(r"^##\s+", readme[sec_start:], re.MULTILINE)
         sec_end = sec_start + (nxt_h2.start() if nxt_h2 else 0) if nxt_h2 else len(readme)
@@ -729,14 +729,16 @@ def generate_full_readme_for_opset(opset: int):
         h3_stats = re.compile(r"^###\s+(Inference Summary|Statistics)\s*$", re.IGNORECASE | re.MULTILINE)
         ms = h3_stats.search(section)
         if not ms:
-            return Counter()
+            return Counter(), None
         st_start = ms.end()
         nxt_h3_or_h2 = re.search(r"^(###|##)\s+", section[st_start:], re.MULTILINE)
         st_end = st_start + (nxt_h3_or_h2.start() if nxt_h3_or_h2 else 0) if nxt_h3_or_h2 else len(section)
         stats_block = section[st_start:st_end]
     
         # 3) compte les catégories dans ce bloc uniquement
-        return Counter({key: sum(map(int, pat.findall(stats_block))) for key, pat in regex.items()})
+        completed = re.search(r"\*\*Cases with completed execution:\*\*\s*(\d+)", stats_block)
+        counts = Counter({key: sum(map(int, pat.findall(stats_block))) for key, pat in regex.items()})
+        return counts, int(completed.group(1)) if completed else None
 
 
     # --- Training : on ne l’affiche que pour CPU / CUDA, et séparément Basic/MS ---
@@ -797,10 +799,14 @@ def generate_full_readme_for_opset(opset: int):
 
     columns = ("SUCCESS", "FALLBACK", "MIXED", "UNVERIFIED", "UNKNOWN", "FAIL", "NOT TESTED", "SKIPPED")
 
-    def fmt_row(counts):
-        total = sum(counts.values()) or 1
+    def fmt_row(counts, completed):
+        total = sum(counts.values())
         counts["SUCCESS"] += counts["SUCCESS (with complexification)"]
-        return [f"{counts[key]} ({100 * counts[key] / total:.1f}%)" for key in columns]
+
+        def percent(amount):
+            return f"{amount} ({100 * amount / total:.1f}%)" if total else "—"
+
+        return [str(total), percent(completed) if completed is not None else "—", *(percent(counts[key]) for key in columns)]
 
     for ep in ep_folders:
         path = os.path.join(opset_dir, ep, "README.md")
@@ -813,12 +819,13 @@ def generate_full_readme_for_opset(opset: int):
         ):
             success, total = parse_training_counts(content, kind)
             training = f"{success} ({100 * success / total:.1f}%)" if total else None
-            rows.append((ep, fmt_row(parse_section(content, title)), training))
+            counts, completed = parse_section(content, title)
+            rows.append((ep, fmt_row(counts, completed), training))
 
     def write_table(out, title, rows):
         has_training = any(training is not None for _, _, training in rows)
         out.write(f"<h3>{title}</h3>\n")
-        headers = ("Execution Provider", *columns, *(("TRAINING",) if has_training else ()))
+        headers = ("Execution Provider", "Listed", "Returned outputs", *columns, *(("TRAINING",) if has_training else ()))
         out.write('<table border="1" cellpadding="6" cellspacing="0">\n<thead><tr>')
         out.write("".join(f"<th>{header}</th>" for header in headers))
         out.write("</tr></thead>\n<tbody>\n")
@@ -866,13 +873,14 @@ def generate_full_readme_for_opset(opset: int):
             out.write(f'<li><a href="./{urllib.parse.quote(ep)}/" target="_blank">{ep}</a></li>\n')
         out.write("</ul>\n")
 
-        write_table(out, "ONNX Core Operators", rows_basic)
         out.write("""<p>
-  In current inference reports, <code>SUCCESS</code> requires a numerical output comparison.
-  Microsoft custom cases can return outputs with <code>UNVERIFIED</code> when an independent reference is unavailable.
-  A TensorRT compute event can describe a fused partition with unknown target-node attribution.
+  Both operator tables use the same verdicts and percentages use the number of listed cases in that domain.
+  <code>Returned outputs</code> includes all completed inferences. In current reports, <code>SUCCESS</code> requires
+  validated outputs and direct attribution. A case that returns outputs without a reference is <code>UNVERIFIED</code>.
+  A TensorRT fused event can leave the original node's attribution <code>UNKNOWN</code>.
 </p>
 """)
+        write_table(out, "ONNX Core Operators", rows_basic)
         write_table(out, "Microsoft Custom Operators", rows_ms)
 
         out.write("""

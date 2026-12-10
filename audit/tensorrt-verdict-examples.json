@@ -1,0 +1,174 @@
+[
+  {
+    "id": "Add:test_add_0",
+    "model_opset": 28,
+    "model_sha256": "7f98691b2d1e54d8445a5cd15fd4ffab9f6856f7f1beecc89afd9f9a44858081",
+    "sample_only": true,
+    "inputs": {
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          1.764052391052246,
+          0.40015721321105957,
+          0.978738009929657
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          -0.6724604368209839,
+          -0.35955315828323364,
+          -0.8131462931632996
+        ]
+      }
+    },
+    "actual": [
+      {
+        "dtype": "float32",
+        "shape": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          1.0915919542312622,
+          0.04060405492782593,
+          0.16559171676635742
+        ]
+      }
+    ],
+    "reference": [
+      {
+        "dtype": "float32",
+        "shape": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          1.0915919542312622,
+          0.04060405492782593,
+          0.16559171676635742
+        ]
+      }
+    ],
+    "validation": "PASS",
+    "archived_status": "UNATTRIBUTED_VALIDATED",
+    "placement": "UNKNOWN",
+    "providers": [
+      "TensorrtExecutionProvider"
+    ],
+    "matched_targets": [],
+    "kernel_events": [
+      {
+        "node": "TensorrtExecutionProvider_TRTKernel_graph_test_add_1495553371770883416_0_0",
+        "op": "TRTKernel_graph_test_add_1495553371770883416_0",
+        "provider": "TensorrtExecutionProvider"
+      }
+    ]
+  },
+  {
+    "id": "Compress:test_compress_0_0",
+    "model_opset": 28,
+    "model_sha256": "b899bab5c093f4eea3f41093a262182f9dbf8872acfa06ac9ae840e5ce43163c",
+    "sample_only": false,
+    "inputs": {
+      "input": {
+        "dtype": "float32",
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            3.0,
+            4.0
+          ],
+          [
+            5.0,
+            6.0
+          ]
+        ]
+      },
+      "condition": {
+        "dtype": "bool",
+        "shape": [
+          3
+        ],
+        "values": [
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    "actual": [
+      {
+        "dtype": "float32",
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          [
+            3.0,
+            4.0
+          ],
+          [
+            5.0,
+            6.0
+          ]
+        ]
+      }
+    ],
+    "reference": [
+      {
+        "dtype": "float32",
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          [
+            3.0,
+            4.0
+          ],
+          [
+            5.0,
+            6.0
+          ]
+        ]
+      }
+    ],
+    "validation": "PASS",
+    "archived_status": "FALLBACK_VALIDATED",
+    "placement": "FALLBACK",
+    "providers": [
+      "CUDAExecutionProvider"
+    ],
+    "matched_targets": [
+      "__coverage_target_0"
+    ],
+    "kernel_events": [
+      {
+        "node": "__coverage_target_0",
+        "op": "Compress",
+        "provider": "CUDAExecutionProvider"
+      }
+    ]
+  }
+]

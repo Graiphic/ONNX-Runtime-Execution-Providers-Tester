@@ -51,38 +51,39 @@
 </ul>
 
 <p>
-  The tables summarize the original inference pass. Percentages use the number of cases listed for the provider and operator domain.
+  Counts are from the original inference pass. Both tables use the same verdicts, and percentages use the number of cases listed in each domain.
+  Returned outputs include validated and unverified cases. See the <a href="../METHODOLOGY.md#inference-verdicts">shared verdict legend</a>,
+  <a href="../audit/TENSORRT_COVERAGE.md#worked-examples">TensorRT trace examples</a>, and
+  <a href="../audit/REFERENCE_CONTROLS.md">separate numerical controls</a>.
 </p>
 
 <h3>ONNX Core Operators</h3>
 
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>196</td><td>162 (83%)</td><td>0 (0%)</td><td>0 (0%)</td><td>4 (2%)</td><td>11 (6%)</td><td>13 (7%)</td><td>6 (3%)</td><td>0 (0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>196</td><td>125 (64%)</td><td>39 (20%)</td><td>0 (0%)</td><td>8 (4%)</td><td>11 (6%)</td><td>7 (4%)</td><td>6 (3%)</td><td>0 (0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>196</td><td>0 (0%)</td><td>43 (22%)</td><td>0 (0%)</td><td>3 (2%)</td><td>135 (69%)</td><td>9 (5%)</td><td>6 (3%)</td><td>0 (0%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>196</td><td>108 (55%)</td><td>52 (27%)</td><td>2 (1%)</td><td>4 (2%)</td><td>9 (5%)</td><td>15 (8%)</td><td>6 (3%)</td><td>0 (0%)</td></tr>
-    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>196</td><td>0 (0%)</td><td>49 (25%)</td><td>1 (1%)</td><td>4 (2%)</td><td>120 (61%)</td><td>16 (8%)</td><td>6 (3%)</td><td>0 (0%)</td></tr>
+    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>196</td><td>179 (91.3%)</td><td>162 (82.7%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>4 (2.0%)</td><td>11 (5.6%)</td><td>13 (6.6%)</td><td>6 (3.1%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>196</td><td>176 (89.8%)</td><td>0 (0.0%)</td><td>49 (25.0%)</td><td>1 (0.5%)</td><td>4 (2.0%)</td><td>120 (61.2%)</td><td>16 (8.2%)</td><td>6 (3.1%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>196</td><td>185 (94.4%)</td><td>125 (63.8%)</td><td>39 (19.9%)</td><td>0 (0.0%)</td><td>8 (4.1%)</td><td>11 (5.6%)</td><td>7 (3.6%)</td><td>6 (3.1%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>196</td><td>184 (93.9%)</td><td>0 (0.0%)</td><td>43 (21.9%)</td><td>0 (0.0%)</td><td>3 (1.5%)</td><td>135 (68.9%)</td><td>9 (4.6%)</td><td>6 (3.1%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>196</td><td>177 (90.3%)</td><td>108 (55.1%)</td><td>52 (26.5%)</td><td>2 (1.0%)</td><td>4 (2.0%)</td><td>9 (4.6%)</td><td>15 (7.7%)</td><td>6 (3.1%)</td><td>0 (0.0%)</td></tr>
   </tbody>
 </table>
 
 <h3>Microsoft Custom Operators</h3>
 
-<p>These counts describe the original inference pass. The unverified columns show where cases returned outputs without an independent numerical check. The historical SUCCESS percentages used a different rule. See the <a href="../MICROSOFT_RESULTS.md">Microsoft typed results</a> and <a href="../audit/TENSORRT_COVERAGE.md#executed-partition-controls">validated TensorRT controls</a>.</p>
-
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>Listed</th><th>Returned outputs</th><th>Direct, unverified</th><th>Fallback, unverified</th><th>Mixed, unverified</th><th>Unknown placement, unverified</th><th>Output validated</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./CPU/">CPU</a></td><td>107</td><td>58</td><td>58</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/">Intel - OpenVINO™</a></td><td>107</td><td>55</td><td>0</td><td>42</td><td>0</td><td>13</td><td>0</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20CUDA/">NVIDIA - CUDA</a></td><td>107</td><td>79</td><td>47</td><td>32</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/">NVIDIA - TensorRT</a></td><td>107</td><td>78</td><td>0</td><td>72</td><td>0</td><td>6</td><td>0</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/">Windows - DirectML</a></td><td>107</td><td>61</td><td>27</td><td>34</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>41 (38.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>42 (39.3%)</td><td>13 (12.1%)</td><td>44 (41.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>72 (67.3%)</td><td>6 (5.6%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>61 (57.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>61 (57.0%)</td><td>0 (0.0%)</td><td>37 (34.6%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

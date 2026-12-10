@@ -1,0 +1,2969 @@
+{
+  "date": "2026-12-10",
+  "non_tensorrt_runs": [
+    {
+      "executed": true,
+      "fixture_sha256": "11a8a7e2419bbf89171e97cb38f7e4263d04fe4cec0fe9338a3d97da63d1b035",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0433cd580d0b37975a3537e493a18d1f754ab11833bb47c249b2ef4365f4d250",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "af539765b5e6c613cbecab6a171083e6493af2d1bd2398abbf907d4b790ee0b2",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d2cb09e968dfde65ae32e3136b2799088a515d2a2d965ccf3189289cbe4a8567",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "23d1ca78d9a91304943e761301d0b24aadf4d254e2f94aee659cd1d6c0b5ab2e",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fd252236aedf01d7b7ff2cfafd93bc79d9d4c3cd9eab07579f26874a1e7f913b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8783e1a3a6f00def94225c9c32c1c59dc52928f40d190180b0d785b931305215",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "504cff20155fcdf493dd81541e0d73f46fd97aefc731fd649ba66e7e96f0bfb9",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "11a8a7e2419bbf89171e97cb38f7e4263d04fe4cec0fe9338a3d97da63d1b035",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0433cd580d0b37975a3537e493a18d1f754ab11833bb47c249b2ef4365f4d250",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "af539765b5e6c613cbecab6a171083e6493af2d1bd2398abbf907d4b790ee0b2",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d2cb09e968dfde65ae32e3136b2799088a515d2a2d965ccf3189289cbe4a8567",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "23d1ca78d9a91304943e761301d0b24aadf4d254e2f94aee659cd1d6c0b5ab2e",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fd252236aedf01d7b7ff2cfafd93bc79d9d4c3cd9eab07579f26874a1e7f913b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8783e1a3a6f00def94225c9c32c1c59dc52928f40d190180b0d785b931305215",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "9fcb26280dda6610dc8fee78544d3768de729d0a540f61ee5a4f5c8ee35fd5cb",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "11a8a7e2419bbf89171e97cb38f7e4263d04fe4cec0fe9338a3d97da63d1b035",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0433cd580d0b37975a3537e493a18d1f754ab11833bb47c249b2ef4365f4d250",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "af539765b5e6c613cbecab6a171083e6493af2d1bd2398abbf907d4b790ee0b2",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d2cb09e968dfde65ae32e3136b2799088a515d2a2d965ccf3189289cbe4a8567",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "23d1ca78d9a91304943e761301d0b24aadf4d254e2f94aee659cd1d6c0b5ab2e",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fd252236aedf01d7b7ff2cfafd93bc79d9d4c3cd9eab07579f26874a1e7f913b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8783e1a3a6f00def94225c9c32c1c59dc52928f40d190180b0d785b931305215",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "341b4efcbda362a82e902d8c3a91d641690cdbc5f668a346892e107b9d1564b1",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "11a8a7e2419bbf89171e97cb38f7e4263d04fe4cec0fe9338a3d97da63d1b035",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_1_0",
+          "op": "OpenVINO-EP-subgraph_1",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0433cd580d0b37975a3537e493a18d1f754ab11833bb47c249b2ef4365f4d250",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "af539765b5e6c613cbecab6a171083e6493af2d1bd2398abbf907d4b790ee0b2",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_2_0",
+          "op": "OpenVINO-EP-subgraph_2",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d2cb09e968dfde65ae32e3136b2799088a515d2a2d965ccf3189289cbe4a8567",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "23d1ca78d9a91304943e761301d0b24aadf4d254e2f94aee659cd1d6c0b5ab2e",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fd252236aedf01d7b7ff2cfafd93bc79d9d4c3cd9eab07579f26874a1e7f913b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_3_0",
+          "op": "OpenVINO-EP-subgraph_3",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8783e1a3a6f00def94225c9c32c1c59dc52928f40d190180b0d785b931305215",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_4_0",
+          "op": "OpenVINO-EP-subgraph_4",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "1279e2574e66d7c80ae5b20680666a81d3a0ee6ba70b5054de9eab8d6f2bcdee",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 20,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0aa3151af409bd982b3b8567a45bb48ec5bca7f89fef7122934cbfc3e8ed3424",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a10f1671211b6abce96dd8f9fba7e35686db52a1e29f27069d6be0d5953d2631",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a3127e935c3ca8fd29b05a0a56884d767ba54083332e25c8485a45193343a813",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9d992375d7e7fb41251ae6530de41c7b453dac5c936fbfedf91025f360747eb9",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe61a122e264efd2e41d9773c23ff64def5a4e5b14f0b4ba0acd5b9f42c86877",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe597db3a172e4e7f7ff6372fc178ee22518e6e33d8678d7d87396e4b5915a9b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "2845f2f89d63af4e2268a1c4d6974ad3fea025f8c99d33daaf542eee607a9192",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "9e74a78e9908117862e65e6f0edfdd00ed87c8dc928ba2ca040a3235f7b9f752",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0aa3151af409bd982b3b8567a45bb48ec5bca7f89fef7122934cbfc3e8ed3424",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a10f1671211b6abce96dd8f9fba7e35686db52a1e29f27069d6be0d5953d2631",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a3127e935c3ca8fd29b05a0a56884d767ba54083332e25c8485a45193343a813",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9d992375d7e7fb41251ae6530de41c7b453dac5c936fbfedf91025f360747eb9",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe61a122e264efd2e41d9773c23ff64def5a4e5b14f0b4ba0acd5b9f42c86877",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe597db3a172e4e7f7ff6372fc178ee22518e6e33d8678d7d87396e4b5915a9b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "2845f2f89d63af4e2268a1c4d6974ad3fea025f8c99d33daaf542eee607a9192",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "a268a4b19fe02e03751d70a1f42be1e78a905b4cfa17f0594ac6ec0478c0e10e",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0aa3151af409bd982b3b8567a45bb48ec5bca7f89fef7122934cbfc3e8ed3424",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a10f1671211b6abce96dd8f9fba7e35686db52a1e29f27069d6be0d5953d2631",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a3127e935c3ca8fd29b05a0a56884d767ba54083332e25c8485a45193343a813",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9d992375d7e7fb41251ae6530de41c7b453dac5c936fbfedf91025f360747eb9",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe61a122e264efd2e41d9773c23ff64def5a4e5b14f0b4ba0acd5b9f42c86877",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe597db3a172e4e7f7ff6372fc178ee22518e6e33d8678d7d87396e4b5915a9b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "2845f2f89d63af4e2268a1c4d6974ad3fea025f8c99d33daaf542eee607a9192",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "ed2a5426d59b6f84bb04cd60ac7acbbd4792992021fea4d37614d84cc7bc0d70",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0aa3151af409bd982b3b8567a45bb48ec5bca7f89fef7122934cbfc3e8ed3424",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_1_0",
+          "op": "OpenVINO-EP-subgraph_1",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a10f1671211b6abce96dd8f9fba7e35686db52a1e29f27069d6be0d5953d2631",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "a3127e935c3ca8fd29b05a0a56884d767ba54083332e25c8485a45193343a813",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_2_0",
+          "op": "OpenVINO-EP-subgraph_2",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9d992375d7e7fb41251ae6530de41c7b453dac5c936fbfedf91025f360747eb9",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe61a122e264efd2e41d9773c23ff64def5a4e5b14f0b4ba0acd5b9f42c86877",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "fe597db3a172e4e7f7ff6372fc178ee22518e6e33d8678d7d87396e4b5915a9b",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_3_0",
+          "op": "OpenVINO-EP-subgraph_3",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "2845f2f89d63af4e2268a1c4d6974ad3fea025f8c99d33daaf542eee607a9192",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_4_0",
+          "op": "OpenVINO-EP-subgraph_4",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "95007e51bd50450c1a2de3674a41763a711fcd7191e4135b1dbfceb029d47c84",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 22,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "b4e39d6e705a774520eaf37b1fc456ec0eeeac4eff1a51ec724ffb7317763a3b",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "bfba42120bdc1c0e5e6c293eb301af58660727158cadb2d0994931e029fb5c84",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0c8d66ca745ebeea7d5a8c43d0febcb7df0714f2252667cdbc92c4f546f31917",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "DmlFusedNode_0_0",
+          "op": "DmlFusedNode_0_0",
+          "provider": "DmlExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "DmlExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9255b0a4e07dfcbba1a2d21b1789bc0ec6b99fb936901a34caecd9cf0da65931",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "178d5ce29d2a69d177989e36f0cd9b864c171ec13ab83085f0a1305aaf81dcbd",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "80d1ebac95b124fe5a31ecd22c30d37c094a6c95645cb84bce1b491ef4884cd3",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d92dfc2ecb25f74c762baad5ae685a7563c6013ec37051d71afef61594211539",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "7c9e0b819209c0dfd92a768e9e3ea838805a6707a9c4ec857d04c511fb86eb54",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "DmlExecutionProvider",
+      "onnxruntime": "1.24.4"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "b4e39d6e705a774520eaf37b1fc456ec0eeeac4eff1a51ec724ffb7317763a3b",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_1_0",
+          "op": "OpenVINO-EP-subgraph_1",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 14,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "bfba42120bdc1c0e5e6c293eb301af58660727158cadb2d0994931e029fb5c84",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "0c8d66ca745ebeea7d5a8c43d0febcb7df0714f2252667cdbc92c4f546f31917",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_2_0",
+          "op": "OpenVINO-EP-subgraph_2",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "9255b0a4e07dfcbba1a2d21b1789bc0ec6b99fb936901a34caecd9cf0da65931",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "178d5ce29d2a69d177989e36f0cd9b864c171ec13ab83085f0a1305aaf81dcbd",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "80d1ebac95b124fe5a31ecd22c30d37c094a6c95645cb84bce1b491ef4884cd3",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_3_0",
+          "op": "OpenVINO-EP-subgraph_3",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "d92dfc2ecb25f74c762baad5ae685a7563c6013ec37051d71afef61594211539",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "OpenVINOExecutionProvider_OpenVINO-EP-subgraph_4_0",
+          "op": "OpenVINO-EP-subgraph_4",
+          "provider": "OpenVINOExecutionProvider"
+        }
+      ],
+      "matched_targets": [],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "UNKNOWN",
+      "providers": [
+        "OpenVINOExecutionProvider"
+      ],
+      "run_sha256": "783eefe7c6d74c42bdb82136185d1fac4582203168a928d93e30e911bc0452dd",
+      "schema_since_version": 1,
+      "status": "UNATTRIBUTED_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 25,
+      "requested_provider": "OpenVINOExecutionProvider",
+      "onnxruntime": "1.24.1"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "3b08eaa8e6eec74a873045e7bed68c2b3170b3a8969ba66561fdca3beac606c4",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "aded6f2435ba2797ca023ba06583a645af2bcd65202fd0aa12f4af3e45baa244",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "32c00ebd452986a8a784c3bc806fe92eafc03910cfae8305caeebc2c7e2db520",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8110c175548df2a69fd4d0913c2d9dd595e52ecf44d3baa4b095500cd02e2eaf",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "68798153d9e2083d4ced8135bf7068c5c2440ddcfd81106eca9e9d595b5ea093",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "c8f73100dbc8126656f08ad9e9910366541fae8ef1904ea47dba3aef5af07136",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "e18aedcbf858f36329471b905a4c779d4df3741841a6f7c66756900f55f006f0",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "c6e36cb060cc11da8fdaec59cae3fc05ffbe8cbe47c929b561cb532056f25315",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CPUExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "3b08eaa8e6eec74a873045e7bed68c2b3170b3a8969ba66561fdca3beac606c4",
+      "id": "Add:test_add_0",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Add",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "Add",
+      "oracle": "ONNX Backend Test expected outputs",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 14,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "aded6f2435ba2797ca023ba06583a645af2bcd65202fd0aa12f4af3e45baa244",
+      "id": "com.microsoft.GatherND:repository_com.microsoft.GatherND",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GatherND",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GatherND",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "Tind",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "32c00ebd452986a8a784c3bc806fe92eafc03910cfae8305caeebc2c7e2db520",
+      "id": "com.microsoft.Gelu:repository_com.microsoft.Gelu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Gelu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Gelu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "8110c175548df2a69fd4d0913c2d9dd595e52ecf44d3baa4b095500cd02e2eaf",
+      "id": "com.microsoft.GridSample:repository_com.microsoft.GridSample",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "GridSample",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.GridSample",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T1",
+          "tensor(float)"
+        ],
+        [
+          "T2",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "68798153d9e2083d4ced8135bf7068c5c2440ddcfd81106eca9e9d595b5ea093",
+      "id": "com.microsoft.Pad:repository_com.microsoft.Pad",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Pad",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Pad",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ],
+        [
+          "tensor(int64)",
+          "tensor(int64)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "c8f73100dbc8126656f08ad9e9910366541fae8ef1904ea47dba3aef5af07136",
+      "id": "com.microsoft.Range:repository_com.microsoft.Range",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Range",
+          "provider": "CPUExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Range",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "FALLBACK_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(int32)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    },
+    {
+      "executed": true,
+      "fixture_sha256": "e18aedcbf858f36329471b905a4c779d4df3741841a6f7c66756900f55f006f0",
+      "id": "com.microsoft.Trilu:repository_com.microsoft.Trilu",
+      "kernel_events": [
+        {
+          "node": "__coverage_target_0",
+          "op": "Trilu",
+          "provider": "CUDAExecutionProvider"
+        }
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "operator": "com.microsoft.Trilu",
+      "oracle": "independent NumPy reference for this fixture",
+      "placement": "DIRECT",
+      "providers": [
+        "CUDAExecutionProvider"
+      ],
+      "run_sha256": "068544faf15adb93e7c1a1d2b07b4deb0df3ff125d7176e709fc13cd7d9c5319",
+      "schema_since_version": 1,
+      "status": "DIRECT_VALIDATED",
+      "types": [
+        [
+          "T",
+          "tensor(float)"
+        ]
+      ],
+      "validation": "PASS",
+      "model_opset": 28,
+      "requested_provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.32.0"
+    }
+  ]
+}

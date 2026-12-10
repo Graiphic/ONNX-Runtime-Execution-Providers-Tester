@@ -84,6 +84,8 @@
 
 <h2>🧬 Typed Inference Coverage</h2>
 
+<p><a href="./METHODOLOGY.md#inference-verdicts">Shared inference verdicts</a> · <a href="./audit/REFERENCE_CONTROLS.md">Validated ONNX and Microsoft controls</a></p>
+
 <p>
   <a href="./audit/TENSORRT_COVERAGE.md">TensorRT coverage and validated partition controls</a> · <a href="./MICROSOFT_RESULTS.md">Microsoft custom operators by provider and opset</a>
 </p>

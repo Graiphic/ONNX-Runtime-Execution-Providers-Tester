@@ -73,3 +73,12 @@ Use the NVIDIA Python environment and the `base` manifest for opset 20, 22 or 28
 & $python '../repro/tensorrt_controls.py' --source . --fixtures "$cases/base" `
     --output "$cases/tensorrt-controls.json" --cuda-dlls $cudaDlls --cudnn-dlls $cudnnDlls --tensorrt-dlls $tensorrtDlls
 ```
+
+## Verify the Shared Numerical Controls
+
+The [shared controls](../audit/REFERENCE_CONTROLS.md) reuse `Add` and the six Microsoft fixtures selected in the TensorRT control script. Prepare a manifest from the base fixtures, then pass it to the ordinary provider launcher. The command below uses CPU. Use the corresponding provider environment and DLL arguments for CUDA, DirectML or OpenVINO. Use the partition control above for TensorRT attribution.
+
+```powershell
+& $python '../repro/prepare_reference_controls.py' --source . --fixtures "$cases/base" --output "$cases/controls"
+& $python '../repro/run_windows.py' --source . --provider CPUExecutionProvider --fixtures "$cases/controls" --output "$cases/control-cpu"
+```
