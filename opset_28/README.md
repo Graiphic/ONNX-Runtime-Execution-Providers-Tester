@@ -21,7 +21,7 @@
 <h3>Inference</h3>
 
 <p>
-  Minimal ONNX models check execution provider placement and compare outputs with reference values when available. The per-provider pages contain the original inference badges and link to typed fixtures, FP16/BF16 results and model evidence.
+  Minimal ONNX models check which provider ran the target operator. The provider reports contain numerical checks, typed fixtures and profiling evidence.
 </p>
 
 <h2>📦 EPs with results in this opset</h2>
@@ -44,40 +44,35 @@
   <li><strong>Runtime packages:</strong> <a href="../repro/">See provider environments</a></li>
 </ul>
 
-<p>
-  Counts are from the original inference pass with the <a href="../audit/TENSORRT_COVERAGE.md#partition-aware-replay">TensorRT partition replay</a> applied. Both tables use the same verdicts, and percentages use the number of cases listed in each domain.
-  Returned outputs include validated and unverified cases. See the <a href="../METHODOLOGY.md#inference-verdicts">shared verdict legend</a>,
-  <a href="../audit/TENSORRT_COVERAGE.md#worked-examples">TensorRT trace examples</a>, and
-  <a href="../audit/REFERENCE_CONTROLS.md">separate numerical controls</a>.
-</p>
+<!-- BEGIN PLACEMENT SUMMARY -->
+<p>Counts come from the first inference pass. Percentages use all listed cases in each domain. <strong>On target</strong> means a completed run attributed entirely to the requested provider. <strong>Fallback</strong> includes runs with some or all compute on another provider. <strong>Unconfirmed</strong> includes runs without proven placement or a completed inference. Each provider report gives the numerical checks and individual outcomes.</p>
 
 <h3>ONNX Core Operators</h3>
 
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>On target</th><th>Fallback</th><th>Unconfirmed</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>203</td><td>174 (85.7%)</td><td>157 (77.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>4 (2.0%)</td><td>13 (6.4%)</td><td>19 (9.4%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>203</td><td>180 (88.7%)</td><td>121 (59.6%)</td><td>38 (18.7%)</td><td>0 (0.0%)</td><td>8 (3.9%)</td><td>13 (6.4%)</td><td>13 (6.4%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>203</td><td>178 (87.7%)</td><td>123 (60.6%)</td><td>39 (19.2%)</td><td>0 (0.0%)</td><td>9 (4.4%)</td><td>6 (3.0%)</td><td>16 (7.9%)</td><td>10 (4.9%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>203</td><td>161 (79.3%)</td><td>0 (0.0%)</td><td>42 (20.7%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>203</td><td>126 (62.1%)</td><td>41 (20.2%)</td><td>36 (17.7%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>203</td><td>130 (64.0%)</td><td>42 (20.7%)</td><td>31 (15.3%)</td></tr>
   </tbody>
 </table>
 
 <h3>Microsoft Custom Operators</h3>
 
-<p>The table includes the <a href="../audit/MICROSOFT_VALIDATION.md">Microsoft numerical reference replay</a>. Both operator tables use the same verdicts and listed-case denominator.</p>
-
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>On target</th><th>Fallback</th><th>Unconfirmed</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>45 (42.1%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>12 (11.2%)</td><td>0 (0.0%)</td><td>42 (39.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>29 (27.1%)</td><td>26 (24.3%)</td><td>0 (0.0%)</td><td>21 (19.6%)</td><td>0 (0.0%)</td><td>23 (21.5%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>6 (5.6%)</td><td>48 (44.9%)</td><td>0 (0.0%)</td><td>21 (19.6%)</td><td>0 (0.0%)</td><td>23 (21.5%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>49 (45.8%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>47 (43.9%)</td><td>32 (29.9%)</td><td>28 (26.2%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>6 (5.6%)</td><td>72 (67.3%)</td><td>29 (27.1%)</td></tr>
   </tbody>
 </table>
+<!-- END PLACEMENT SUMMARY -->
 
 <a name="typed-coverage" id="typed-coverage"></a>
 

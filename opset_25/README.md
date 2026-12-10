@@ -21,7 +21,7 @@
 <h3>Inference</h3>
 
 <p>
-  Minimal ONNX models check execution provider placement and compare outputs with reference values when available. The per-provider pages contain the original inference badges and link to typed fixtures, FP16/BF16 results and model evidence.
+  Minimal ONNX models check which provider ran the target operator. The provider reports contain numerical checks, typed fixtures and profiling evidence.
 </p>
 
 <h2>📦 EPs with results in this opset</h2>
@@ -43,38 +43,33 @@
   <li><strong>Runtime packages:</strong> <a href="../repro/">See provider environments</a></li>
 </ul>
 
-<p>
-  Counts are from the original inference pass. Both tables use the same verdicts, and percentages use the number of cases listed in each domain.
-  Returned outputs include validated and unverified cases. See the <a href="../METHODOLOGY.md#inference-verdicts">shared verdict legend</a>,
-  <a href="../audit/TENSORRT_COVERAGE.md#worked-examples">TensorRT trace examples</a>, and
-  <a href="../audit/REFERENCE_CONTROLS.md">separate numerical controls</a>.
-</p>
+<!-- BEGIN PLACEMENT SUMMARY -->
+<p>Counts come from the first inference pass. Percentages use all listed cases in each domain. <strong>On target</strong> means a completed run attributed entirely to the requested provider. <strong>Fallback</strong> includes runs with some or all compute on another provider. <strong>Unconfirmed</strong> includes runs without proven placement or a completed inference. Each provider report gives the numerical checks and individual outcomes.</p>
 
 <h3>ONNX Core Operators</h3>
 
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>On target</th><th>Fallback</th><th>Unconfirmed</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>198</td><td>176 (88.9%)</td><td>0 (0.0%)</td><td>49 (24.7%)</td><td>1 (0.5%)</td><td>4 (2.0%)</td><td>120 (60.6%)</td><td>19 (9.6%)</td><td>5 (2.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>198</td><td>177 (89.4%)</td><td>94 (47.5%)</td><td>65 (32.8%)</td><td>2 (1.0%)</td><td>4 (2.0%)</td><td>10 (5.1%)</td><td>18 (9.1%)</td><td>5 (2.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>198</td><td>0 (0.0%)</td><td>56 (28.3%)</td><td>142 (71.7%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>198</td><td>96 (48.5%)</td><td>71 (35.9%)</td><td>31 (15.7%)</td></tr>
   </tbody>
 </table>
 
 <h3>Microsoft Custom Operators</h3>
 
-<p>The table includes the <a href="../audit/MICROSOFT_VALIDATION.md">Microsoft numerical reference replay</a>. Both operator tables use the same verdicts and listed-case denominator.</p>
-
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
-    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
+    <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>On target</th><th>Fallback</th><th>Unconfirmed</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>31 (29.0%)</td><td>0 (0.0%)</td><td>10 (9.3%)</td><td>13 (12.1%)</td><td>45 (42.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>62 (57.9%)</td><td>1 (0.9%)</td><td>24 (22.4%)</td><td>0 (0.0%)</td><td>13 (12.1%)</td><td>22 (20.6%)</td><td>38 (35.5%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>0 (0.0%)</td><td>42 (39.3%)</td><td>65 (60.7%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>3 (2.8%)</td><td>35 (32.7%)</td><td>69 (64.5%)</td></tr>
   </tbody>
 </table>
+<!-- END PLACEMENT SUMMARY -->
 
 <a name="typed-coverage" id="typed-coverage"></a>
 

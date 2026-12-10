@@ -25,7 +25,7 @@
 
 <ul>
   <li>Minimal ONNX models exercise each operator on the execution providers listed in the opset dashboards.</li>
-  <li>Results distinguish validated direct execution, fallback, mixed placement, unknown attribution, unverified outputs and failures.</li>
+  <li>The overview shows where inference ran. Provider reports include numerical checks and individual outcomes.</li>
   <li>The typed campaign recorded <strong>38,446 fixture outcomes</strong> across <strong>15 provider/opset configurations</strong>. The reports include FP16, BF16 and other schema types.</li>
 </ul>
 
@@ -34,7 +34,7 @@
 <h3>Inference</h3>
 
 <p>
-  The model declares its requested opset. ONNX Runtime profiles the named operator and the executing providers. The runner compares output types, shapes and values against a reference when available. The typed reports include the schema parameter, its type and the fixture evidence.
+  Each model declares its opset. ONNX Runtime profiles the target operator to confirm which provider ran it.
 </p>
 
 <a name="opset-dashboards" id="opset-dashboards"></a>
@@ -56,51 +56,27 @@
 </p>
 
 <h2>📊 Results at a Glance</h2>
-
-<p>
-  The original fixture campaign completed <strong>15 inference runs</strong> across CPU, CUDA, TensorRT, DirectML and OpenVINO CPU. <strong>Seven</strong> model-opset probes were rejected at load time. Across the completed runs, 2,709 of 2,965 standard ONNX cases and 994 of 1,605 Microsoft contrib cases returned outputs. Repeated operator cases count once per configuration.
-</p>
-
+<p><strong>Standard ONNX cases on the requested provider</strong> in the first inference pass. Each cell shows the number of cases with confirmed direct placement out of all listed cases.</p>
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
     <tr><th>Execution Provider</th><th>ORT</th><th>20</th><th>22</th><th>25</th><th>28</th><th>29</th></tr>
   </thead>
   <tbody>
-    <tr><td>CPU</td><td>1.32.0</td><td>162</td><td>162</td><td>—</td><td>157</td><td>Rejected</td></tr>
-    <tr><td>CUDA</td><td>1.32.0</td><td>130</td><td>125</td><td>—</td><td>121</td><td>Rejected</td></tr>
-    <tr><td>TensorRT</td><td>1.32.0</td><td>122</td><td>123</td><td>—</td><td>123</td><td>Rejected</td></tr>
-    <tr><td>DirectML</td><td>1.24.4</td><td>140</td><td>108</td><td>94</td><td>Rejected</td><td>Rejected</td></tr>
-    <tr><td>OpenVINO CPU</td><td>1.24.1</td><td>111¹</td><td>113¹</td><td>113¹</td><td>Rejected</td><td>Rejected</td></tr>
+    <tr><td>CPU</td><td>1.32.0</td><td><a href="./opset_20/CPU/">175/196</a></td><td><a href="./opset_22/CPU/">168/196</a></td><td>—</td><td><a href="./opset_28/CPU/">161/203</a></td><td><a href="./opset_29/#model-opset-compatibility">Rejected</a></td></tr>
+    <tr><td>CUDA</td><td>1.32.0</td><td><a href="./opset_20/NVIDIA%20-%20CUDA/">136/196</a></td><td><a href="./opset_22/NVIDIA%20-%20CUDA/">130/196</a></td><td>—</td><td><a href="./opset_28/NVIDIA%20-%20CUDA/">126/203</a></td><td><a href="./opset_29/#model-opset-compatibility">Rejected</a></td></tr>
+    <tr><td>TensorRT</td><td>1.32.0</td><td><a href="./opset_20/NVIDIA%20-%20TensorRT/">129/196</a></td><td><a href="./opset_22/NVIDIA%20-%20TensorRT/">130/196</a></td><td>—</td><td><a href="./opset_28/NVIDIA%20-%20TensorRT/">130/203</a></td><td><a href="./opset_29/#model-opset-compatibility">Rejected</a></td></tr>
+    <tr><td>DirectML</td><td>1.24.4</td><td><a href="./opset_20/Windows%20-%20DirectML/">144/196</a></td><td><a href="./opset_22/Windows%20-%20DirectML/">110/196</a></td><td><a href="./opset_25/Windows%20-%20DirectML/">96/198</a></td><td><a href="./opset_28/#model-opset-compatibility">Rejected</a></td><td><a href="./opset_29/#model-opset-compatibility">Rejected</a></td></tr>
+    <tr><td>OpenVINO CPU</td><td>1.24.1</td><td><a href="./opset_20/Intel%20-%20OpenVINO%E2%84%A2/">0/196</a></td><td><a href="./opset_22/Intel%20-%20OpenVINO%E2%84%A2/">0/196</a></td><td><a href="./opset_25/Intel%20-%20OpenVINO%E2%84%A2/">0/198</a></td><td><a href="./opset_28/#model-opset-compatibility">Rejected</a></td><td><a href="./opset_29/#model-opset-compatibility">Rejected</a></td></tr>
   </tbody>
 </table>
 
-<p>
-  This table summarizes the inference pass with the TensorRT partition replay applied. Counts show standard ONNX cases with validated outputs and direct attribution. Cells marked ¹ show validated outputs with compute observed only on the requested EP and unknown attribution for the target node. “Rejected” indicates a model-opset load refusal. A dash indicates a configuration outside the campaign.
-</p>
+<p>“Rejected” means the runtime could not load that model opset. A dash marks a configuration outside the campaign.</p>
 
-<p><img src="./cuda-by-opset.png" alt="CUDA placement and validation by model opset" /></p>
+<p><a href="./RESULTS.md">ONNX core placement</a> · <a href="./MICROSOFT_RESULTS.md">Microsoft custom operator placement</a> · <a href="./TYPED_RESULTS.md">Typed results and FP16/BF16 comparison</a></p>
 
-<p><img src="./providers-opset-22.png" alt="Execution provider comparison at opset 22" /></p>
+<p><img src="./providers-opset-22.png" alt="First-pass ONNX core placement by provider at model opset 22" /></p>
 
-<h2>🧬 Typed Inference Coverage</h2>
-
-<p><a href="./audit/MICROSOFT_VALIDATION.md">Microsoft numerical validation in the main reports</a></p>
-
-<p><a href="./METHODOLOGY.md#inference-verdicts">Shared inference verdicts</a> · <a href="./audit/REFERENCE_CONTROLS.md">Validated ONNX and Microsoft controls</a></p>
-
-<p>
-  <a href="./audit/TENSORRT_COVERAGE.md">TensorRT coverage and validated partition controls</a> · <a href="./MICROSOFT_RESULTS.md">Microsoft custom operators by provider and opset</a>
-</p>
-
-<p><img src="./cuda-fp16-bf16.png" alt="CUDA coverage on FP16 and BF16 fixtures" /></p>
-
-<p>
-  <a href="./TYPED_RESULTS.md">Typed results and charts</a>
-</p>
-
-<p>
-  The <a href="https://github.com/Graiphic/ONNX-Runtime-Execution-Providers-Tester/tree/22c6901b0af3dd62065ea70671d9197f5d2b2395/">historical Graiphic campaign</a> contains the earlier oneDNN and training results.
-</p>
+<p>The <a href="https://github.com/Graiphic/ONNX-Runtime-Execution-Providers-Tester/tree/22c6901b0af3dd62065ea70671d9197f5d2b2395/">historical Graiphic campaign</a> contains the earlier oneDNN and training results.</p>
 
 <h2>🧭 Related Tools</h2>
 

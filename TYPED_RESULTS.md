@@ -1,57 +1,54 @@
 # Typed ONNX Runtime Coverage
 
-[Microsoft numerical validation in this campaign](audit/MICROSOFT_VALIDATION.md) · [Microsoft shape and tolerance replay](audit/MICROSOFT_TOLERANCES.md)
+[Campaign overview](README.md) · [First-pass results](RESULTS.md) · [Microsoft custom placement](MICROSOFT_RESULTS.md) · [Typed summary JSON](typed-summary.json) · [Reproduction](repro/README.md)
 
-[Shared inference verdicts](METHODOLOGY.md#inference-verdicts) · [Validated ONNX and Microsoft controls](audit/REFERENCE_CONTROLS.md)
+The typed campaign recorded **38,446 fixture outcomes** across **15 provider/opset configurations**, including FP16 and BF16 cases.
 
-[TensorRT campaign and verified partitions](audit/TENSORRT_COVERAGE.md) · [Microsoft custom coverage by provider and operator](MICROSOFT_RESULTS.md)
+## Placement by Provider
 
-[Campaign overview](README.md) · [Original inference results](RESULTS.md) · [Typed summary JSON](typed-summary.json) · [Reproduction](repro/README.md)
+**On target** means a completed run attributed entirely to the requested provider. **Fallback** includes runs with some or all compute on another provider. **Unconfirmed** covers uncertain placement and cases without a completed inference. Percentages use all listed cases. Provider reports contain the numerical checks.
 
-The typed campaign recorded **38,446 fixture outcomes** across **15 provider/opset configurations**, including **25,727 cases that returned outputs**. CPU, CUDA and TensorRT were tested in model opsets 20, 22 and 28. DirectML and OpenVINO CPU were tested in opsets 20, 22 and 25. The opset 29 load refusals are recorded in the [compatibility dashboard](opset_29/README.md).
+| Execution provider | Opset | Listed | On target | Fallback | Unconfirmed |
+| --- | --- | --- | --- | --- | --- |
+| [CPU](opset_20/CPU/TYPED_RESULTS.md) | 20 | 2377 | 1530 (64.4%) | 0 (0.0%) | 847 (35.6%) |
+| [CPU](opset_22/CPU/TYPED_RESULTS.md) | 22 | 2517 | 1520 (60.4%) | 0 (0.0%) | 997 (39.6%) |
+| [CPU](opset_28/CPU/TYPED_RESULTS.md) | 28 | 2880 | 1442 (50.1%) | 0 (0.0%) | 1438 (49.9%) |
+| [CUDA](opset_20/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 20 | 2377 | 1144 (48.1%) | 547 (23.0%) | 686 (28.9%) |
+| [CUDA](opset_22/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 22 | 2517 | 1128 (44.8%) | 588 (23.4%) | 801 (31.8%) |
+| [CUDA](opset_28/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 28 | 2880 | 1148 (39.9%) | 495 (17.2%) | 1237 (43.0%) |
+| [TensorRT](opset_20/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 20 | 2377 | 594 (25.0%) | 1019 (42.9%) | 764 (32.1%) |
+| [TensorRT](opset_22/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 22 | 2517 | 603 (24.0%) | 1035 (41.1%) | 879 (34.9%) |
+| [TensorRT](opset_28/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 28 | 2880 | 577 (20.0%) | 981 (34.1%) | 1322 (45.9%) |
+| [DirectML](opset_20/Windows%20-%20DirectML/TYPED_RESULTS.md) | 20 | 2377 | 319 (13.4%) | 646 (27.2%) | 1412 (59.4%) |
+| [DirectML](opset_22/Windows%20-%20DirectML/TYPED_RESULTS.md) | 22 | 2517 | 317 (12.6%) | 706 (28.0%) | 1494 (59.4%) |
+| [DirectML](opset_25/Windows%20-%20DirectML/TYPED_RESULTS.md) | 25 | 2668 | 242 (9.1%) | 881 (33.0%) | 1545 (57.9%) |
+| [OpenVINO CPU](opset_20/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 20 | 2377 | 0 (0.0%) | 989 (41.6%) | 1388 (58.4%) |
+| [OpenVINO CPU](opset_22/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 22 | 2517 | 0 (0.0%) | 969 (38.5%) | 1548 (61.5%) |
+| [OpenVINO CPU](opset_25/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 25 | 2668 | 0 (0.0%) | 998 (37.4%) | 1670 (62.6%) |
 
-The campaign includes **618 rechecked outcomes**, with corrected integer `BlackmanWindow` references and retained provider diagnostics. [Targeted rechecks](audit/TYPED_RECHECKS.md).
-
-![Validated CUDA execution across FP16 and BF16 standard ONNX operators](cuda-fp16-bf16.png)
-
-![Typed outcomes across execution providers at model opset 22](typed-providers-opset-22.png)
+![Typed fixture placement by provider at model opset 22](typed-providers-opset-22.png)
 
 ## FP16 and BF16 Comparison
 
-| Execution provider | Opset | Type | Declared | With fixture | Returned outputs | Direct and validated | Fallback and validated | Mixed and validated | Validated, attribution unknown |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [CPU](opset_20/CPU/TYPED_RESULTS.md) | 20 | FP16 | 164 | 164 | 158 | 130 | 0 | 0 | 13 |
-| [CPU](opset_20/CPU/TYPED_RESULTS.md) | 20 | BF16 | 102 | 102 | 27 | 24 | 0 | 0 | 2 |
-| [CUDA](opset_20/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 20 | FP16 | 164 | 164 | 160 | 110 | 28 | 0 | 7 |
-| [CUDA](opset_20/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 20 | BF16 | 102 | 102 | 62 | 55 | 0 | 0 | 5 |
-| [TensorRT](opset_20/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 20 | FP16 | 164 | 164 | 158 | 110 | 27 | 0 | 3 |
-| [TensorRT](opset_20/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 20 | BF16 | 102 | 102 | 7 | 2 | 3 | 0 | 1 |
-| [DirectML](opset_20/Windows%20-%20DirectML/TYPED_RESULTS.md) | 20 | FP16 | 164 | 164 | 156 | 29 | 14 | 2 | 96 |
-| [DirectML](opset_20/Windows%20-%20DirectML/TYPED_RESULTS.md) | 20 | BF16 | 102 | 102 | 26 | 0 | 22 | 1 | 2 |
-| [OpenVINO CPU](opset_20/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 20 | FP16 | 164 | 164 | 154 | 0 | 40 | 1 | 98 |
-| [OpenVINO CPU](opset_20/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 20 | BF16 | 102 | 102 | 26 | 0 | 22 | 1 | 2 |
-| [CPU](opset_22/CPU/TYPED_RESULTS.md) | 22 | FP16 | 166 | 166 | 152 | 132 | 0 | 0 | 13 |
-| [CPU](opset_22/CPU/TYPED_RESULTS.md) | 22 | BF16 | 150 | 150 | 28 | 25 | 0 | 0 | 3 |
-| [CUDA](opset_22/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 22 | FP16 | 166 | 166 | 158 | 107 | 31 | 0 | 8 |
-| [CUDA](opset_22/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 22 | BF16 | 150 | 150 | 77 | 63 | 0 | 0 | 8 |
-| [TensorRT](opset_22/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 22 | FP16 | 166 | 166 | 158 | 112 | 28 | 0 | 3 |
-| [TensorRT](opset_22/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 22 | BF16 | 150 | 150 | 16 | 3 | 7 | 0 | 1 |
-| [DirectML](opset_22/Windows%20-%20DirectML/TYPED_RESULTS.md) | 22 | FP16 | 166 | 166 | 148 | 29 | 42 | 2 | 66 |
-| [DirectML](opset_22/Windows%20-%20DirectML/TYPED_RESULTS.md) | 22 | BF16 | 150 | 150 | 25 | 0 | 22 | 1 | 2 |
-| [OpenVINO CPU](opset_22/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 22 | FP16 | 166 | 166 | 150 | 0 | 39 | 1 | 100 |
-| [OpenVINO CPU](opset_22/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 22 | BF16 | 150 | 150 | 25 | 0 | 22 | 1 | 2 |
-| [DirectML](opset_25/Windows%20-%20DirectML/TYPED_RESULTS.md) | 25 | FP16 | 171 | 171 | 149 | 22 | 58 | 0 | 59 |
-| [DirectML](opset_25/Windows%20-%20DirectML/TYPED_RESULTS.md) | 25 | BF16 | 157 | 157 | 25 | 0 | 23 | 0 | 2 |
-| [OpenVINO CPU](opset_25/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 25 | FP16 | 171 | 171 | 152 | 0 | 40 | 1 | 100 |
-| [OpenVINO CPU](opset_25/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 25 | BF16 | 157 | 157 | 25 | 0 | 22 | 1 | 2 |
-| [CPU](opset_28/CPU/TYPED_RESULTS.md) | 28 | FP16 | 178 | 178 | 157 | 129 | 0 | 0 | 20 |
-| [CPU](opset_28/CPU/TYPED_RESULTS.md) | 28 | BF16 | 172 | 172 | 40 | 32 | 0 | 0 | 8 |
-| [CUDA](opset_28/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 28 | FP16 | 178 | 178 | 162 | 104 | 32 | 0 | 13 |
-| [CUDA](opset_28/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 28 | BF16 | 172 | 172 | 92 | 69 | 4 | 0 | 13 |
-| [TensorRT](opset_28/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 28 | FP16 | 178 | 178 | 160 | 109 | 31 | 0 | 6 |
-| [TensorRT](opset_28/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 28 | BF16 | 172 | 172 | 25 | 3 | 15 | 0 | 1 |
+Each cell counts standard ONNX operators with at least one completed run on the requested provider, out of the operators with a fixture exercising that type.
 
-Each count is the number of distinct standard ONNX operators. “Declared” means that at least one schema parameter accepts the exact tensor type in that row. A model output or metadata input can exercise a type independently of the main data input. For operators with several fixtures, validated direct and fallback outcomes can both occur. Per-provider reports include all declared type names, including sequence and optional types.
+| Execution provider | Opset | FP16 on target | BF16 on target |
+| --- | --- | --- | --- |
+| [CPU](opset_20/CPU/TYPED_RESULTS.md) | 20 | 143/164 | 24/102 |
+| [CPU](opset_22/CPU/TYPED_RESULTS.md) | 22 | 137/166 | 25/150 |
+| [CPU](opset_28/CPU/TYPED_RESULTS.md) | 28 | 135/178 | 32/172 |
+| [CUDA](opset_20/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 20 | 121/164 | 56/102 |
+| [CUDA](opset_22/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 22 | 114/166 | 68/150 |
+| [CUDA](opset_28/NVIDIA%20-%20CUDA/TYPED_RESULTS.md) | 28 | 112/178 | 74/172 |
+| [TensorRT](opset_20/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 20 | 123/164 | 2/102 |
+| [TensorRT](opset_22/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 22 | 123/166 | 6/150 |
+| [TensorRT](opset_28/NVIDIA%20-%20TensorRT/TYPED_RESULTS.md) | 28 | 120/178 | 6/172 |
+| [DirectML](opset_20/Windows%20-%20DirectML/TYPED_RESULTS.md) | 20 | 34/164 | 0/102 |
+| [DirectML](opset_22/Windows%20-%20DirectML/TYPED_RESULTS.md) | 22 | 31/166 | 0/150 |
+| [DirectML](opset_25/Windows%20-%20DirectML/TYPED_RESULTS.md) | 25 | 24/171 | 0/157 |
+| [OpenVINO CPU](opset_20/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 20 | 0/164 | 0/102 |
+| [OpenVINO CPU](opset_22/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 22 | 0/166 | 0/150 |
+| [OpenVINO CPU](opset_25/Intel%20-%20OpenVINO%E2%84%A2/TYPED_RESULTS.md) | 25 | 0/171 | 0/157 |
 
 ## Fixture Inventory
 
@@ -68,7 +65,12 @@ Each count is the number of distinct standard ONNX operators. “Declared” mea
 
 A pair is one type accepted by a named schema type parameter for an operator. The inventory includes standard ONNX schemas and Microsoft contrib schemas listed by the Graiphic tester and available in ONNX Runtime 1.32.0. The opset dashboards link to the raw inventory of covered and missing pairs. The totals count fixture availability independently of the provider verdict.
 
-## Generator Corrections
+## Method and Evidence
+
+Model opsets 20, 22 and 28 were tested on CPU, CUDA and TensorRT. DirectML and OpenVINO CPU used opsets 20, 22 and 25. The typed runner disables ORT graph optimizations. TensorRT attribution uses the executed partition. [Methodology](METHODOLOGY.md) · [TensorRT partition controls](audit/TENSORRT_COVERAGE.md#partition-aware-replay) · [Targeted rechecks](audit/TYPED_RECHECKS.md) · [Numerical tolerances](audit/MICROSOFT_TOLERANCES.md)
+
+<details>
+<summary>Generator corrections and fixture checks</summary>
 
 - `Attention`, `RMSNormalization` and `RotaryEmbedding` now have dedicated fixtures with their required inputs and compatible shapes.
 - The per-tensor `DequantizeLinear` fixture omits the later `block_size` attribute, so the same fixture can be checked at opset 20.
@@ -85,10 +87,4 @@ A pair is one type accepted by a named schema type parameter for an operator. Th
 | `com.microsoft.DecoderMaskedSelfAttention` | 28 | UNVERIFIED (DIRECT) |
 | `com.microsoft.QOrderedLongformerAttention` | 28 | UNVERIFIED (DIRECT) |
 
-## Method and Evidence
-
-Fixtures use the expected outputs from ONNX 1.23.2 Backend Test cases where the selected operator schema matches. The sweep adds schema-checked tensor variants, explicit low-precision, container, control-flow and attribute-driven fixtures, and selected ONNX ReferenceEvaluator checks. When a schema-checked fixture lacks a usable numerical reference, it is executed and reported as `UNVERIFIED` if it returns outputs.
-
-This sweep varies individual schema type parameters on selected shapes and attributes. It records gaps when a usable fixture is missing. ORT uses `ORT_DISABLE_ALL` here to reduce optimizer effects. TensorRT uses builder optimization level 0 and matches executed TensorRT kernels to dumped partitions. The summary incorporates the partition replay for cases that previously showed TensorRT compute. [Replay and method](audit/TENSORRT_COVERAGE.md). A validated unattributed result confirms the numerical output while leaving the original node's placement unknown. Provider attribution describes the model's declared I/O types and observed execution provider. Internal arithmetic precision is outside the scope of the measurement. These measurements supplement the original optimized-graph campaign.
-
-`SESSION_ERROR` and `EXECUTION_ERROR` describe the failing stage for a particular model and environment. `PYTHON_BINDING_UNAVAILABLE` records a transfer limitation such as a low-precision tensor inside an unsupported container. `PROCESS_TERMINATED` and `FIXTURE_TIMEOUT` mark isolated cases where the worker exited or exceeded the 120-second limit. Remaining fixtures resume in a fresh worker. `OUTPUT_MISMATCH` indicates a failed comparison with that fixture's reference. For FP16 and FP32, comparison uses relative tolerance `1e-3` and absolute tolerance `1e-7`. For BF16 and other low-precision floating formats the relative tolerance is the greater of `1e-3` and twice the format's machine epsilon.
+</details>

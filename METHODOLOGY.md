@@ -2,9 +2,13 @@
 
 [Campaign overview](README.md) · [Results](RESULTS.md) · [Coverage and input types](COVERAGE.md)
 
+## Placement in the Dashboards
+
+The dashboards summarize completed inferences from the recorded placement. **On target** means the target was identified and all observed compute ran on the requested provider. **Fallback** includes complete fallback and runs with compute split across providers. **Unconfirmed** includes uncertain attribution and cases without a completed inference. Percentages use all listed fixture cases for that provider and operator domain.
+
 ## Inference Verdicts
 
-The ONNX core and Microsoft custom tables use the same verdicts and calculation. Each percentage divides the count by the cases listed for that provider and operator domain. Returned outputs is a separate measure of completed inference, including cases with and without numerical validation.
+The detailed provider reports record the inference verdict alongside the placement. Their numerical checks confirm output correctness for fixtures with an applicable reference.
 
 | Verdict | Meaning |
 | --- | --- |

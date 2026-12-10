@@ -4,34 +4,32 @@
 
 ## Standard ONNX Results
 
-| EP | Opset | Listed | Returned outputs | Direct | Fallback | Mixed | Unknown attribution | Fail |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| CPU | 29 | Rejected | — | — | — | — | — | — |
-| CPU | 28 | 203 | 174 | 157 | 0 | 0 | 13 | 19 |
-| CPU | 22 | 196 | 179 | 162 | 0 | 0 | 11 | 13 |
-| CPU | 20 | 196 | 186 | 162 | 0 | 0 | 11 | 5 |
-| CUDA | 29 | Rejected | — | — | — | — | — | — |
-| CUDA | 28 | 203 | 180 | 121 | 38 | 0 | 13 | 13 |
-| CUDA | 22 | 196 | 185 | 125 | 39 | 0 | 11 | 7 |
-| CUDA | 20 | 196 | 186 | 130 | 33 | 0 | 10 | 5 |
-| TensorRT | 29 | Rejected | — | — | — | — | — | — |
-| TensorRT | 28 | 203 | 178 | 123 | 39 | 0 | 6 | 16 |
-| TensorRT | 22 | 196 | 184 | 123 | 43 | 0 | 6 | 9 |
-| TensorRT | 20 | 196 | 184 | 122 | 42 | 0 | 6 | 8 |
-| DirectML | 29 | Rejected | — | — | — | — | — | — |
-| DirectML | 28 | Rejected | — | — | — | — | — | — |
-| DirectML | 22 | 196 | 177 | 108 | 52 | 2 | 9 | 15 |
-| DirectML | 20 | 196 | 185 | 140 | 21 | 2 | 9 | 6 |
-| DirectML | 25 | 198 | 177 | 94 | 65 | 2 | 10 | 18 |
-| OpenVINO CPU | 29 | Rejected | — | — | — | — | — | — |
-| OpenVINO CPU | 28 | Rejected | — | — | — | — | — | — |
-| OpenVINO CPU | 22 | 196 | 176 | 0 | 49 | 1 | 120 | 16 |
-| OpenVINO CPU | 20 | 196 | 182 | 0 | 50 | 1 | 119 | 9 |
-| OpenVINO CPU | 25 | 198 | 176 | 0 | 49 | 1 | 120 | 19 |
+**On target** means a completed run attributed entirely to the requested provider. **Fallback** includes runs with some or all compute on another provider. **Unconfirmed** covers uncertain placement and cases without a completed inference. Percentages use all listed cases. Provider reports contain the numerical checks.
 
-The dashboard for each opset contains the full status distribution and separate Microsoft contrib results. [Opset dashboards](README.md#opset-dashboards)
+| Execution provider | Opset | Listed | On target | Fallback | Unconfirmed |
+| --- | --- | --- | --- | --- | --- |
+| [CPU](opset_20/CPU/) | 20 | 196 | 175 (89.3%) | 0 (0.0%) | 21 (10.7%) |
+| [CPU](opset_22/CPU/) | 22 | 196 | 168 (85.7%) | 0 (0.0%) | 28 (14.3%) |
+| [CPU](opset_28/CPU/) | 28 | 203 | 161 (79.3%) | 0 (0.0%) | 42 (20.7%) |
+| [CUDA](opset_20/NVIDIA%20-%20CUDA/) | 20 | 196 | 136 (69.4%) | 40 (20.4%) | 20 (10.2%) |
+| [CUDA](opset_22/NVIDIA%20-%20CUDA/) | 22 | 196 | 130 (66.3%) | 44 (22.4%) | 22 (11.2%) |
+| [CUDA](opset_28/NVIDIA%20-%20CUDA/) | 28 | 203 | 126 (62.1%) | 41 (20.2%) | 36 (17.7%) |
+| [TensorRT](opset_20/NVIDIA%20-%20TensorRT/) | 20 | 196 | 129 (65.8%) | 49 (25.0%) | 18 (9.2%) |
+| [TensorRT](opset_22/NVIDIA%20-%20TensorRT/) | 22 | 196 | 130 (66.3%) | 48 (24.5%) | 18 (9.2%) |
+| [TensorRT](opset_28/NVIDIA%20-%20TensorRT/) | 28 | 203 | 130 (64.0%) | 42 (20.7%) | 31 (15.3%) |
+| [DirectML](opset_20/Windows%20-%20DirectML/) | 20 | 196 | 144 (73.5%) | 32 (16.3%) | 20 (10.2%) |
+| [DirectML](opset_22/Windows%20-%20DirectML/) | 22 | 196 | 110 (56.1%) | 58 (29.6%) | 28 (14.3%) |
+| [DirectML](opset_25/Windows%20-%20DirectML/) | 25 | 198 | 96 (48.5%) | 71 (35.9%) | 31 (15.7%) |
+| [OpenVINO CPU](opset_20/Intel%20-%20OpenVINO%E2%84%A2/) | 20 | 196 | 0 (0.0%) | 63 (32.1%) | 133 (67.9%) |
+| [OpenVINO CPU](opset_22/Intel%20-%20OpenVINO%E2%84%A2/) | 22 | 196 | 0 (0.0%) | 56 (28.6%) | 140 (71.4%) |
+| [OpenVINO CPU](opset_25/Intel%20-%20OpenVINO%E2%84%A2/) | 25 | 198 | 0 (0.0%) | 56 (28.3%) | 142 (71.7%) |
+
+[Microsoft custom placement](MICROSOFT_RESULTS.md) · [Model-opset compatibility](README.md#opset-dashboards) · [Typed results](TYPED_RESULTS.md)
 
 ## Upstream Fixture Controls
+
+<details>
+<summary>ONNX reference controls</summary>
 
 | Operator | Fixture | Model opset | EP | Placement | Output check |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -43,3 +41,5 @@ The dashboard for each opset contains the full status distribution and separate 
 | `RotaryEmbedding` | `test_rotary_embedding` | 28 | CUDA | DIRECT | PASS |
 
 The controls used saved inputs and expected outputs from ONNX 1.23.2. The model imports for `RMSNormalization` and `RotaryEmbedding` were raised to 28 because their operator schema revisions remained the same. `Attention` kept its fixture’s original opset. These controls are recorded separately from the benchmark counts. [ONNX Backend Test fixtures](https://github.com/onnx/onnx/tree/v1.23.2/onnx/backend/test/case/node)
+
+</details>

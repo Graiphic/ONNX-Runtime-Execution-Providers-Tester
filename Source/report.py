@@ -14,10 +14,13 @@ from openpyxl.drawing.colors import ColorChoice
 from openpyxl.utils import get_column_letter
 from openpyxl.chart.layout import Layout, ManualLayout
 from collections import Counter
+from pathlib import Path
 import onnx
 import onnxruntime as ort
 import platform
 import urllib.parse
+
+from placement_summary import PLACEMENT_END, PLACEMENT_START, render_opset_placement
 
 
 
@@ -695,148 +698,21 @@ def generate_full_readme_for_opset(opset: int):
         print(f"[WARN] opset dir not found: {opset_dir}")
         return
 
-    # --- Compteurs d'une section (ordonnés) ---
-    # On inclut UNKNOWN dans le total (comme dans les README d’EP)
-    regex = {
-        "SUCCESS": re.compile(r"\*\*Executable directly \(SUCCESS\):\*\*\s*(\d+)", re.IGNORECASE),
-        "SUCCESS (with complexification)": re.compile(r"\*\*Executable directly \(SUCCESS with complexification\):\*\*\s*(\d+)", re.IGNORECASE),
-        "FALLBACK": re.compile(r"\*\*Executable via FALLBACK:\*\*\s*(\d+)", re.IGNORECASE),
-        "UNKNOWN": re.compile(r"\*\*UNKNOWN(?: \([^)]*\))?:\*\*\s*(\d+)", re.IGNORECASE),
-        "MIXED": re.compile(r"\*\*MIXED:\*\*\s*(\d+)", re.IGNORECASE),
-        "UNVERIFIED": re.compile(r"\*\*UNVERIFIED:\*\*\s*(\d+)", re.IGNORECASE),
-        "NOT TESTED": re.compile(r"\*\*NOT TESTED:\*\*\s*(\d+)", re.IGNORECASE),
-        "SKIPPED": re.compile(r"\*\*SKIPPED:\*\*\s*(\d+)", re.IGNORECASE),
-        "FAIL": re.compile(r"\*\*FAIL:\*\*\s*(\d+)", re.IGNORECASE),
-    }
+    overview = render_opset_placement(opset_dir)
+    existing = Path(output_path)
+    if existing.is_file():
+        text = existing.read_text(encoding="utf-8")
+        if PLACEMENT_START in text and PLACEMENT_END in text:
+            before, _, remainder = text.partition(PLACEMENT_START)
+            _, _, after = remainder.partition(PLACEMENT_END)
+            if overview:
+                existing.write_text(before + overview + after, encoding="utf-8", newline="\n")
+            return
 
-    def parse_section(readme: str, title: str) -> tuple[Counter, int | None]:
-        """
-        Extrait les compteurs d'inférence UNIQUEMENT depuis le bloc '### Statistics'
-        à l'intérieur de la section '## {title}'.
-        On évite ainsi de compter les lignes du bloc '### Training Summary (...)'.
-        """
-        # 1) isole la section H2 exacte
-        h2_pat = re.compile(rf"^##\s+{re.escape(title)}\s*$", re.IGNORECASE | re.MULTILINE)
-        m = h2_pat.search(readme)
-        if not m:
-            return Counter(), None
-        sec_start = m.end()
-        nxt_h2 = re.search(r"^##\s+", readme[sec_start:], re.MULTILINE)
-        sec_end = sec_start + (nxt_h2.start() if nxt_h2 else 0) if nxt_h2 else len(readme)
-        section = readme[sec_start:sec_end]
-    
-        # 2) à l'intérieur, isole le sous-bloc '### Statistics'
-        h3_stats = re.compile(r"^###\s+(Inference Summary|Statistics)\s*$", re.IGNORECASE | re.MULTILINE)
-        ms = h3_stats.search(section)
-        if not ms:
-            return Counter(), None
-        st_start = ms.end()
-        nxt_h3_or_h2 = re.search(r"^(###|##)\s+", section[st_start:], re.MULTILINE)
-        st_end = st_start + (nxt_h3_or_h2.start() if nxt_h3_or_h2 else 0) if nxt_h3_or_h2 else len(section)
-        stats_block = section[st_start:st_end]
-    
-        # 3) compte les catégories dans ce bloc uniquement
-        completed = re.search(r"\*\*Cases with completed execution:\*\*\s*(\d+)", stats_block)
-        counts = Counter({key: sum(map(int, pat.findall(stats_block))) for key, pat in regex.items()})
-        return counts, int(completed.group(1)) if completed else None
-
-
-    # --- Training : on ne l’affiche que pour CPU / CUDA, et séparément Basic/MS ---
-    tr_re_total   = re.compile(r"\*\*Total nodes tested.*?:\*\*\s*(\d+)", re.IGNORECASE)
-    tr_re_success = re.compile(r"\*\*SUCCESS:\*\*\s*(\d+)", re.IGNORECASE)
-
-    def slice_training_block(readme: str, header_text: str) -> str:
-        # 1) Essai strict: "### Training Summary (Basic|Microsoft)"
-        pat = re.compile(rf"^###\s+Training Summary\s*\({re.escape(header_text)}\)\s*$",
-                         re.IGNORECASE | re.MULTILINE)
-        m = pat.search(readme)
-        if m:
-            start = m.end()
-            nxt = re.search(r"^###\s+", readme[start:], re.MULTILINE)
-            end = start + (nxt.start() if nxt else 0) if nxt else len(readme)
-            return readme[m.start():end]
-    
-        # 2) Fallback: chercher dans la section H2 correspondante un "### Training Summary" générique
-        h2_pat = re.compile(rf"^##\s+{re.escape(header_text)}\s*$", re.IGNORECASE | re.MULTILINE)
-        mh2 = h2_pat.search(readme or "")
-        if not mh2:
-            return ""
-        sec_start = mh2.end()
-        nxt_h2 = re.compile(r"^##\s+", re.MULTILINE).search(readme, sec_start)
-        sec_end = nxt_h2.start() if nxt_h2 else len(readme)
-        section = readme[sec_start:sec_end]
-    
-        h3_pat = re.compile(r"^###\s+Training Summary\s*$", re.IGNORECASE | re.MULTILINE)
-        mh3 = h3_pat.search(section)
-        if not mh3:
-            return ""
-        st = mh3.end()
-        nxt = re.compile(r"^(###|##)\s+", re.MULTILINE).search(section, st)
-        ed = nxt.start() if nxt else len(section)
-        return section[mh3.start():ed]
-
-
-    def parse_training_counts(readme: str, kind: str) -> tuple[int, int]:
-        header = "Basic ONNX Nodes" if kind == "basic" else "Microsoft Custom Nodes"
-        block = slice_training_block(readme or "", header)
-        if not block:
-            return (0, 0)
-        mt, ms = tr_re_total.search(block), tr_re_success.search(block)
-        tot  = int(mt.group(1)) if mt else 0
-        succ = int(ms.group(1)) if ms else 0
-        if tot < succ:
-            tot = succ
-        return succ, tot
-
-    # --- EP folders ---
     ep_folders = sorted(
-        d for d in os.listdir(opset_dir)
-        if os.path.isdir(os.path.join(opset_dir, d))
-        and os.path.isfile(os.path.join(opset_dir, d, "README.md"))
+        folder.name for folder in Path(opset_dir).iterdir()
+        if folder.is_dir() and (folder / "README.md").is_file()
     )
-
-    rows_basic, rows_ms = [], []
-
-    columns = ("SUCCESS", "FALLBACK", "MIXED", "UNVERIFIED", "UNKNOWN", "FAIL", "NOT TESTED", "SKIPPED")
-
-    def fmt_row(counts, completed):
-        total = sum(counts.values())
-        counts["SUCCESS"] += counts["SUCCESS (with complexification)"]
-
-        def percent(amount):
-            return f"{amount} ({100 * amount / total:.1f}%)" if total else "—"
-
-        return [str(total), percent(completed) if completed is not None else "—", *(percent(counts[key]) for key in columns)]
-
-    for ep in ep_folders:
-        path = os.path.join(opset_dir, ep, "README.md")
-        with open(path, encoding="utf-8") as f:
-            content = f.read()
-
-        for rows, title, kind in (
-            (rows_basic, "Basic ONNX Nodes", "basic"),
-            (rows_ms, "Microsoft Custom Nodes", "ms"),
-        ):
-            success, total = parse_training_counts(content, kind)
-            training = f"{success} ({100 * success / total:.1f}%)" if total else None
-            counts, completed = parse_section(content, title)
-            rows.append((ep, fmt_row(counts, completed), training))
-
-    def write_table(out, title, rows):
-        has_training = any(training is not None for _, _, training in rows)
-        out.write(f"<h3>{title}</h3>\n")
-        headers = ("Execution Provider", "Listed", "Returned outputs", *columns, *(("TRAINING",) if has_training else ()))
-        out.write('<table border="1" cellpadding="6" cellspacing="0">\n<thead><tr>')
-        out.write("".join(f"<th>{header}</th>" for header in headers))
-        out.write("</tr></thead>\n<tbody>\n")
-        for ep, cells, training in rows:
-            ep_link = f'<a href="./{urllib.parse.quote(ep)}/" target="_blank">{ep}</a>'
-            out.write(f"<tr><td>{ep_link}</td>")
-            out.write("".join(f"<td>{cell}</td>" for cell in cells))
-            if has_training:
-                out.write(f"<td>{training or '—'}</td>")
-            out.write("</tr>\n")
-        out.write("</tbody></table>\n")
 
     # Ecriture du README d’opset
     with open(output_path, "w", encoding="utf-8") as out:
@@ -851,19 +727,17 @@ def generate_full_readme_for_opset(opset: int):
 <h2>🧪 What’s Tested</h2>
 <ul>
   <li>Each ONNX operator is tested in isolation across all available EPs.</li>
-  <li>Outcomes include direct success, fallback, mixed placement, unverified outputs, unknown attribution and failures.</li>
+  <li>The overview shows where inference ran. Provider reports include numerical checks and individual outcomes.</li>
   <li>Per-EP datasets include logs, optional optimized models, and a README with details.</li>
 </ul>
 
 <h2>📐 How’s Tested</h2>
 <h3>Inference</h3>
 <p>
-  Minimal one-node ONNX model per op. A small “complexification” (e.g., extra <code>Mul</code>/<code>And</code>)
-  can be added to trigger some compilers (OpenVINO/TensorRT) and reveal actual EP coverage.
+  The inference runner uses small ONNX models and profiles the target operator to confirm which provider ran it.
 </p>
 <p>
-  The provider reports specify the runtime version, hardware and validation criteria used for each run.
-  Historical reports can use earlier success criteria.
+  The provider reports list the runtime version, hardware and validation criteria for each run.
 </p>
 
 <h2>📦 EPs with results in this opset</h2>
@@ -873,15 +747,8 @@ def generate_full_readme_for_opset(opset: int):
             out.write(f'<li><a href="./{urllib.parse.quote(ep)}/" target="_blank">{ep}</a></li>\n')
         out.write("</ul>\n")
 
-        out.write("""<p>
-  Both operator tables use the same verdicts and percentages use the number of listed cases in that domain.
-  <code>Returned outputs</code> includes all completed inferences. In current reports, <code>SUCCESS</code> requires
-  validated outputs and direct attribution. A case that returns outputs without a reference is <code>UNVERIFIED</code>.
-  An executed TensorRT kernel can identify its target through the dumped partition. Missing attribution remains <code>UNKNOWN</code>.
-</p>
-""")
-        write_table(out, "ONNX Core Operators", rows_basic)
-        write_table(out, "Microsoft Custom Operators", rows_ms)
+        if overview:
+            out.write(overview + "\n")
 
         out.write("""
 <h2>🧭 Related Tools</h2>
@@ -980,7 +847,7 @@ def generate_root_readme():
 <h2>🧪 What’s Tested</h2>
 <ul>
   <li>Each ONNX operator is tested in isolation using a minimal single-node model.</li>
-  <li>Outcomes include direct success, fallback, mixed placement, unverified outputs, unknown attribution and failures.</li>
+  <li>The overview shows where inference ran. Provider reports include numerical checks and individual outcomes.</li>
   <li>Per-EP datasets include logs, optimized models (when applicable), and a README.</li>
 </ul>
 
@@ -990,9 +857,8 @@ def generate_root_readme():
   model's imports. Fixtures with incompatible imports are listed separately from executable cases.
 </p>
 <p>
-  ORT profiling tracks each named target node and the providers that ran the graph. The ONNX ReferenceEvaluator checks
-  output types, shapes and values on supported fixtures. A case requires both attribution and validation to count as a
-  direct success. Each provider report links to the placement and validation evidence for individual cases.
+  ORT profiling tracks each named target node and the providers that ran the graph. The opset dashboards summarize
+  placement. Each provider report records the numerical checks where a reference is available.
 </p>
 <p>
   Inference is the default. The separate legacy training check is opt-in via <code>--training</code> on eligible builds.
