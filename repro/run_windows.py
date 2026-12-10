@@ -86,6 +86,11 @@ def follow_worker(child, marker, log, launched):
                 started = json.loads(marker.read_bytes())["started_monotonic_ns"]
             except FileNotFoundError:
                 continue
+            except PermissionError as error:
+                # The worker may be replacing the marker while Windows opens it.
+                if os.name != "nt" or error.winerror not in {5, 32, 33}:
+                    raise
+                continue
             if started < launched or time.monotonic_ns() - started <= TIMEOUT_SECONDS * 1_000_000_000:
                 continue
             stopped = subprocess.run(["taskkill", "/F", "/T", "/PID", str(child.pid)], stdout=log, stderr=subprocess.STDOUT)

@@ -230,7 +230,8 @@ def run(fixtures, output, provider, selected=None, runtime_context=None, restart
         "python": sys.version.split()[0], "numpy": np.__version__, "ml_dtypes": ml_dtypes.__version__,
         "platform": platform.platform(), "processor": platform.processor(), "skip_operators": sorted(excluded),
         "code_sha256": {name: digest_bytes((SOURCE / name).read_bytes()) for name in
-                        ("typed_coverage.py", "typed_state.py", "inference.py", "typed_fixtures.py", "microsoft_reference.py")},
+                        ("typed_coverage.py", "typed_state.py", "inference.py", "typed_fixtures.py", "microsoft_reference.py",
+                         "microsoft_reference_math.py", "microsoft_reference_quantized.py")},
         "ort_settings": {name: os.environ[name] for name in ("CUDA_VISIBLE_DEVICES", "ORT_LOAD_CONFIG_FROM_MODEL") if name in os.environ},
         "runtime_context": runtime_context, "restart_on_device_error": restart_on_device_error,
     }

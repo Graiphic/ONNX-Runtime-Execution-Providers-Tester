@@ -8,7 +8,7 @@
 
 [Campaign overview](README.md) · [Original inference results](RESULTS.md) · [Typed summary JSON](typed-summary.json) · [Reproduction](repro/README.md)
 
-The typed campaign recorded **38,446 fixture outcomes** across **15 provider/opset configurations**, including **25,711 cases that returned outputs**. CPU, CUDA and TensorRT were tested in model opsets 20, 22 and 28. DirectML and OpenVINO CPU were tested in opsets 20, 22 and 25. The opset 29 load refusals are recorded in the [compatibility dashboard](opset_29/README.md).
+The typed campaign recorded **38,446 fixture outcomes** across **15 provider/opset configurations**, including **25,727 cases that returned outputs**. CPU, CUDA and TensorRT were tested in model opsets 20, 22 and 28. DirectML and OpenVINO CPU were tested in opsets 20, 22 and 25. The opset 29 load refusals are recorded in the [compatibility dashboard](opset_29/README.md).
 
 The campaign includes **618 rechecked outcomes**, with corrected integer `BlackmanWindow` references and retained provider diagnostics. [Targeted rechecks](audit/TYPED_RECHECKS.md).
 

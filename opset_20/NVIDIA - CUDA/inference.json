@@ -5864,8 +5864,6 @@
     },
     {
       "operator": "com.microsoft.Attention",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -5895,12 +5893,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1d10891813a1d09a530a3a88790814b184a50073bb7b2e8652b8004134ad68a4",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.Attention"
     },
     {
       "operator": "com.microsoft.BeamSearch",
@@ -5943,8 +5952,6 @@
     },
     {
       "operator": "com.microsoft.BiasAdd",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -5975,17 +5982,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "371ea0c6eb5ed979ec9daeaf78305edf38e41b4dc85c1cd9c6cde0b0feff3160",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.BiasAdd"
     },
     {
       "operator": "com.microsoft.BiasDropout",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6016,12 +6032,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b384b08e80b47bc718b4f1bc76e3acc1960d4f2e49dbf61886ad81be12fbca54",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.BiasDropout"
     },
     {
       "operator": "com.microsoft.BiasGelu",
@@ -6066,8 +6093,6 @@
     },
     {
       "operator": "com.microsoft.BiasSoftmax",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6092,12 +6117,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5b5a9fa828652d94bdb736e15daca806940b941f86c1a99f47614f6acc6d9410",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.BiasSoftmax"
     },
     {
       "operator": "com.microsoft.BiasSplitGelu",
@@ -6246,8 +6282,6 @@
     },
     {
       "operator": "com.microsoft.CDist",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6270,17 +6304,26 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "fbac59987311e7998e93d45870385d36a502d4e0ed42eae78c4a716d634b1990",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.CDist"
     },
     {
       "operator": "com.microsoft.ComplexMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6303,17 +6346,28 @@
           ]
         }
       },
+      "status": "FAIL",
+      "executed": true,
+      "model_sha256": "ddc73a8d26ed6ec10017ea9c3ca2dcfe4aa1d80c186d11aee47edb70bcf974a5",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "MISMATCH",
+      "observed_kernel_event_count": 1,
+      "detail": "FAIL (reference output mismatch)",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.ComplexMul",
+      "validation_detail": "\nNot equal to tolerance rtol=0.001, atol=1e-07\n\nMismatched elements: 14 / 16 (87.5%)\nFirst 5 mismatches are at indices:\n [1, 0]: 0.5616734623908997 (ACTUAL), -0.8715153336524963 (DESIRED)\n [1, 1]: 0.9921969175338745 (ACTUAL), -0.9976774454116821 (DESIRED)\n [2, 0]: -0.20085479319095612 (ACTUAL), -0.008519629947841167 (DESIRED)\n [2, 1]: 0.18623223900794983 (ACTUAL), -0.20642979443073273 (DESIRED)\n [3, 0]: 0.8001712560653687 (ACTUAL), -0.765014111995697 (DESIRED)\nMax absolute difference among violations: 3.534729\nMax relative difference among violations: 22.57553\n ACTUAL: array([[ 0.409989, -0.560517],\n       [ 0.561673,  0.992197],\n       [-0.200855,  0.186232],...\n DESIRED: array([[ 0.409989, -0.560517],\n       [-0.871515, -0.997677],\n       [-0.00852 , -0.20643 ],..."
     },
     {
       "operator": "com.microsoft.ComplexMulConj",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6336,17 +6390,28 @@
           ]
         }
       },
+      "status": "FAIL",
+      "executed": true,
+      "model_sha256": "6b8ce12e8ce7f054e088a9c1f5c7bf076dd4f5c51b37cd29719af78e1f78b5a2",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "MISMATCH",
+      "observed_kernel_event_count": 1,
+      "detail": "FAIL (reference output mismatch)",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.ComplexMulConj",
+      "validation_detail": "\nNot equal to tolerance rtol=0.001, atol=1e-07\n\nMismatched elements: 14 / 16 (87.5%)\nFirst 5 mismatches are at indices:\n [1, 0]: 0.024804962798953056 (ACTUAL), 1.0555365085601807 (DESIRED)\n [1, 1]: -1.5000861883163452 (ACTUAL), 1.6540089845657349 (DESIRED)\n [2, 0]: 0.27069178223609924 (ACTUAL), 0.28289490938186646 (DESIRED)\n [2, 1]: -1.395772099494934 (ACTUAL), 0.8170216083526611 (DESIRED)\n [3, 0]: 2.3083012104034424 (ACTUAL), -0.38053610920906067 (DESIRED)\nMax absolute difference among violations: 6.835956\nMax relative difference among violations: 7.065919\n ACTUAL: array([[-0.571595, -0.196406],\n       [ 0.024805, -1.500086],\n       [ 0.270692, -1.395772],...\n DESIRED: array([[-0.571595, -0.196406],\n       [ 1.055537,  1.654009],\n       [ 0.282895,  0.817022],..."
     },
     {
       "operator": "com.microsoft.ConvTransposeWithDynamicPads",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6379,17 +6444,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "49c6fc90ecda2b153203ae5e7141b4e7084ba7e2d318baa9c51b8db16d739ac8",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.ConvTransposeWithDynamicPads"
     },
     {
       "operator": "com.microsoft.CropAndResize",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6426,12 +6500,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "2d6416bc59297b88e2e9f2230796c9b07438fb344b81dc480d9c0c2ed1eee7f1",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.CropAndResize"
     },
     {
       "operator": "com.microsoft.DecoderAttention",
@@ -6572,8 +6657,6 @@
     },
     {
       "operator": "com.microsoft.DequantizeLinear",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6597,17 +6680,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "e51ace8512f275955ce377cf43b5ce913bcd4952a5b365067d08539e6a52bc43",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.DequantizeLinear"
     },
     {
       "operator": "com.microsoft.DequantizeWithOrder",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6627,12 +6719,23 @@
           "shape": []
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "04ec12482d38d1bb5b5353d90a7e9a0f9085ae5d8f4d2dc26b39bdc57d9968aa",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.DequantizeWithOrder"
     },
     {
       "operator": "com.microsoft.DynamicQuantizeLSTM",
@@ -6703,8 +6806,6 @@
     },
     {
       "operator": "com.microsoft.DynamicQuantizeMatMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6735,12 +6836,25 @@
           "shape": []
         }
       },
+      "status": "FAIL",
+      "executed": true,
+      "model_sha256": "6dae6f4451513b1cd87635edabed6706e14d5819952ace4fb51555b6e4cecdfd",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "MISMATCH",
+      "observed_kernel_event_count": 1,
+      "detail": "FAIL (reference output mismatch)",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.DynamicQuantizeMatMul",
+      "validation_detail": "\nNot equal to tolerance rtol=0.001, atol=1e-07\n\nMismatched elements: 1 / 6 (16.7%)\nMismatch at index:\n [1, 2]: 6.597566604614258 (ACTUAL), 12.252105712890625 (DESIRED)\nMax absolute difference among violations: 5.654539\nMax relative difference among violations: 0.4615157\n ACTUAL: array([[11.878932, -4.547958,  3.745194],\n       [ 2.374648, -2.474023,  6.597567]], dtype=float32)\n DESIRED: array([[11.878932, -4.547957,  3.745194],\n       [ 2.374648, -2.474023, 12.252106]], dtype=float32)"
     },
     {
       "operator": "com.microsoft.DynamicTimeWarping",
@@ -6823,8 +6937,6 @@
     },
     {
       "operator": "com.microsoft.ExpandDims",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6846,12 +6958,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "4930581c2ec44774d139512d7a2c5d11f2164cb6c574273385627201cf076c6e",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.ExpandDims"
     },
     {
       "operator": "com.microsoft.FastGelu",
@@ -6896,8 +7019,6 @@
     },
     {
       "operator": "com.microsoft.FusedConv",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6930,17 +7051,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a457f826637b87a93376101583ec2bd49f509b64d53842818118538b0b7482a7",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.FusedConv"
     },
     {
       "operator": "com.microsoft.FusedGemm",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6970,12 +7100,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "a6f96e96de3ffbe6c766ae19eb988a2a2449733a6a3c8ca30ad43616f8a5f7c4",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.FusedGemm"
     },
     {
       "operator": "com.microsoft.FusedMatMul",
@@ -7186,8 +7327,6 @@
     },
     {
       "operator": "com.microsoft.GemmFloat8",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7217,12 +7356,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "5aae9201b1eca625155f3534fdaea2325b379f78885e3a1b3e4b0d114dc53e9d",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.GemmFloat8"
     },
     {
       "operator": "com.microsoft.GemmaRotaryEmbedding",
@@ -7341,8 +7491,6 @@
     },
     {
       "operator": "com.microsoft.GroupNorm",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7372,12 +7520,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "bd93153945d182853ecfaf112e48da2e1f4391c21b194b2be5c92e309e0068a6",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.GroupNorm"
     },
     {
       "operator": "com.microsoft.GroupQueryAttention",
@@ -7467,8 +7626,6 @@
     },
     {
       "operator": "com.microsoft.Irfft",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7485,12 +7642,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a55c928fd6337721974343e3208bcb00e7ba089d1a1889d39a7ac3a349d0654b",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.Irfft"
     },
     {
       "operator": "com.microsoft.LongformerAttention",
@@ -7632,8 +7800,6 @@
     },
     {
       "operator": "com.microsoft.MatMulInteger16",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7656,17 +7822,26 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "ce06afab1ca1fe76807df53f580711e3a2d9badeb3c4d4dc4a2940136fb7bfd3",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.MatMulInteger16"
     },
     {
       "operator": "com.microsoft.MatMulIntegerToFloat",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7697,17 +7872,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "e52fc7903c6960c48128363b90d6909338b1fe97bba1f2ed592a0142c5323679",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.MatMulIntegerToFloat"
     },
     {
       "operator": "com.microsoft.MatMulNBits",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7738,12 +7922,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a47a62d1cc3dfd56dd71900ff5c2f2d789a60ccb5d33c658b19dc7fc1e83b787",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.MatMulNBits"
     },
     {
       "operator": "com.microsoft.MaxpoolWithMask",
@@ -7840,8 +8035,6 @@
     },
     {
       "operator": "com.microsoft.MultiHeadAttention",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7874,12 +8067,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b5da30a4cfd3e51a1bad09678c8e5077f3548e585d5d823b4336ba256f7d85eb",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.MultiHeadAttention"
     },
     {
       "operator": "com.microsoft.MurmurHash3",
@@ -7908,8 +8112,6 @@
     },
     {
       "operator": "com.microsoft.NGramRepeatBlock",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7932,12 +8134,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "84dc8b7449ace01525a168735828dee6f8aaf17970be29ca31caca38100430bb",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.NGramRepeatBlock"
     },
     {
       "operator": "com.microsoft.NhwcConv",
@@ -7959,8 +8172,6 @@
     },
     {
       "operator": "com.microsoft.NhwcMaxPool",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7978,12 +8189,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "2864015e8ab615191b198b788797840f8042cf9bd91a59c3c4789198d34a31e7",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.NhwcMaxPool"
     },
     {
       "operator": "com.microsoft.PackedAttention",
@@ -8123,8 +8345,6 @@
     },
     {
       "operator": "com.microsoft.QAttention",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8162,17 +8382,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "b4cef505ec4e8d31aedc46f4bfff5563743dae7c28bd912ccebdf572abcece2b",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QAttention"
     },
     {
       "operator": "com.microsoft.QGemm",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8211,17 +8440,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "449cd65861761a5213edf07b3354cb50abf258d000bb10f33522be97abe665a1",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QGemm"
     },
     {
       "operator": "com.microsoft.QLinearAdd",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8268,17 +8506,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "0072b4234787e7f6a104383728ed7de9631d5684ef8b7c298f0cc845c94f5e9d",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearAdd"
     },
     {
       "operator": "com.microsoft.QLinearAveragePool",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8312,17 +8559,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "981dfe2fee8759077ef4a9be6a9800e8245770582296146d6e0b09b0fb4cb60a",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearAveragePool"
     },
     {
       "operator": "com.microsoft.QLinearConcat",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8369,17 +8625,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "3cb2ef273f5efb5286f8aee58139b59e3daa652c1c8bcfd8a42a4a35ab62c50c",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearConcat"
     },
     {
       "operator": "com.microsoft.QLinearConv",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8430,17 +8695,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "34e9b10e424f4b2cac8ad65d928981df1240e64e72cbd16e3169c450d279a83d",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 3
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 3,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearConv"
     },
     {
       "operator": "com.microsoft.QLinearGlobalAveragePool",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8474,17 +8748,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "b5db756b3d3a4f62dd2495bfbecf06b039b61da452ceb86c8ce859071f36e6a6",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearGlobalAveragePool"
     },
     {
       "operator": "com.microsoft.QLinearLeakyRelu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8516,17 +8799,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "dfe9e9afc4089123a4a63dda2ba7bf5c26d2825e714d036987ee8a073d678a61",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearLeakyRelu"
     },
     {
       "operator": "com.microsoft.QLinearMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8573,12 +8865,23 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "f5cabb526c2421235d0c0e93b1505a247c321566754fb1added910467a4038db",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearMul"
     },
     {
       "operator": "com.microsoft.QLinearReduceMean",
@@ -8594,8 +8897,6 @@
     },
     {
       "operator": "com.microsoft.QLinearSigmoid",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8627,17 +8928,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "9dfe1e106f6b80111147b8c9ffe35559ea5ae206eeb5edf51ded612d3a32980b",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearSigmoid"
     },
     {
       "operator": "com.microsoft.QLinearSoftmax",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8669,17 +8979,26 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "2910fbf15ea87fb02b5ce772656e7575ac164e74e5f40c9852f50e12dcebb3e8",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearSoftmax"
     },
     {
       "operator": "com.microsoft.QLinearWhere",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8733,12 +9052,23 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "a8f87b8fc142b9d5f781a6863e5cdf6f0dd73ef2efeb2391a4daa4bb077183f1",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QLinearWhere"
     },
     {
       "operator": "com.microsoft.QMoE",
@@ -8932,8 +9262,6 @@
     },
     {
       "operator": "com.microsoft.QuantizeLinear",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8949,12 +9277,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "c42c8af0bc28bdb77830f59d9d6108a0283c1a3972e656ed7e677bb521c5fa3c",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.QuantizeLinear"
     },
     {
       "operator": "com.microsoft.QuantizeWithOrder",
@@ -9089,8 +9428,6 @@
     },
     {
       "operator": "com.microsoft.RemovePadding",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9113,17 +9450,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b27a4ffaae368c242c56db19b69b58a4e179549e7265bb5bd489657376c9692a",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.RemovePadding"
     },
     {
       "operator": "com.microsoft.RestorePadding",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9146,17 +9492,26 @@
           ]
         }
       },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "29c371b919bf36745c79fa14654f37fc889b74823a59e59c4962eaeddb09c32c",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
       "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.Rfft",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9171,17 +9526,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "38b38bd9aaaeadaf7e63b55f915106b7273f3a6f3d68c1e5d69cabe9c76c150c",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.Rfft"
     },
     {
       "operator": "com.microsoft.RotaryEmbedding",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9220,17 +9584,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "32ee2de91b7fffa9a09ab010020a552b72b9290e7e680f36ac430915b13f8cbc",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.RotaryEmbedding"
     },
     {
       "operator": "com.microsoft.SampleOp",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9246,12 +9619,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "5450bf4364c5380b95e87f605da86e9fb845bf4b2278b2cf97f60a627d721e79",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.SampleOp"
     },
     {
       "operator": "com.microsoft.Sampling",
@@ -9265,8 +9649,6 @@
     },
     {
       "operator": "com.microsoft.SkipGroupNorm",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9311,17 +9693,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "c7518f11fd216877bd1f653dea457c3554b5ca0083095517e7f4b2f6f18a0e14",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.SkipGroupNorm"
     },
     {
       "operator": "com.microsoft.SkipLayerNormalization",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9364,17 +9755,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "c57064260a7fc86be2d8dc7ea67f9125cdbba2d0b6b3dcd52795dd88c3cf5b38",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.SkipLayerNormalization"
     },
     {
       "operator": "com.microsoft.SkipSimplifiedLayerNormalization",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9409,12 +9809,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "582770fda0886f623212dadc1140a28ad4e1793a439785af760305cbeeb06cbf",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.SkipSimplifiedLayerNormalization"
     },
     {
       "operator": "com.microsoft.Snpe",
@@ -9469,8 +9880,6 @@
     },
     {
       "operator": "com.microsoft.Tokenizer",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9485,12 +9894,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "eddc78330aac81854f358b1fb2269957215480c408542fd6bd1eb2bf271ae041",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.Tokenizer"
     },
     {
       "operator": "com.microsoft.TorchEmbedding",
@@ -9506,8 +9926,6 @@
     },
     {
       "operator": "com.microsoft.TransposeMatMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9530,12 +9948,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "1a31e8b6bb43fc026b8782af8ea1c2b06d8d0468e589857da9e2aebe172d8136",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.TransposeMatMul"
     },
     {
       "operator": "com.microsoft.Trilu",
@@ -9575,8 +10004,6 @@
     },
     {
       "operator": "com.microsoft.UnfoldTensor",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9591,12 +10018,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "fe3e15b7899000213ffd2b730781ec441715d083dcc6592aaeb4c4e6bd2fb1a6",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent numerical reference for com.microsoft.UnfoldTensor"
     },
     {
       "operator": "com.microsoft.Unique",
@@ -9645,26 +10083,29 @@
   "microsoft_contrib": {
     "listed": 107,
     "completed_execution": 79,
-    "direct_validated": 8,
-    "fallback_validated": 3,
+    "direct_validated": 29,
+    "fallback_validated": 26,
     "mixed_validated": 0,
     "unknown_attribution": 0,
     "unknown_with_validated_output_and_ep_only_profile": 0,
-    "direct_unverified": 39,
+    "direct_unverified": 16,
     "validation": {
-      "UNVERIFIED": 68,
+      "PASS": 55,
       "NOT_REACHED": 28,
-      "PASS": 11
+      "UNVERIFIED": 21,
+      "MISMATCH": 3
     },
     "fixtures_with_invalid_input_count": [],
     "outcomes": {
-      "UNVERIFIED": 68,
-      "FAIL": 20,
-      "SUCCESS": 8,
-      "NOT TESTED": 8,
-      "SUCCESS WITH FALLBACK": 3
+      "SUCCESS": 29,
+      "FAIL": 23,
+      "UNVERIFIED": 21,
+      "SUCCESS WITH FALLBACK": 26,
+      "NOT TESTED": 8
     }
   },
   "microsoft_reference_replay_date": "2026-12-10",
-  "microsoft_reference_replayed_cases": 11
+  "microsoft_reference_replayed_cases": 11,
+  "microsoft_expanded_reference_replay_date": "2026-12-10",
+  "microsoft_expanded_reference_replayed_cases": 48
 }

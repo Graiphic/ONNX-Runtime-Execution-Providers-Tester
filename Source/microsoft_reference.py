@@ -5,22 +5,15 @@ import math
 import numpy as np
 from onnx import helper, numpy_helper
 
+from microsoft_reference_math import (
+    ATTENTION, FUSED, NORM, SIMPLE, attention, floating, fused_reference, gelu, normalization, require, simple_reference,
+)
+from microsoft_reference_quantized import QUANTIZED, quantized_reference
+
 
 ACTIVATIONS = {"BiasGelu", "FastGelu", "Gelu", "QuickGelu"}
-SUPPORTED_OPERATORS = ACTIVATIONS | {"FusedMatMul", "GatherND", "GridSample", "Inverse", "Pad", "Range", "Trilu"}
-
-
-class ReferenceUnavailable(ValueError):
-    """The fixture uses a signature that the independent reference does not implement."""
-
-
-def require(condition):
-    if not condition:
-        raise ReferenceUnavailable("Unsupported attributes, shape or dtype for the independent reference")
-
-
-def floating(value):
-    return value.dtype.kind == "f" or value.dtype.name == "bfloat16"
+ORIGINAL_OPERATORS = ACTIVATIONS | {"FusedMatMul", "GatherND", "GridSample", "Inverse", "Pad", "Range", "Trilu"}
+SUPPORTED_OPERATORS = ORIGINAL_OPERATORS | SIMPLE | FUSED | NORM | ATTENTION | QUANTIZED
 
 
 def activation(op, values, attrs):
@@ -39,11 +32,7 @@ def activation(op, values, attrs):
         bias = values[1]
         require(x.ndim > 0 and bias.shape == (x.shape[-1],) and bias.dtype == source.dtype)
         x = x + bias
-    if op == "FastGelu":
-        inner = np.tanh(math.sqrt(2 / math.pi) * (x + 0.044715 * x**3))
-    else:
-        inner = np.vectorize(math.erf, otypes=[np.float64])(x / math.sqrt(2))
-    return (0.5 * x * (1 + inner)).astype(source.dtype)
+    return gelu(x, fast=op == "FastGelu").astype(source.dtype)
 
 
 def grid_sample(values, attrs):
@@ -113,7 +102,19 @@ def evaluate(op, values, attrs):
         if attrs.get("transB", 0):
             right = right.swapaxes(-1, -2)
         return (attrs.get("alpha", 1.0) * (left @ right)).astype(a.dtype)
-    raise ReferenceUnavailable("No independent numerical reference for this operator")
+    raise ValueError(f"No independent numerical reference for {op}")
+
+
+def evaluate_expanded(op, values, attrs):
+    if op in SIMPLE:
+        return simple_reference(op, values, attrs)
+    if op in FUSED:
+        return fused_reference(op, values, attrs)
+    if op in NORM:
+        return normalization(op, values, attrs)
+    if op in ATTENTION:
+        return attention(op, values, attrs)
+    return quantized_reference(op, values, attrs)
 
 
 def microsoft_reference(model, feeds):
@@ -126,15 +127,24 @@ def microsoft_reference(model, feeds):
         return None, unavailable
     if not any(item.domain == "com.microsoft" and item.version == 1 for item in model.opset_import):
         return None, unavailable
-    if len(node.output) != 1 or [value.name for value in model.graph.output] != list(node.output):
+    if not node.output or not all(node.output) or [value.name for value in model.graph.output] != list(node.output):
         return None, unavailable
     initializers = {item.name: item for item in model.graph.initializer}
     try:
-        values = [np.asarray(feeds[name] if name in feeds else numpy_helper.to_array(initializers[name])) for name in node.input if name]
+        values = [None if not name else np.asarray(feeds[name] if name in feeds else numpy_helper.to_array(initializers[name]))
+                  for name in node.input]
         attributes = {attr.name: helper.get_attribute_value(attr) for attr in node.attribute}
-        expected = np.asarray(evaluate(node.op_type, values, attributes))
-        declared = model.graph.output[0].type.tensor_type.elem_type
-        require(declared != 0 and numpy_helper.from_array(expected).data_type == declared)
-    except (ValueError, KeyError, IndexError, TypeError, OverflowError, np.linalg.LinAlgError, FloatingPointError):
+        if node.op_type in ORIGINAL_OPERATORS:
+            require(all(value is not None for value in values))
+            result = evaluate(node.op_type, values, attributes)
+        else:
+            result = evaluate_expanded(node.op_type, values, attributes)
+        expected = [np.asarray(value) for value in result] if isinstance(result, list) else [np.asarray(result)]
+        require(len(expected) == len(model.graph.output))
+        for output, value in zip(model.graph.output, expected, strict=True):
+            declared = output.type.tensor_type.elem_type
+            require(declared != 0 and numpy_helper.from_array(value).data_type == declared)
+    except (ValueError, KeyError, IndexError, TypeError, AttributeError, RuntimeError, OverflowError, FloatingPointError):
         return None, unavailable
-    return [expected], f"Independent NumPy reference for com.microsoft.{node.op_type}"
+    label = "Independent NumPy reference" if node.op_type in ORIGINAL_OPERATORS else "Independent numerical reference"
+    return expected, f"{label} for com.microsoft.{node.op_type}"

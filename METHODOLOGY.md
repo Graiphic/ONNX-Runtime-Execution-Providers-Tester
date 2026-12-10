@@ -51,7 +51,7 @@ The model-level opset determines the applicable schema revision in each domain. 
 
 The numerical comparison checks output shapes, types and values. Floating-point comparisons use `rtol=1e-3` and `atol=1e-7`. Deterministic fixtures with an available ONNX reference are checked against the ONNX ReferenceEvaluator. The separate upstream controls use their expected outputs. [ONNX ReferenceEvaluator](https://onnx.ai/onnx/api/reference.html)
 
-Compatible single-node `com.microsoft` fixtures can also use independent NumPy references in both runners. The main reports incorporate the numerical replays for those exact signatures. Other returned Microsoft outputs keep their placement evidence and `UNVERIFIED` verdict. [Supported references and replay evidence](audit/MICROSOFT_VALIDATION.md)
+Both runners compare compatible single-node `com.microsoft` fixtures with independent NumPy calculations or decompositions into standard operators run with ONNX ReferenceEvaluator. This covers the implemented signatures only. Returned outputs without an applicable reference keep their placement evidence and receive `UNVERIFIED`. [Supported references and replay evidence](audit/MICROSOFT_VALIDATION.md)
 
 ## Typed Sweep
 
