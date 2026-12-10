@@ -9,7 +9,7 @@ def dequantizelinear_model_builder(op_type, cfg=None):
     x_scale_info = onnx.helper.make_tensor_value_info("x_scale", onnx.TensorProto.FLOAT, [])
     x_zero_point_info = onnx.helper.make_tensor_value_info("x_zero_point", onnx.TensorProto.UINT8, [])
 
-    y_info = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.FLOAT, None)
+    y_info = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "DequantizeLinear",

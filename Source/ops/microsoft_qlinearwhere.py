@@ -19,7 +19,7 @@ def qlinearwhere_model_builder(op_type, cfg=None):
     z_scale = onnx.helper.make_tensor_value_info("z_scale", onnx.TensorProto.FLOAT, [])
     z_zero_point = onnx.helper.make_tensor_value_info("z_zero_point", onnx.TensorProto.UINT8, [])
 
-    Z = onnx.helper.make_tensor_value_info("Z", onnx.TensorProto.UINT8, None)
+    Z = onnx.helper.make_tensor_value_info("Z", onnx.TensorProto.UINT8, [2, 3])
 
     node = onnx.helper.make_node(
         "QLinearWhere",

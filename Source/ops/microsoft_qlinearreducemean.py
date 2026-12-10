@@ -10,7 +10,7 @@ def qlinearreducemean_model_builder(op_type, cfg=None):
     data_zp = onnx.helper.make_tensor_value_info("data_zero_point", onnx.TensorProto.UINT8, [])
     reduced_scale = onnx.helper.make_tensor_value_info("reduced_scale", onnx.TensorProto.FLOAT, [])
     reduced_zp = onnx.helper.make_tensor_value_info("reduced_zero_point", onnx.TensorProto.UINT8, [])
-    reduced = onnx.helper.make_tensor_value_info("reduced", onnx.TensorProto.UINT8, None)
+    reduced = onnx.helper.make_tensor_value_info("reduced", onnx.TensorProto.UINT8, [2, 1])
 
     node = onnx.helper.make_node(
         "QLinearReduceMean",

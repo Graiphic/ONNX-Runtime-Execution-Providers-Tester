@@ -11,8 +11,8 @@ def gemmarotaryembedding_model_builder(op_type, cfg=None):
     k_info = onnx.helper.make_tensor_value_info("k", onnx.TensorProto.FLOAT16, [2, 8, 4, 64])
     k_rot_info = onnx.helper.make_tensor_value_info("k_rot", onnx.TensorProto.FLOAT16, [2, 8, 4, 64])
 
-    out1_info = onnx.helper.make_tensor_value_info("output1", onnx.TensorProto.FLOAT16, None)
-    out2_info = onnx.helper.make_tensor_value_info("output2", onnx.TensorProto.FLOAT16, None)
+    out1_info = onnx.helper.make_tensor_value_info("output1", onnx.TensorProto.FLOAT16, [2, 8, 4, 64])
+    out2_info = onnx.helper.make_tensor_value_info("output2", onnx.TensorProto.FLOAT16, [2, 8, 4, 64])
 
     node = onnx.helper.make_node(
         "GemmaRotaryEmbedding",

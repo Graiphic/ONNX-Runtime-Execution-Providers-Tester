@@ -19,7 +19,7 @@ def decoderattention_model_builder(op_type, cfg=None):
     has_layer_state = onnx.helper.make_tensor_value_info("has_layer_state", onnx.TensorProto.BOOL, [])
     has_key_padding_mask = onnx.helper.make_tensor_value_info("has_key_padding_mask", onnx.TensorProto.BOOL, [])
 
-    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [None, None, 64])
 
     node = onnx.helper.make_node(
         "DecoderAttention",

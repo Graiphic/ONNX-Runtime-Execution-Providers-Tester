@@ -17,7 +17,7 @@ def sparsetodensematmul_model_builder(op_type, cfg=None):
     # A est sparse 3×4, B est dense 4×2, Y résultat dense
     A = onnx.helper.make_sparse_tensor_value_info("A", float_type, a_shape)
     B = onnx.helper.make_tensor_value_info("B", float_type, b_shape)
-    Y = onnx.helper.make_tensor_value_info("Y", float_type, None)
+    Y = onnx.helper.make_tensor_value_info("Y", float_type, [a_shape[0], b_shape[1]])
 
     node = onnx.helper.make_node(
         "SparseToDenseMatMul",

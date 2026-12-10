@@ -84,8 +84,8 @@
     <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>45 (42.1%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>12 (11.2%)</td><td>0 (0.0%)</td><td>42 (39.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
     <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>31 (29.0%)</td><td>0 (0.0%)</td><td>10 (9.3%)</td><td>13 (12.1%)</td><td>45 (42.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
     <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>29 (27.1%)</td><td>26 (24.3%)</td><td>0 (0.0%)</td><td>21 (19.6%)</td><td>0 (0.0%)</td><td>23 (21.5%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>6 (5.6%)</td><td>47 (43.9%)</td><td>0 (0.0%)</td><td>21 (19.6%)</td><td>0 (0.0%)</td><td>24 (22.4%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>61 (57.0%)</td><td>1 (0.9%)</td><td>24 (22.4%)</td><td>0 (0.0%)</td><td>13 (12.1%)</td><td>21 (19.6%)</td><td>39 (36.4%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>6 (5.6%)</td><td>48 (44.9%)</td><td>0 (0.0%)</td><td>21 (19.6%)</td><td>0 (0.0%)</td><td>23 (21.5%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>61 (57.0%)</td><td>1 (0.9%)</td><td>24 (22.4%)</td><td>0 (0.0%)</td><td>12 (11.2%)</td><td>22 (20.6%)</td><td>39 (36.4%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

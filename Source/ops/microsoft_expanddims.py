@@ -8,7 +8,7 @@ def expanddims_model_builder(op_type, cfg=None):
     input_info = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [2, 3])
     axis_info = onnx.helper.make_tensor_value_info("axis", onnx.TensorProto.INT32, [1])
 
-    output_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [None, None, None])
 
     node = onnx.helper.make_node(
         "ExpandDims",

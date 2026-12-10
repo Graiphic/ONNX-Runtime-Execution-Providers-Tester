@@ -6,7 +6,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 
 def dynamictimewarping_model_builder(op_type, cfg=None):
     input_info = onnx.helper.make_tensor_value_info("input", onnx.TensorProto.FLOAT, [1, 5, 6])
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.INT32, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.INT32, [2, None])
 
     node = onnx.helper.make_node(
         "DynamicTimeWarping",

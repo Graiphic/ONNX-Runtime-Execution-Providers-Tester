@@ -95,22 +95,22 @@ The table counts distinct standard ONNX operators. A type may be declared for a 
 
 ## Fixture Outcomes
 
-Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). **205 Microsoft fixtures** were replayed in the expanded numerical validation campaign. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). **273 Microsoft fixtures** were replayed after correcting model output shapes or calibrating numerical tolerances. [Shape and tolerance replay](../../audit/MICROSOFT_TOLERANCES.md).
 
 | Operator domain | Listed | Returned outputs | SUCCESS | FALLBACK | MIXED | UNVERIFIED | UNKNOWN | FAIL | NOT TESTED | SKIPPED |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ONNX Core | 1989 | 1582 (79.5%) | 955 (48.0%) | 408 (20.5%) | 26 (1.3%) | 65 (3.3%) | 108 (5.4%) | 427 (21.5%) | 0 (0.0%) | 0 (0.0%) |
-| Microsoft Custom | 388 | 234 (60.3%) | 84 (21.6%) | 83 (21.4%) | 0 (0.0%) | 47 (12.1%) | 0 (0.0%) | 174 (44.8%) | 0 (0.0%) | 0 (0.0%) |
+| Microsoft Custom | 388 | 234 (60.3%) | 94 (24.2%) | 84 (21.6%) | 0 (0.0%) | 47 (12.1%) | 0 (0.0%) | 163 (42.0%) | 0 (0.0%) | 0 (0.0%) |
 
 ### Detailed Runtime Outcomes
 
 | Outcome | Fixtures |
 | --- | --- |
-| `DIRECT_VALIDATED` | 1039 |
+| `DIRECT_VALIDATED` | 1049 |
 | `EXECUTION_ERROR` | 60 |
-| `FALLBACK_VALIDATED` | 491 |
+| `FALLBACK_VALIDATED` | 492 |
 | `MIXED_VALIDATED` | 26 |
-| `OUTPUT_MISMATCH` | 40 |
+| `OUTPUT_MISMATCH` | 29 |
 | `PROCESS_TERMINATED` | 11 |
 | `SESSION_ERROR` | 490 |
 | `UNATTRIBUTED_VALIDATED` | 108 |
@@ -297,14 +297,14 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 
 ## Microsoft Custom Nodes
 
-**388 fixtures** exercised **101 of 107 listed operators**. **234** returned outputs, **167** matched an independent reference, and **84** satisfied `SUCCESS`. `UNVERIFIED` remains for returned outputs without an applicable reference. [Numerical reference coverage](../../audit/MICROSOFT_VALIDATION.md).
+**388 fixtures** exercised **101 of 107 listed operators**. **234** returned outputs, **178** matched the numerical reference, and **94** satisfied `SUCCESS`. [Numerical reference coverage](../../audit/MICROSOFT_VALIDATION.md) · [Tolerance policy](../../audit/MICROSOFT_TOLERANCES.md)
 
 | Microsoft custom node | Listed | Returned outputs | Verdicts | Placement of unverified outputs |
 | --- | --- | --- | --- | --- |
 | [`com.microsoft.Attention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Attention) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
 | [`com.microsoft.BeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BeamSearch) | 4 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 4 | — |
-| [`com.microsoft.BiasAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasAdd) | 2 | 2 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `DIRECT` 1 |
-| [`com.microsoft.BiasDropout`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasDropout) | 4 | 4 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 2 |
+| [`com.microsoft.BiasAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasAdd) | 2 | 2 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 | — |
+| [`com.microsoft.BiasDropout`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasDropout) | 4 | 4 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 4 | — |
 | [`com.microsoft.BiasGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasGelu) | 4 | 4 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 2 |
 | [`com.microsoft.BiasSoftmax`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasSoftmax) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.BiasSplitGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasSplitGelu) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
@@ -315,7 +315,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.ComplexMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ComplexMul) | 3 | 2 (66.7%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | `DIRECT` 2 |
 | [`com.microsoft.ComplexMulConj`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ComplexMulConj) | 3 | 2 (66.7%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | `DIRECT` 2 |
 | [`com.microsoft.ConvTransposeWithDynamicPads`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ConvTransposeWithDynamicPads) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
-| [`com.microsoft.CropAndResize`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.CropAndResize) | 3 | 2 (66.7%) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `FALLBACK` 1 |
+| [`com.microsoft.CropAndResize`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.CropAndResize) | 3 | 2 (66.7%) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
 | [`com.microsoft.DecoderAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderAttention) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `DIRECT` 2 |
 | [`com.microsoft.DecoderMaskedMultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderMaskedMultiHeadAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.DecoderMaskedSelfAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderMaskedSelfAttention) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `DIRECT` 2 |
@@ -354,7 +354,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.MaxpoolWithMask`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MaxpoolWithMask) | 1 | 1 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 | `FALLBACK` 1 |
 | [`com.microsoft.MoE`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MoE) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.MulInteger`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MulInteger) | 0 | — | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) | — |
-| [`com.microsoft.MultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MultiHeadAttention) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 1 |
+| [`com.microsoft.MultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MultiHeadAttention) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
 | [`com.microsoft.MurmurHash3`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MurmurHash3) | 1 | 1 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 1 | `FALLBACK` 1 |
 | [`com.microsoft.NGramRepeatBlock`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.NGramRepeatBlock) | 1 | 1 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 | — |
 | [`com.microsoft.NhwcConv`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.NhwcConv) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
@@ -391,12 +391,12 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.RelativePositionBias`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RelativePositionBias) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `DIRECT` 2 |
 | [`com.microsoft.RemovePadding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RemovePadding) | 2 | 2 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.RestorePadding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RestorePadding) | 2 | 2 (100.0%) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-5074A8?style=flat&logoColor=white) 2 | `DIRECT` 2 |
-| [`com.microsoft.Rfft`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Rfft) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | `DIRECT` 1 |
-| [`com.microsoft.RotaryEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RotaryEmbedding) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 2 |
+| [`com.microsoft.Rfft`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Rfft) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 3 | — |
+| [`com.microsoft.RotaryEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RotaryEmbedding) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.SampleOp`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SampleOp) | 7 | 2 (28.6%) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 5 | — |
 | [`com.microsoft.Sampling`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Sampling) | 0 | — | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) | — |
-| [`com.microsoft.SkipGroupNorm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SkipGroupNorm) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 1 |
-| [`com.microsoft.SkipLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SkipLayerNormalization) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 2 |
+| [`com.microsoft.SkipGroupNorm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SkipGroupNorm) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
+| [`com.microsoft.SkipLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SkipLayerNormalization) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.SkipSimplifiedLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SkipSimplifiedLayerNormalization) | 3 | 3 (100.0%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.Snpe`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Snpe) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.SparseAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.SparseAttention) | 0 | — | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) | — |

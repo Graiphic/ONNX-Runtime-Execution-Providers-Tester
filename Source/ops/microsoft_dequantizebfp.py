@@ -7,11 +7,11 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def dequantizebfp_model_builder(op_type, cfg=None):
     # Entrées
     x_info = onnx.helper.make_tensor_value_info("x", onnx.TensorProto.UINT8, [None])
-    shape_info = onnx.helper.make_tensor_value_info("shape", onnx.TensorProto.INT64, [None])
-    strides_info = onnx.helper.make_tensor_value_info("strides", onnx.TensorProto.INT64, [None])
+    shape_info = onnx.helper.make_tensor_value_info("shape", onnx.TensorProto.INT64, [2])
+    strides_info = onnx.helper.make_tensor_value_info("strides", onnx.TensorProto.INT64, [2])
 
     # Sortie
-    y_info = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.FLOAT, None)
+    y_info = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.FLOAT, [None, None])
 
     node = onnx.helper.make_node(
         "DequantizeBFP",

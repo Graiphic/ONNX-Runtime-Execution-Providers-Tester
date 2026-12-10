@@ -7,9 +7,9 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 
 def unique_model_builder(op_type, cfg=None):
     x = helper.make_tensor_value_info("x", TensorProto.INT32, [6])
-    y = helper.make_tensor_value_info("y", TensorProto.INT32, None)
-    idx = helper.make_tensor_value_info("idx", TensorProto.INT64, None)
-    counts = helper.make_tensor_value_info("counts", TensorProto.INT64, None)
+    y = helper.make_tensor_value_info("y", TensorProto.INT32, [None])
+    idx = helper.make_tensor_value_info("idx", TensorProto.INT64, [6])
+    counts = helper.make_tensor_value_info("counts", TensorProto.INT64, [None])
 
     node = helper.make_node(
         "Unique",

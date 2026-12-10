@@ -16,7 +16,7 @@ def wordconvembedding_model_builder(op_type, cfg=None):
     # Char embedding: [vocab_size, char_embedding_size]
     C = helper.make_tensor_value_info("C", TensorProto.FLOAT, [26, 8])
 
-    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)
+    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [1, 2, 4])
 
     node = helper.make_node(
         "WordConvEmbedding",

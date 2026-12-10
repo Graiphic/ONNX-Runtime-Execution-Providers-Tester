@@ -8,7 +8,7 @@ def fusedconv_model_builder(op_type, cfg=None):
     X_info = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [1, 3, 5, 5])
     W_info = onnx.helper.make_tensor_value_info("W", onnx.TensorProto.FLOAT, [2, 3, 3, 3])
     B_info = onnx.helper.make_tensor_value_info("B", onnx.TensorProto.FLOAT, [2])
-    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [1, 2, 5, 5])
 
     node = onnx.helper.make_node(
         "FusedConv",

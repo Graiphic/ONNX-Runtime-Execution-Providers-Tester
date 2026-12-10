@@ -20,7 +20,7 @@ def gatedrelativepositionbias_model_builder(op_type, cfg=None):
     bias_info = onnx.helper.make_tensor_value_info("bias", onnx.TensorProto.FLOAT, [D])
     eco_a_info = onnx.helper.make_tensor_value_info("eco_a", onnx.TensorProto.FLOAT, [1, num_heads, 1, 1])
     
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2, 2, 4, 4])
 
     node = onnx.helper.make_node(
         "GatedRelativePositionBias",

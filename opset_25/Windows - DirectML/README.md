@@ -251,7 +251,7 @@ pip install "onnxruntime-directml==1.24.4" "onnx[reference]==1.23.2"
 
 ## Microsoft Custom Nodes
 
-**1 of 107 listed Microsoft operators earned `SUCCESS`** in this report. The comparison uses independent numerical references where supported. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+**1 of 107 listed Microsoft operators earned `SUCCESS`** in this report. [Shape and tolerance replay](../../audit/MICROSOFT_TOLERANCES.md).
 
 [Microsoft typed results](TYPED_RESULTS.md#microsoft-custom-nodes) · [Independent output controls](../../audit/REFERENCE_CONTROLS.md)
 
@@ -281,7 +281,7 @@ pip install "onnxruntime-directml==1.24.4" "onnx[reference]==1.23.2"
 | [`com.microsoft.DynamicQuantizeLSTM`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DynamicQuantizeLSTM) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.DynamicQuantizeMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DynamicQuantizeMatMul) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-AAAAAA?style=flat&logoColor=white) |
 | [`com.microsoft.DynamicTimeWarping`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DynamicTimeWarping) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.EmbedLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.EmbedLayerNormalization) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.EmbedLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.EmbedLayerNormalization) | ![UNKNOWN](https://img.shields.io/badge/UNKNOWN-AAAAAA?style=flat&logoColor=white) |
 | [`com.microsoft.ExpandDims`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ExpandDims) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FastGelu) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.FusedConv`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedConv) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
@@ -371,8 +371,8 @@ pip install "onnxruntime-directml==1.24.4" "onnx[reference]==1.23.2"
 - **Executable directly (SUCCESS):** 1 (0.9%)
 - **Executable via FALLBACK:** 24 (22.4%)
 - **MIXED:** 0 (0.0%)
-- **UNVERIFIED:** 14 (13.1%)
-- **UNKNOWN (target attribution unproven):** 21 (19.6%)
+- **UNVERIFIED:** 13 (12.1%)
+- **UNKNOWN (target attribution unproven):** 22 (20.6%)
 - **NOT TESTED:** 8 (7.5%)
 - **SKIPPED:** 1 (0.9%)
 - **FAIL:** 38 (35.5%)

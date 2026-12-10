@@ -2,6 +2,8 @@
 
 [Microsoft results by provider](../MICROSOFT_RESULTS.md) · [Typed results](../TYPED_RESULTS.md) · [Expanded replay evidence](microsoft-expanded-reference-replay.json) · [Initial replay evidence](microsoft-reference-replay.json) · [Independent references](../Source/microsoft_reference.py)
 
+This page records the initial and expanded numerical reference replays. The current provider reports include a later replay with corrected output shapes and calibrated tolerances. [Latest replay](MICROSOFT_TOLERANCES.md)
+
 The first-pass and typed runners compare compatible `com.microsoft` version 1 fixtures with independent NumPy calculations and decompositions into standard operators evaluated by ONNX ReferenceEvaluator. The comparisons cover output count, shape, dtype and values. The same placement and output criteria apply to both domains.
 
 On 2026-12-10, the expanded run replayed **3,678 existing cases** across **15 provider/opset configurations**. The typed replay kept the original model and input digests and selected fixtures with an applicable reference. The first-pass replay reused the serialized archived models and input seeds for cases that had previously returned outputs. TensorRT placement uses named events or matches the target to an executed partition. Correct outputs can also receive `FALLBACK` or `UNKNOWN`, depending on the placement evidence.

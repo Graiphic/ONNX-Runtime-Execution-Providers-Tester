@@ -6349,15 +6349,23 @@
     },
     {
       "operator": "com.microsoft.BitmaskDropout",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 917229494,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "ad4fb33ab035f7ba05194c7095f646bb3fa27d36887d6e7cb7ba248d46dbe2f3",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for BitmaskDropout(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "20d7e1c877dc085d2664b97a35febe0afcb06915bf92c857673ec4cc6952b59a"
+      }
     },
     {
       "operator": "com.microsoft.CDist",
@@ -6393,9 +6401,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "0809f93d01925f02fc1da83e3aa7b409fdbb68535579e125beb692910aaefc73",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "7e7935ea07f5336714ab882e139a264d24b3f6de2f190cdbf70343f7ff03a89a",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6405,35 +6417,52 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "7e7935ea07f5336714ab882e139a264d24b3f6de2f190cdbf70343f7ff03a89a"
       },
       "oracle": "Independent numerical reference for com.microsoft.CDist"
     },
     {
       "operator": "com.microsoft.ComplexMul",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2944054873,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "d8680195c13b31feb822999967b48218c45c42e2b43084fedfac742f0fedf71b",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ComplexMul(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "83c7a6ed6dfe9e98ec1452ed39b6214c7c19390df570e45f8d20b287b0011de2"
+      }
     },
     {
       "operator": "com.microsoft.ComplexMulConj",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1494779698,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "d3899cf4af575ae89fdc7488352de92a91ff96e4dfcf89a46fcbd7936b53126b",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ComplexMulConj(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "c97382ee0a7d0e5ac1ff4b3114fb012dff522fcb8eef64118261c920380dd21b"
+      }
     },
     {
       "operator": "com.microsoft.ConvTransposeWithDynamicPads",
@@ -6479,9 +6508,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "c641e7660953ab5b8e86f6e4f8e39dcb77e5e47b7a5bb216dae204adf08b3f9c",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "740bac03e357657f1d50dabfa93ec208175753074469dfa7015ba0c6f70c6dba",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6491,9 +6524,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "740bac03e357657f1d50dabfa93ec208175753074469dfa7015ba0c6f70c6dba"
       },
       "oracle": "Independent numerical reference for com.microsoft.ConvTransposeWithDynamicPads"
     },
@@ -6545,9 +6579,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "3467e2dbc93faa8e64f2e627bad8cb881f2f2f07f0075849981d1d2ddf56d0a1",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "e6fcab5e6e698719b4193a191b6a88295d32025b936ca412cbdd97b527b7646e",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6557,23 +6595,32 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "e6fcab5e6e698719b4193a191b6a88295d32025b936ca412cbdd97b527b7646e"
       },
       "oracle": "Independent numerical reference for com.microsoft.CropAndResize"
     },
     {
       "operator": "com.microsoft.DecoderAttention",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 3958804483,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "3885c9e8c78709847df5641ae905489c3f7632c46c88188edee9c91cd1ed0da0",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for DecoderAttention(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "086d22954765fb8d2408a793464d7c8704cdbe8a1a4f4edcc6188fe28ced6875"
+      }
     },
     {
       "operator": "com.microsoft.DecoderMaskedMultiHeadAttention",
@@ -6641,15 +6688,23 @@
     },
     {
       "operator": "com.microsoft.DequantizeBFP",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 4250189880,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "3937d290a3683878c123870264c44559399739508572fd57992e975156a7e0bc",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for DequantizeBFP(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "eaaa76d59c74619f8e5d18fa0537a1ea74b9891e85cf0ca69a37d03bb0a611c0"
+      }
     },
     {
       "operator": "com.microsoft.DequantizeLinear",
@@ -6676,9 +6731,13 @@
           "shape": []
         }
       },
+      "model_sha256": "1f68a50b8b8abba8ec315b2a8463eeebea596cf7169b0dd8610958b75f3f55e8",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "48665dc474eacd01804a4a7478249840e31d2fd49a2f43e0970b2dc41b89eee0",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -6686,28 +6745,35 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "48665dc474eacd01804a4a7478249840e31d2fd49a2f43e0970b2dc41b89eee0"
       },
       "oracle": "Independent numerical reference for com.microsoft.DequantizeLinear"
     },
     {
       "operator": "com.microsoft.DequantizeWithOrder",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2719160371,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "6ff6468df102db225c9d3c47a6ba60a90a5c9cfeffea15f9b7e741dd200748e3",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for DequantizeWithOrder(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "da9106209b35420690f15355b8232e65964346072145895679fdfb7967228be4"
+      }
     },
     {
       "operator": "com.microsoft.DynamicQuantizeLSTM",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6764,12 +6830,6 @@
           ]
         }
       },
-      "placement": "FALLBACK",
-      "providers": [
-        "CPUExecutionProvider"
-      ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1,
       "alternate_graph": {
         "executed": true,
         "placement": "MIXED",
@@ -6779,7 +6839,25 @@
         ],
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
-      }
+      },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "9cc9a970a5629a736afdfeefa6a54e0bcd49fad5ac76167905566f65d32d9de3",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "UNVERIFIED",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK",
+        "model_sha256": "99b88d8dacdab0ed029a7b1491d84f2b1742544556a832306333ade4a8f7c872"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.DynamicQuantizeMatMul",
@@ -6823,9 +6901,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "91c209de8ef955244f7f54027e4a534cac32c1d2217fec9ce52d7da96f077db2",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FAIL",
       "executed": true,
-      "model_sha256": "832f01aaad57569889e46e2432de6053600b3e6ed65466dd1a501773970148ab",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6836,17 +6918,16 @@
       "validation": "MISMATCH",
       "observed_kernel_event_count": 1,
       "detail": "FAIL (reference output mismatch)",
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": "FALLBACK",
+        "model_sha256": "832f01aaad57569889e46e2432de6053600b3e6ed65466dd1a501773970148ab"
       },
       "oracle": "Independent numerical reference for com.microsoft.DynamicQuantizeMatMul",
       "validation_detail": "\nNot equal to tolerance rtol=0.001, atol=1e-07\n\nMismatched elements: 1 / 6 (16.7%)\nMax absolute difference among violations: 5.654539\nMax relative difference among violations: 0.4615157\n ACTUAL: array([[11.878932, -4.547958,  3.745194],\n       [ 2.374648, -2.474023,  6.597567]], dtype=float32)\n DESIRED: array([[11.878932, -4.547957,  3.745194],\n       [ 2.374648, -2.474023, 12.252106]], dtype=float32)"
     },
     {
       "operator": "com.microsoft.DynamicTimeWarping",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6863,12 +6944,6 @@
           ]
         }
       },
-      "placement": "FALLBACK",
-      "providers": [
-        "CPUExecutionProvider"
-      ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1,
       "alternate_graph": {
         "executed": true,
         "placement": "MIXED",
@@ -6878,19 +6953,45 @@
         ],
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
-      }
+      },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "661681bf2681c8357322893d7cd20e2a71e060c6260ca6f0fca6d9f9d0c73b52",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "UNVERIFIED",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK",
+        "model_sha256": "6236e96fa77d0ff02c384cbdd1a6572dc4c4c5bbbc80149422a0bdcc060b2143"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.EmbedLayerNormalization",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2761122649,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "a16cfe97d636bd202706ff5eff9330b142f27b92845725c4345e0e1b9b414f34",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 1 : FAIL : Exception during initialization: <local path> __cdecl onnxruntime::openvino_ep::BasicBackend::BasicBackend(class std::unique_ptr<struct onnx::ModelProto,struct std::default_delete<struct onnx::ModelProto> > &,struct onnxruntime::openvino_ep::SessionContext &,const struct onnxruntime::openvino_ep::SubGraphContext &,class onnxruntime::openvino_ep::SharedContext &,class std::unique_ptr<struct onnxruntime::openvino_ep::ModelBlobWrapper,struct std::default_delete<struct onnxruntime::openvino_ep::ModelBlobWrapper> > &) <local path> class onnxruntime::openvino_ep::OVExeNetwork __cdecl onnxruntime::openvino_ep::OvExceptionBoundary<false,class onnxruntime::openvino_ep::OVCore::CompileModel::<lambda_1>,const class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >&>(class onnxruntime::openvino_ep::OVCore::CompileModel::<lambda_1> &&,struct std::basic_format_string<char,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &> &&,const class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > &) [OpenVINO-EP] Exception while Loading Network for graph OpenVINOExecutionProvider_OpenVINO-EP-subgraph_2_0: Exception from src\\inference\\src\\cpp\\core.cpp:157:\nCheck 'onnx_node.get_outputs_size() <= outputs_size' failed at src\\frontends\\onnx\\frontend\\src\\core\\graph.cpp:379:\nFrontEnd API failed with GeneralFailure:\nExpected output number of EmbedLayerNormalization node is 3 while the implementation provides 2 outputs\n\n\n\n",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "6e7ded5a9e399c89fe2e00cadf9047b0fda9fda710d94605a549a50303c07710"
+      }
     },
     {
       "operator": "com.microsoft.ExpandDims",
@@ -6925,9 +7026,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "04992f69877788bcf6f0557ef3dcdc8f7a6b454ce31c23a9c86bea8a3e5e9d94",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "b9412769bd4956f80b0b6ee798e6bd1b36aa371d34bc1dda9dc3127c970a6425",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6937,9 +7042,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "b9412769bd4956f80b0b6ee798e6bd1b36aa371d34bc1dda9dc3127c970a6425"
       },
       "oracle": "Independent numerical reference for com.microsoft.ExpandDims"
     },
@@ -6976,9 +7082,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "44aa141c799734f25de78dfcf082948e4a549834f918200718a6336763a4ee1b",
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "9b264d45abb03b5e05ebedd0eb3264d4cb83df53ff41ecf3ff08f97915ad7f38",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -6988,9 +7098,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "9b264d45abb03b5e05ebedd0eb3264d4cb83df53ff41ecf3ff08f97915ad7f38"
       },
       "oracle": "Independent NumPy reference for com.microsoft.FastGelu"
     },
@@ -7028,9 +7139,13 @@
           ]
         }
       },
+      "model_sha256": "758031586d2303a9b530a43b6474efe9b027d601399ff42460bb50f5e7f4a9ad",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "93d92e02f36c26c2838bc0e0402bd1baa3e91c4860817b79060d1c48d32809aa",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -7038,9 +7153,10 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "93d92e02f36c26c2838bc0e0402bd1baa3e91c4860817b79060d1c48d32809aa"
       },
       "oracle": "Independent numerical reference for com.microsoft.FusedConv"
     },
@@ -7075,9 +7191,13 @@
           ]
         }
       },
+      "model_sha256": "26d70a4023988aab97d96065864c5e2330062ce3651c89749302f2fd0ed6f482",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "0f492bfd324795834b4ad7a01474dc0d56e9e57d6ea7a2f823a20216b757d01c",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -7085,9 +7205,10 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "0f492bfd324795834b4ad7a01474dc0d56e9e57d6ea7a2f823a20216b757d01c"
       },
       "oracle": "Independent numerical reference for com.microsoft.FusedGemm"
     },
@@ -7115,9 +7236,13 @@
           ]
         }
       },
+      "model_sha256": "6e2d3b8cbb71d7002a0e7c8aaf2618ce2751dd75fa97777ba3a84bcb2122d2db",
+      "before_microsoft_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "1c1d0cdae175ebcadf8c12bd1288e0f31ffec18080ea1a1a02b35dafc8d1bfbc",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -7125,9 +7250,10 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "1c1d0cdae175ebcadf8c12bd1288e0f31ffec18080ea1a1a02b35dafc8d1bfbc"
       },
       "oracle": "Independent NumPy reference for com.microsoft.FusedMatMul"
     },
@@ -7139,15 +7265,23 @@
     },
     {
       "operator": "com.microsoft.GatedRelativePositionBias",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 3236983765,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "08a0714601f91b223019492543f37bc7100227f3aa86c3cddb6dd7d3778eecce",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for GatedRelativePositionBias(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "c2ba89655d53e1d8e0fa0c56bd8f75699fa00de38ab6aafa35eed01f2caa013f"
+      }
     },
     {
       "operator": "com.microsoft.GatherBlockQuantized",
@@ -7188,9 +7322,13 @@
         "status": "UNKNOWN",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "17bfe3d6bbfe732ecfcc78a8163d9b520fc01697b9c7418f0c17e7e315eb6ecc",
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "5d41f2d16c96423d4b78304c3bfeb367776c38bd20eaf6a1c4f84b521ef0812e",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -7200,9 +7338,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "5d41f2d16c96423d4b78304c3bfeb367776c38bd20eaf6a1c4f84b521ef0812e"
       },
       "oracle": "Independent NumPy reference for com.microsoft.GatherND"
     },
@@ -7223,9 +7362,13 @@
           ]
         }
       },
+      "model_sha256": "61133db31ca60bb0d2d8e4e599efe939c810c03c4916b6db1e04ff03a152da10",
+      "before_microsoft_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "cbe6709b93ca2439a8a8e54ae470a456001ec625972999a180d11590bde67dc0",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -7233,47 +7376,72 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "cbe6709b93ca2439a8a8e54ae470a456001ec625972999a180d11590bde67dc0"
       },
       "oracle": "Independent NumPy reference for com.microsoft.Gelu"
     },
     {
       "operator": "com.microsoft.GemmFastGelu",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1381978616,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "a2941dfebb07a4a229e4101b9e76eedc044d98bfcb602db07f8bf02904c65f33",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for GemmFastGelu(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "53426d6e75ea7e6bdd673d090df6a80dfed33d0e3261f84d572b33a43445463b"
+      }
     },
     {
       "operator": "com.microsoft.GemmFloat8",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 387273116,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "989834e84f044e742172eed072ff00470eb1415a2eae7e882b63f26f4eb2340c",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for GemmFloat8(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "df11ed1a6a9dc288fb0ba53774fe8215d3399d2489b20061c6163c21434d3163"
+      }
     },
     {
       "operator": "com.microsoft.GemmaRotaryEmbedding",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 797921592,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "bf63bd3eb640e822267ca78e103637ddc0208ca509f64567116b01634bb8983f",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(float)' of input parameter (InsertedPrecisionFreeCast_q) of operator (GemmaRotaryEmbedding) in node (__coverage_target_0) is invalid.",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "2e5a9a6fe5259bbeaf4b4e883362754d4d26e900d8908fa27f951c21b9dad8ca"
+      }
     },
     {
       "operator": "com.microsoft.GreedySearch",
@@ -7313,9 +7481,13 @@
         "executed": false,
         "status": "FAIL"
       },
+      "model_sha256": "7fe08e43628f62ac4bc4b5cdac6873d6274c6bdd246f32ec84867c8051fe463f",
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "d0f33fa1fe35bf2d86185ae419b6df19a2f3ce6978296407d4b81035dbd2c909",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -7325,28 +7497,35 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "d0f33fa1fe35bf2d86185ae419b6df19a2f3ce6978296407d4b81035dbd2c909"
       },
       "oracle": "Independent NumPy reference for com.microsoft.GridSample"
     },
     {
       "operator": "com.microsoft.GroupNorm",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2185217452,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "7dd7ea63c71f1f4d0d49ca40d7a7f154aaa2d49df27008b9e7c3d734beb3ece1",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for GroupNorm(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "ab2e4ca02944ebe79b3dc648ab0718d944bbf88e8ce51d4834f4d36f68e86e30"
+      }
     },
     {
       "operator": "com.microsoft.GroupQueryAttention",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7391,12 +7570,6 @@
           ]
         }
       },
-      "placement": "FALLBACK",
-      "providers": [
-        "CPUExecutionProvider"
-      ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1,
       "alternate_graph": {
         "executed": true,
         "placement": "MIXED",
@@ -7406,7 +7579,25 @@
         ],
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
-      }
+      },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "aacb3fcc3282b8e03c60564d75c499ea96b53d8353d627c451c19212019ae958",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "UNVERIFIED",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK",
+        "model_sha256": "2031295ff43988440041552d02e9bce4478f9cd396488698a2a93ed3626fb6cc"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.Inverse",
@@ -7685,8 +7876,6 @@
     },
     {
       "operator": "com.microsoft.MaxpoolWithMask",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7713,12 +7902,6 @@
           ]
         }
       },
-      "placement": "FALLBACK",
-      "providers": [
-        "CPUExecutionProvider"
-      ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1,
       "alternate_graph": {
         "executed": true,
         "placement": "MIXED",
@@ -7728,7 +7911,25 @@
         ],
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
-      }
+      },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "54c3fa907dbd5d5d3bd265b8fd50d5f7d6cf1a63fbf1914d9c5d088fe3da5b37",
+      "placement": "FALLBACK",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "UNVERIFIED",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK",
+        "model_sha256": "c2fdd5f81ed637cc48094e5f23607aa9b49dfd539b97425cb1bf5370dfa028fc"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.MoE",
@@ -7991,9 +8192,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "5d3b0b395d5f6d22f4bd39132011216ae192dc5c8efb9d682e65532a243eabc5",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "15674ff09bb11645e7c7a9ea327170401cd86744885a58a7d2a5ab1c881b237e",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8003,35 +8208,52 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "15674ff09bb11645e7c7a9ea327170401cd86744885a58a7d2a5ab1c881b237e"
       },
       "oracle": "Independent numerical reference for com.microsoft.NhwcMaxPool"
     },
     {
       "operator": "com.microsoft.PackedAttention",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1660479442,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "3aa6c29013d05f575c2f0fbaaeb6194b1a2ebce6d241df6f0ccfe0aa4ef1c727",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for PackedAttention(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "5e58ed6b064f2db7d678cbf96f9340eeb671014ec685b1d1e1e78160db8414fa"
+      }
     },
     {
       "operator": "com.microsoft.PackedMultiHeadAttention",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1614349155,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "35764a955ec4c5f56cceba0486275011b744a11e727b08f3784278d108ea6658",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for PackedMultiHeadAttention(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "16142f3bf15ccfd1be2d516e75d7a1c1b66a00a5565ffe9f527ef826ddf4990e"
+      }
     },
     {
       "operator": "com.microsoft.Pad",
@@ -8065,9 +8287,13 @@
         "status": "UNKNOWN",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "14af54f4072d595aa3da581d4aeb71ee9cfd4349f215305f74a5be73a03f6a2d",
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "f03e04a8bee8d277d87c984ae362c3e9102443e979b623197137f6fe5b7b1c38",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8077,9 +8303,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "f03e04a8bee8d277d87c984ae362c3e9102443e979b623197137f6fe5b7b1c38"
       },
       "oracle": "Independent NumPy reference for com.microsoft.Pad"
     },
@@ -8132,9 +8359,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "95cd0c792bd7e6d83991734fae354ffea3ebda7dd5cf9547703b396cc1643cdd",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "55298f975ea05609ae55ce4ebae93231e3007c30c67411a896e5fc67bef22b80",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8144,9 +8375,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "55298f975ea05609ae55ce4ebae93231e3007c30c67411a896e5fc67bef22b80"
       },
       "oracle": "Independent numerical reference for com.microsoft.QAttention"
     },
@@ -8200,9 +8432,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "c4c6412ffae87c1bb6f1814f41d10377500002818571fa4fdded4a8e17916ae8",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "55129f1fd5c9876f7b53a23ccb82d47827e7eda740283548127be073d1f282b2",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8212,9 +8448,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "55129f1fd5c9876f7b53a23ccb82d47827e7eda740283548127be073d1f282b2"
       },
       "oracle": "Independent numerical reference for com.microsoft.QGemm"
     },
@@ -8276,9 +8513,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "6f0b02d52b81cabc0aac2930d6459bc28b572d959c3fac2db8c415153c7af696",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "dc110300b83ac6c777ebae4b47a43ce5d847ec7cc6fd1b435f8e3c9f0977941a",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8288,9 +8529,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "dc110300b83ac6c777ebae4b47a43ce5d847ec7cc6fd1b435f8e3c9f0977941a"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearAdd"
     },
@@ -8339,9 +8581,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "a67452dfd4dcecdc087f772c5b61dc236a84b5b065e2d8f834ca09a43a9a2d89",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "5abc3f70406b70f9a15cebc2b1618f68112d410d00a56e5de1e1644d45c3b6f9",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8351,9 +8597,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "5abc3f70406b70f9a15cebc2b1618f68112d410d00a56e5de1e1644d45c3b6f9"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearAveragePool"
     },
@@ -8415,9 +8662,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "54959d2cb4d8ba24c7c9b548af4ed5f16b97d1934ef225dd2576c749026ef6ae",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "6e027f0b3f64670b4edd884096468ce8b25f35b2cba40353d46ff3a222c9301a",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8427,9 +8678,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "6e027f0b3f64670b4edd884096468ce8b25f35b2cba40353d46ff3a222c9301a"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearConcat"
     },
@@ -8495,9 +8747,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "ee7802c8ee5f7a0e7f52e2da20b7b5b07a9935842c0ed8622d3704294a96cd0a",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "8704a79a416bfd9bf7e149776d9141e0c6f63c12edbbfd99a06ce6fce2e915a4",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8507,9 +8763,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 3,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "8704a79a416bfd9bf7e149776d9141e0c6f63c12edbbfd99a06ce6fce2e915a4"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearConv"
     },
@@ -8558,9 +8815,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "a797e9b64460ce39c88a781b6455e383db1a6b6f39fd6f8880e32806bb13d988",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "30314ef6c08da7debe6ae6368a08a1dbf66a79f00be8d5ae1dd27e3f100327a1",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8570,9 +8831,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "30314ef6c08da7debe6ae6368a08a1dbf66a79f00be8d5ae1dd27e3f100327a1"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearGlobalAveragePool"
     },
@@ -8619,9 +8881,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "f8493cc83d2df6733c4236dfdd40618a365ef82ba0f4d93402b59fba616a2963",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "6980b2bbd93e335600fd62d0e66f96978a0e282af516fc084ccf413d838c0335",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8631,9 +8897,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "6980b2bbd93e335600fd62d0e66f96978a0e282af516fc084ccf413d838c0335"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearLeakyRelu"
     },
@@ -8695,9 +8962,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "d7dc4c97b685f8ca2d798e16dfbb63503171a20524f21c3a2b745527ed01be3f",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "e9ba15a0a189fe1e684d47aed429da7bdccd922262d2eb9d5c1f8d9cabb8ca11",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8707,23 +8978,32 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "e9ba15a0a189fe1e684d47aed429da7bdccd922262d2eb9d5c1f8d9cabb8ca11"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearMul"
     },
     {
       "operator": "com.microsoft.QLinearReduceMean",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 3301422992,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "b58cf8b806043b609008e73f1d21fa858ac3f30fd642ee7204a7c1f28494b0b5",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for QLinearReduceMean(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "1c502a1584d9ff7404e331990930e6f4ed040ae45f22c032b34c8e3562948c9a"
+      }
     },
     {
       "operator": "com.microsoft.QLinearSigmoid",
@@ -8768,9 +9048,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "b29d62ac6e859347d043f685a94a14adfb74e85f2fe560dbedf2288eb22f6b2a",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "79d7046f9064eb60b80763df7c7090082ab5aaa91b872193cc5442b40c0cdbfe",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8780,9 +9064,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "79d7046f9064eb60b80763df7c7090082ab5aaa91b872193cc5442b40c0cdbfe"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearSigmoid"
     },
@@ -8829,9 +9114,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "eee607cd9aacd98a26a7c7dda7cc2e65def201bb90523754744bc7b21b661187",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "aafa9313ff018c164b1babcd739a3b252770e5ad996cb91aeca078e5c8a14a12",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8841,9 +9130,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "aafa9313ff018c164b1babcd739a3b252770e5ad996cb91aeca078e5c8a14a12"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearSoftmax"
     },
@@ -8912,9 +9202,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "49747c406b9a49369027b681548f82563dd29a7a1a4ca2df28fbf6641ce42fc4",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "31a9b098a4b1f33be187865edcf248e510fcd3566dfc36cf9bd936c141d5f075",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -8924,16 +9218,15 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "31a9b098a4b1f33be187865edcf248e510fcd3566dfc36cf9bd936c141d5f075"
       },
       "oracle": "Independent numerical reference for com.microsoft.QLinearWhere"
     },
     {
       "operator": "com.microsoft.QMoE",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9000,7 +9293,17 @@
           ]
         }
       },
-      "detail": "execution_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "7d53fb5865e361559de1880dd08498239fcbb4c8fef2d6c70d2b339a0c6ced15",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL run: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running QMoE node. Name:'__coverage_target_0' Status Message: Input 'fc1_experts_weights' is expected to have shape {4,64,512}, got {4,64,256}",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "da7384b82edc10cec221d64ecabac67919fd9d58faf74575149214cb73f786d6"
+      }
     },
     {
       "operator": "com.microsoft.QOrderedAttention",
@@ -9010,39 +9313,63 @@
     },
     {
       "operator": "com.microsoft.QOrderedGelu",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1005533035,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "d453af04fdef2865da3c5a157d4c193ed26f114658a3c5f69ada7c40c3c88324",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for QOrderedGelu(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "2fd897fa162335996857d03f91e59ea86748bc14e6430aea81315bc560ccf533"
+      }
     },
     {
       "operator": "com.microsoft.QOrderedLayerNormalization",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2894825095,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "0b01d6fd09d492daf8a1901769854570473626e8659d0874b6939b09ad7d4820",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for QOrderedLayerNormalization(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "d4c8c50018eb6ec1177ec470f56b2e1e3481ada9e62956b57d140d2b3e315f5b"
+      }
     },
     {
       "operator": "com.microsoft.QOrderedLongformerAttention",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 228971993,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "b4bf7b0fc43b104153bcd7643890fbc4cdbaab89db6b744872e1176458c3ab18",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(float)' of input parameter (InsertedPrecisionFreeCast_mask) of operator (QOrderedLongformerAttention) in node (__coverage_target_0) is invalid.",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "a418c29e240f6902f82885180a32a71eedfcae44b57cd41f77ca36c43342b3c7"
+      }
     },
     {
       "operator": "com.microsoft.QOrderedMatMul",
@@ -9052,15 +9379,23 @@
     },
     {
       "operator": "com.microsoft.QuantizeBFP",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2425907431,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "3a1c880addde0a4e8c8642daba1ef48f207f9781ceb2b1d53556870d4bfa9c33",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for QuantizeBFP(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "f4d2f02b7c85989782f846be9cd9e277e8275d2b26ecc2c163621c41ec4d9d3f"
+      }
     },
     {
       "operator": "com.microsoft.QuantizeLinear",
@@ -9162,9 +9497,13 @@
           "shape": []
         }
       },
+      "model_sha256": "cb6ab80792a169056312ea5230b5bc8aa828fc11362b4fb79cbac24a84c6210d",
+      "before_microsoft_reference_replay": {
+        "status": "UNKNOWN",
+        "placement": "UNKNOWN"
+      },
       "status": "UNKNOWN",
       "executed": true,
-      "model_sha256": "71205956f4fdde10c54ef254ab5873555d82491cc41a5470668f9f9fa3ad51b4",
       "placement": "UNKNOWN",
       "providers": [
         "OpenVINOExecutionProvider"
@@ -9172,9 +9511,10 @@
       "matched_targets": [],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_reference_replay": {
+      "before_microsoft_shape_tolerance_replay": {
         "status": "UNKNOWN",
-        "placement": "UNKNOWN"
+        "placement": "UNKNOWN",
+        "model_sha256": "71205956f4fdde10c54ef254ab5873555d82491cc41a5470668f9f9fa3ad51b4"
       },
       "oracle": "Independent NumPy reference for com.microsoft.Range"
     },
@@ -9204,15 +9544,23 @@
     },
     {
       "operator": "com.microsoft.RemovePadding",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 2301148732,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "4651364284cbe7e1aff083c4626e97e4792dbc90f73f83d82dcb597a2c685b1a",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for RemovePadding(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "91293fb0cdbb5921536a8b6a6a009cbe1b370e474293d5f7bc4f32fa4142e70c"
+      }
     },
     {
       "operator": "com.microsoft.RestorePadding",
@@ -9512,8 +9860,6 @@
     },
     {
       "operator": "com.microsoft.SparseToDenseMatMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9529,16 +9875,28 @@
           ]
         }
       },
+      "alternate_graph": {
+        "executed": false,
+        "status": "FAIL"
+      },
+      "status": "UNVERIFIED",
+      "executed": true,
+      "model_sha256": "a0bd3a254bb6ce0349ee92f8a24791e8085ecc456b62d4265e96ea9fab98fd4a",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
       "validation": "UNVERIFIED",
       "observed_kernel_event_count": 1,
-      "alternate_graph": {
-        "executed": false,
-        "status": "FAIL"
-      }
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK",
+        "model_sha256": "81980b51ab96f1a6686a84c65ece1e6a57b81741ba826ce8799a41d61ec8655a"
+      },
+      "validation_detail": "No independent numerical reference for this Microsoft fixture"
     },
     {
       "operator": "com.microsoft.Tokenizer",
@@ -9560,9 +9918,13 @@
         "executed": false,
         "status": "FAIL"
       },
+      "model_sha256": "01263aba9dd780dca112bc096a2582e91705781c7c26f946764b956f41b04615",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "5a76a9ad694fb76e585239ebca623dc9bf2154411640fff6b0cca16835c35f36",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -9572,23 +9934,32 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "5a76a9ad694fb76e585239ebca623dc9bf2154411640fff6b0cca16835c35f36"
       },
       "oracle": "Independent numerical reference for com.microsoft.Tokenizer"
     },
     {
       "operator": "com.microsoft.TorchEmbedding",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 3778300904,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "bbcc7f0862e56676cffbda403938a4d7336d0ee2f122359a389faa58ece260b0",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for TorchEmbedding(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "9e3c3e621f4f510e6747e6e76c57a4b31896889488f6f0510d831152aa48f1cd"
+      }
     },
     {
       "operator": "com.microsoft.TransposeMatMul",
@@ -9624,9 +9995,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "2ba2d106819114a537e40610f89fb182cd1c85a03d1bf8b7d934a7f77eac6530",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "ad4044acd265f7ad8c76635dc98e60a51e9c0ba962baaeb1781e17db5b14f2af",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -9636,9 +10011,10 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "ad4044acd265f7ad8c76635dc98e60a51e9c0ba962baaeb1781e17db5b14f2af"
       },
       "oracle": "Independent numerical reference for com.microsoft.TransposeMatMul"
     },
@@ -9702,9 +10078,13 @@
         "status": "UNVERIFIED",
         "validation": "UNVERIFIED"
       },
+      "model_sha256": "39a6b9f5ac420a9cb89d7c334fffebef044fb731d374041fc6a1cee2d26d9040",
+      "before_microsoft_expanded_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
       "status": "FALLBACK",
       "executed": true,
-      "model_sha256": "fd109936664820eeb87c77afc92bcaa476e1e660f0698969d9da291682d88b03",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
@@ -9714,23 +10094,32 @@
       ],
       "validation": "PASS",
       "observed_kernel_event_count": 1,
-      "before_microsoft_expanded_reference_replay": {
-        "status": "UNVERIFIED",
-        "placement": "FALLBACK"
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FALLBACK",
+        "placement": "FALLBACK",
+        "model_sha256": "fd109936664820eeb87c77afc92bcaa476e1e660f0698969d9da291682d88b03"
       },
       "oracle": "Independent numerical reference for com.microsoft.UnfoldTensor"
     },
     {
       "operator": "com.microsoft.Unique",
-      "status": "FAIL",
-      "executed": false,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
         "ai.onnx": 25
       },
       "input_seed": 1897420289,
-      "detail": "session_creation_failed"
+      "status": "FAIL",
+      "executed": false,
+      "model_sha256": "73e48d864b2426ab7cab969b90517dadc46de7574cbb9b76bfcbfe1fee7620f9",
+      "validation": "NOT_REACHED",
+      "observed_kernel_event_count": 0,
+      "detail": "FAIL session creation: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for Unique(1) node with name '__coverage_target_0'",
+      "before_microsoft_shape_tolerance_replay": {
+        "status": "FAIL",
+        "placement": null,
+        "model_sha256": "435489ab47e78655cfbba5a593363e0dbe5404955d39d5a3164e63a1e902feb9"
+      }
     },
     {
       "operator": "com.microsoft.WhisperBeamSearch",
@@ -9795,5 +10184,6 @@
   "microsoft_reference_replay_date": "2026-12-10",
   "microsoft_reference_replayed_cases": 11,
   "microsoft_expanded_reference_replay_date": "2026-12-10",
-  "microsoft_expanded_reference_replayed_cases": 34
+  "microsoft_expanded_reference_replayed_cases": 34,
+  "microsoft_shape_tolerance_replayed_cases": 59
 }

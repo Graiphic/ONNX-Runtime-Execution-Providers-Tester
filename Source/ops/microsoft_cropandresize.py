@@ -9,7 +9,7 @@ def cropandresize_model_builder(op_type, cfg=None):
     rois = onnx.helper.make_tensor_value_info("rois", onnx.TensorProto.FLOAT, [None, 4])
     batch_indices = onnx.helper.make_tensor_value_info("batch_indices", onnx.TensorProto.INT32, [None])
     crop_size = onnx.helper.make_tensor_value_info("crop_size", onnx.TensorProto.INT32, [2])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [None, None, None, None])
 
     node = onnx.helper.make_node(
         "CropAndResize",

@@ -8,7 +8,7 @@ def dequantizewithorder_model_builder(op_type, cfg=None):
     input_info = onnx.helper.make_tensor_value_info("input", onnx.TensorProto.INT8, [2, 4])
     scale_info = onnx.helper.make_tensor_value_info("scale_input", onnx.TensorProto.FLOAT, [])
 
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2, 4])
 
     node = onnx.helper.make_node(
         "DequantizeWithOrder",

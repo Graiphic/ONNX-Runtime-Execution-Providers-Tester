@@ -18,7 +18,7 @@ def qlinearconcat_model_builder(op_type, cfg=None):
 
     Y_scale = onnx.helper.make_tensor_value_info("Y_scale", onnx.TensorProto.FLOAT, [])
     Y_zp = onnx.helper.make_tensor_value_info("Y_zero_point", onnx.TensorProto.UINT8, [])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.UINT8, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.UINT8, [1, 5])
 
     node = onnx.helper.make_node(
         "QLinearConcat",

@@ -16,7 +16,7 @@ def qlinearconv_model_builder(op_type, cfg=None):
     y_scale = onnx.helper.make_tensor_value_info("y_scale", onnx.TensorProto.FLOAT, [])
     y_zp = onnx.helper.make_tensor_value_info("y_zero_point", onnx.TensorProto.UINT8, [])
 
-    Y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, None)
+    Y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, [1, 1, 5, 5])
 
     node = onnx.helper.make_node(
         "QLinearConv",

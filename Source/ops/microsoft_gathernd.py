@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def gathernd_model_builder(op_type, cfg=None):
     data_info = onnx.helper.make_tensor_value_info("data", onnx.TensorProto.FLOAT, [2, 2])
     indices_info = onnx.helper.make_tensor_value_info("indices", onnx.TensorProto.INT64, [2, 2])
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2])
 
     node = onnx.helper.make_node(
         "GatherND",

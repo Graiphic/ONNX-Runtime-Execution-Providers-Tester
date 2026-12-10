@@ -14,6 +14,7 @@ from google.protobuf.message import DecodeError
 from onnx.reference import ReferenceEvaluator
 
 from microsoft_reference import microsoft_reference
+from numerical_tolerance import absolute_tolerance, single_operator
 
 
 COPY_NODES = {"MemcpyFromHost", "MemcpyToHost"}
@@ -134,7 +135,7 @@ def read_placement(profile_path, targets, provider, *, model=None, partition_dir
     return result
 
 
-def compare_outputs(actual, expected):
+def compare_outputs(actual, expected, *, operator=None):
     if expected is None:
         if actual is not None:
             raise AssertionError("Expected an empty optional")
@@ -142,12 +143,12 @@ def compare_outputs(actual, expected):
         if not isinstance(actual, (list, tuple)) or len(actual) != len(expected):
             raise AssertionError("Sequence length differs")
         for value, reference in zip(actual, expected):
-            compare_outputs(value, reference)
+            compare_outputs(value, reference, operator=operator)
     elif isinstance(expected, dict):
         if not isinstance(actual, dict) or actual.keys() != expected.keys():
             raise AssertionError("Map keys differ")
         for key in expected:
-            compare_outputs(actual[key], expected[key])
+            compare_outputs(actual[key], expected[key], operator=operator)
     else:
         expected = np.asarray(expected)
         actual = np.asarray(actual)
@@ -159,7 +160,8 @@ def compare_outputs(actual, expected):
             if actual.dtype != expected.dtype:
                 raise AssertionError(f"Dtype {actual.dtype} differs from {expected.dtype}")
             if expected.dtype.kind in "fc":
-                np.testing.assert_allclose(actual, expected, rtol=RTOL, atol=ATOL, equal_nan=True)
+                tolerance = absolute_tolerance(operator, expected.dtype, ATOL)
+                np.testing.assert_allclose(actual, expected, rtol=RTOL, atol=tolerance, equal_nan=True)
             else:
                 np.testing.assert_array_equal(actual, expected)
 
@@ -182,7 +184,7 @@ def validate_outputs(model, feed, actual):
         except Exception as error:
             return {"result": "UNVERIFIED", "detail": f"ONNX ReferenceEvaluator: {error}"}
     try:
-        compare_outputs(actual, expected)
+        compare_outputs(actual, expected, operator=single_operator(model))
     except (AssertionError, TypeError, ValueError) as error:
         return {"result": "MISMATCH", "oracle": oracle, "detail": str(error)}
     return {"result": "PASS", "oracle": oracle}

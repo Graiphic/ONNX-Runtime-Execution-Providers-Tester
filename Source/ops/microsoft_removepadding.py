@@ -10,7 +10,7 @@ def removepadding_model_builder(op_type, cfg=None):
 
     x = onnx.helper.make_tensor_value_info("input", dtype, [B, S, H])
     token_count = onnx.helper.make_tensor_value_info("sequence_token_count", onnx.TensorProto.INT32, [B])
-    y = onnx.helper.make_tensor_value_info("output", dtype, None)
+    y = onnx.helper.make_tensor_value_info("output", dtype, [None, 4])
     offset = onnx.helper.make_tensor_value_info("token_offset", onnx.TensorProto.INT32, [B, S])
     cum_seq = onnx.helper.make_tensor_value_info("cumulated_seq_len", onnx.TensorProto.INT32, [B + 1])
     max_len = onnx.helper.make_tensor_value_info("max_seq_len", onnx.TensorProto.INT32, [1])

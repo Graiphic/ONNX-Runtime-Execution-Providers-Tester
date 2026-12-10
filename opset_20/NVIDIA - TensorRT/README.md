@@ -255,7 +255,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 
 ## Microsoft Custom Nodes
 
-**6 of 107 listed Microsoft operators earned `SUCCESS`** in this report. The comparison uses independent numerical references where supported. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+**6 of 107 listed Microsoft operators earned `SUCCESS`** in this report. [Shape and tolerance replay](../../audit/MICROSOFT_TOLERANCES.md).
 
 [Microsoft typed results](TYPED_RESULTS.md#microsoft-custom-nodes) · [Independent output controls](../../audit/REFERENCE_CONTROLS.md)
 

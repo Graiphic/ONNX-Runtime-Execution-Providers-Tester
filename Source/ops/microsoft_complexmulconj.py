@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def complexmulconj_model_builder(op_type, cfg=None):
     A = onnx.helper.make_tensor_value_info("A", onnx.TensorProto.FLOAT, [None, 2])
     B = onnx.helper.make_tensor_value_info("B", onnx.TensorProto.FLOAT, [None, 2])
-    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.FLOAT, None)  # shape dynamique
+    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.FLOAT, [None, 2])
 
     node = onnx.helper.make_node(
         "ComplexMulConj",

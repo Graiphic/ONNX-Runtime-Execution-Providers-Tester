@@ -9,7 +9,7 @@ def groupnorm_model_builder(op_type, cfg=None):
     X     = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [N, H, W, C])
     gamma = onnx.helper.make_tensor_value_info("gamma", onnx.TensorProto.FLOAT, [C])
     beta  = onnx.helper.make_tensor_value_info("beta", onnx.TensorProto.FLOAT, [C])
-    Y     = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y     = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 4, 4, 8])
 
     node = onnx.helper.make_node(
         "GroupNorm",

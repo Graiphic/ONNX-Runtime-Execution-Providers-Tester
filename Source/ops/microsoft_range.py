@@ -12,7 +12,7 @@ def range_model_builder(op_type, cfg=None):
     limit = onnx.helper.make_tensor_value_info("limit", dtype, [])
     delta = onnx.helper.make_tensor_value_info("delta", dtype, [])
 
-    y = onnx.helper.make_tensor_value_info("Y", dtype, None)
+    y = onnx.helper.make_tensor_value_info("Y", dtype, [None])
 
     node = onnx.helper.make_node(
         "Range",

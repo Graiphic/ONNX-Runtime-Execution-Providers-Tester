@@ -56,7 +56,7 @@ def qorderedlongformerattention_model_builder(op_type, cfg=None):
         "global_bias", "scale_global_gemm", "global", "scale_output"
     ]
 
-    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.INT8, None)
+    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.INT8, [1, 8, 16])
 
     node = onnx.helper.make_node(
         "QOrderedLongformerAttention",

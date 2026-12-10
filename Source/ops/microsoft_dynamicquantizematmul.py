@@ -10,7 +10,7 @@ def dynamicquantizematmul_model_builder(op_type, cfg=None):
     b_scale_info = onnx.helper.make_tensor_value_info("b_scale", onnx.TensorProto.FLOAT, [])
     b_zero_point_info = onnx.helper.make_tensor_value_info("b_zero_point", onnx.TensorProto.INT8, [])
 
-    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "DynamicQuantizeMatMul",

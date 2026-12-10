@@ -8,7 +8,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def torchembedding_model_builder(op_type, cfg=None):
     weight = helper.make_tensor_value_info("weight", TensorProto.FLOAT, [10, 4])  # 10 tokens, 4-dim embeddings
     indices = helper.make_tensor_value_info("indices", TensorProto.INT64, [3])    # 3 indices to lookup
-    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)               # output [3, 4]
+    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [3, 4])
 
     node = helper.make_node(
         "TorchEmbedding",

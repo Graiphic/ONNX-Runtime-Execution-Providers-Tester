@@ -16,9 +16,9 @@ def embedlayernormalization_model_builder(op_type, cfg=None):
     gamma_info = onnx.helper.make_tensor_value_info("gamma", onnx.TensorProto.FLOAT, [hidden_size])
     beta_info = onnx.helper.make_tensor_value_info("beta", onnx.TensorProto.FLOAT, [hidden_size])
 
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
-    mask_index_info = onnx.helper.make_tensor_value_info("mask_index", onnx.TensorProto.INT32, None)
-    embedding_sum_info = onnx.helper.make_tensor_value_info("embedding_sum", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2, 4, 8])
+    mask_index_info = onnx.helper.make_tensor_value_info("mask_index", onnx.TensorProto.INT32, [2])
+    embedding_sum_info = onnx.helper.make_tensor_value_info("embedding_sum", onnx.TensorProto.FLOAT, [2, 4, 8])
 
     node = onnx.helper.make_node(
         "EmbedLayerNormalization",

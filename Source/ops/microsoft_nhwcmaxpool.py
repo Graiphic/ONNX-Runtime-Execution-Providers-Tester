@@ -6,7 +6,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 
 def nhwcmaxpool_model_builder(op_type, cfg=None):
     X = onnx.helper.make_tensor_value_info("x", onnx.TensorProto.UINT8, [1, 16, 16, 3])
-    Y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, None)
+    Y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, [1, 8, 8, 3])
 
     node = onnx.helper.make_node(
         "NhwcMaxPool",

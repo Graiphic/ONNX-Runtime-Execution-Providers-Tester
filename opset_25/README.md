@@ -72,7 +72,7 @@
   </thead>
   <tbody>
     <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>31 (29.0%)</td><td>0 (0.0%)</td><td>10 (9.3%)</td><td>13 (12.1%)</td><td>45 (42.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>62 (57.9%)</td><td>1 (0.9%)</td><td>24 (22.4%)</td><td>0 (0.0%)</td><td>14 (13.1%)</td><td>21 (19.6%)</td><td>38 (35.5%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>62 (57.9%)</td><td>1 (0.9%)</td><td>24 (22.4%)</td><td>0 (0.0%)</td><td>13 (12.1%)</td><td>22 (20.6%)</td><td>38 (35.5%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

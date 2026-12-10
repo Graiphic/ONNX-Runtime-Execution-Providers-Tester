@@ -9,7 +9,7 @@ def gatherblockquantized_model_builder(op_type, cfg=None):
     indices_info = onnx.helper.make_tensor_value_info("indices", onnx.TensorProto.INT64, [3])
     scales_info = onnx.helper.make_tensor_value_info("scales", onnx.TensorProto.FLOAT, [64, 8])
     #zero_points_info = onnx.helper.make_tensor_value_info("zero_points", onnx.TensorProto.UINT8, [64, 8])
-    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_info = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [3, 8])
 
     node = onnx.helper.make_node(
         "GatherBlockQuantized",

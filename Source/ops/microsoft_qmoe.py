@@ -26,7 +26,7 @@ def qmoe_model_builder(op_type, cfg=None):
     # Ajout des "" pour les 3 dernières entrées optionnelles (fc3)
     input_names = [i.name for i in inputs] + ["", "", ""]
 
-    output = onnx.helper.make_tensor_value_info("output", dtype_f, None)
+    output = onnx.helper.make_tensor_value_info("output", dtype_f, [2, 64])
 
     node = onnx.helper.make_node(
         "QMoE",

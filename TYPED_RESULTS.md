@@ -1,6 +1,6 @@
 # Typed ONNX Runtime Coverage
 
-[Microsoft numerical validation in this campaign](audit/MICROSOFT_VALIDATION.md)
+[Microsoft numerical validation in this campaign](audit/MICROSOFT_VALIDATION.md) · [Microsoft shape and tolerance replay](audit/MICROSOFT_TOLERANCES.md)
 
 [Shared inference verdicts](METHODOLOGY.md#inference-verdicts) · [Validated ONNX and Microsoft controls](audit/REFERENCE_CONTROLS.md)
 

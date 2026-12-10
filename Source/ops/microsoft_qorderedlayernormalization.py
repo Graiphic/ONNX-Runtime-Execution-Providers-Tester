@@ -31,7 +31,7 @@ def qorderedlayernorm_model_builder(op_type, cfg=None):
 
     input_names = ["X", "scale_X", "scale", "", "scale_Y"]  # "" pour B (bias) optionnel
 
-    output = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.INT8, None)
+    output = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.INT8, [1, 4, 8])
 
     node = onnx.helper.make_node(
         "QOrderedLayerNormalization",

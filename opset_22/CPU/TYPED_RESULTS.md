@@ -101,20 +101,20 @@ The table counts distinct standard ONNX operators. A type may be declared for a 
 
 ## Fixture Outcomes
 
-Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). **205 Microsoft fixtures** were replayed in the expanded numerical validation campaign. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+Both domains use the [shared verdict legend](../../METHODOLOGY.md#inference-verdicts). **273 Microsoft fixtures** were replayed after correcting model output shapes or calibrating numerical tolerances. [Shape and tolerance replay](../../audit/MICROSOFT_TOLERANCES.md).
 
 | Operator domain | Listed | Returned outputs | SUCCESS | FALLBACK | MIXED | UNVERIFIED | UNKNOWN | FAIL | NOT TESTED | SKIPPED |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ONNX Core | 2129 | 1499 (70.4%) | 1346 (63.2%) | 0 (0.0%) | 0 (0.0%) | 12 (0.6%) | 123 (5.8%) | 648 (30.4%) | 0 (0.0%) | 0 (0.0%) |
-| Microsoft Custom | 388 | 155 (39.9%) | 123 (31.7%) | 0 (0.0%) | 0 (0.0%) | 23 (5.9%) | 5 (1.3%) | 237 (61.1%) | 0 (0.0%) | 0 (0.0%) |
+| Microsoft Custom | 388 | 155 (39.9%) | 124 (32.0%) | 0 (0.0%) | 0 (0.0%) | 23 (5.9%) | 5 (1.3%) | 236 (60.8%) | 0 (0.0%) | 0 (0.0%) |
 
 ### Detailed Runtime Outcomes
 
 | Outcome | Fixtures |
 | --- | --- |
-| `DIRECT_VALIDATED` | 1469 |
+| `DIRECT_VALIDATED` | 1470 |
 | `EXECUTION_ERROR` | 32 |
-| `OUTPUT_MISMATCH` | 22 |
+| `OUTPUT_MISMATCH` | 21 |
 | `SESSION_ERROR` | 831 |
 | `UNATTRIBUTED_VALIDATED` | 128 |
 | `UNVERIFIED` | 35 |
@@ -302,7 +302,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 
 ## Microsoft Custom Nodes
 
-**388 fixtures** exercised **101 of 107 listed operators**. **155** returned outputs, **128** matched an independent reference, and **123** satisfied `SUCCESS`. `UNVERIFIED` remains for returned outputs without an applicable reference. [Numerical reference coverage](../../audit/MICROSOFT_VALIDATION.md).
+**388 fixtures** exercised **101 of 107 listed operators**. **155** returned outputs, **129** matched the numerical reference, and **124** satisfied `SUCCESS`. [Numerical reference coverage](../../audit/MICROSOFT_VALIDATION.md) · [Tolerance policy](../../audit/MICROSOFT_TOLERANCES.md)
 
 | Microsoft custom node | Listed | Returned outputs | Verdicts | Placement of unverified outputs |
 | --- | --- | --- | --- | --- |
@@ -320,7 +320,7 @@ Each badge corresponds to an observed outcome. More than one badge means multipl
 | [`com.microsoft.ComplexMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ComplexMul) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.ComplexMulConj`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ComplexMulConj) | 3 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 3 | — |
 | [`com.microsoft.ConvTransposeWithDynamicPads`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ConvTransposeWithDynamicPads) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
-| [`com.microsoft.CropAndResize`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.CropAndResize) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 1 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | `DIRECT` 1 |
+| [`com.microsoft.CropAndResize`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.CropAndResize) | 3 | 2 (66.7%) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) 2 ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 1 | — |
 | [`com.microsoft.DecoderAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.DecoderMaskedMultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderMaskedMultiHeadAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |
 | [`com.microsoft.DecoderMaskedSelfAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DecoderMaskedSelfAttention) | 2 | 0 (0.0%) | ![FAIL](https://img.shields.io/badge/FAIL-D63F3F?style=flat&logoColor=white) 2 | — |

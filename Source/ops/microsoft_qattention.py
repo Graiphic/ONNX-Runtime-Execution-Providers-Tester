@@ -18,7 +18,7 @@ def qattention_model_builder(op_type, cfg=None):
     input_scale = onnx.helper.make_tensor_value_info("input_scale", onnx.TensorProto.FLOAT, [])
     weight_scale = onnx.helper.make_tensor_value_info("weight_scale", onnx.TensorProto.FLOAT, [])
 
-    output_tensor = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_tensor = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2, 4, 8])
 
     node = onnx.helper.make_node(
         "QAttention",

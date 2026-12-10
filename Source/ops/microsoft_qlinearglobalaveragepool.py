@@ -10,7 +10,7 @@ def qlinearglobalaveragepool_model_builder(op_type, cfg=None):
     x_zp = onnx.helper.make_tensor_value_info("x_zero_point", onnx.TensorProto.UINT8, [])
     y_scale = onnx.helper.make_tensor_value_info("y_scale", onnx.TensorProto.FLOAT, [])
     y_zp = onnx.helper.make_tensor_value_info("y_zero_point", onnx.TensorProto.UINT8, [])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.UINT8, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.UINT8, [1, 3, 1, 1])
 
     node = onnx.helper.make_node(
         "QLinearGlobalAveragePool",

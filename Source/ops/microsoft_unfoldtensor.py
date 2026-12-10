@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 
 def unfoldtensor_model_builder(op_type, cfg=None):
     X = helper.make_tensor_value_info("input", TensorProto.FLOAT, [10])  # vecteur 1D de 10 éléments
-    Y = helper.make_tensor_value_info("output", TensorProto.FLOAT, None)  # shape inférée
+    Y = helper.make_tensor_value_info("output", TensorProto.FLOAT, [4, 4])
 
     node = helper.make_node(
         "UnfoldTensor",

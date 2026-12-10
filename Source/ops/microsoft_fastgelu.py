@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def fastgelu_model_builder(op_type, cfg=None):
     X_info = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [2, 4])
     bias_info = onnx.helper.make_tensor_value_info("bias", onnx.TensorProto.FLOAT, [4])
-    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 4])
 
     node = onnx.helper.make_node(
         "FastGelu",

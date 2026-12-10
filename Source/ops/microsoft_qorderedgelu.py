@@ -27,7 +27,7 @@ def qorderedgelu_model_builder(op_type, cfg=None):
     add_const("scale_Y", 0.02)
 
     input_names = ["X", "scale_X", "scale_Y"]
-    output = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.INT8, None)
+    output = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.INT8, [2, 16])
 
     node = onnx.helper.make_node(
         "QOrderedGelu",

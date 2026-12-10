@@ -12,7 +12,7 @@ def decodermaskedmha_model_builder(op_type, cfg=None):
     hidden_size = num_heads * head_size
 
     query = onnx.helper.make_tensor_value_info("query", onnx.TensorProto.FLOAT, [batch_size, sequence_length, hidden_size])
-    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)  # shape infer
+    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [2, 1, 64])
 
     node = onnx.helper.make_node(
         "DecoderMaskedMultiHeadAttention",

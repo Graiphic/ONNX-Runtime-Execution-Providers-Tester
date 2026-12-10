@@ -13,7 +13,7 @@ def qgemm_model_builder(op_type, cfg=None):
     B = onnx.helper.make_tensor_value_info("B", onnx.TensorProto.UINT8, [K, N])
     b_scale = onnx.helper.make_tensor_value_info("b_scale", onnx.TensorProto.FLOAT, [])
     b_zero_point = onnx.helper.make_tensor_value_info("b_zero_point", onnx.TensorProto.UINT8, [])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "QGemm",

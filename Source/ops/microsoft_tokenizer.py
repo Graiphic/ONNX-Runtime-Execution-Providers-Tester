@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 
 def tokenizer_model_builder(op_type, cfg=None):
     X = helper.make_tensor_value_info("X", TensorProto.STRING, [2])  # ex. ["Hello World", "GPT rocks"]
-    Y = helper.make_tensor_value_info("Y", TensorProto.STRING, None)  # shape [2, max_tokens]
+    Y = helper.make_tensor_value_info("Y", TensorProto.STRING, [2, None])
 
     node = helper.make_node(
         "Tokenizer",

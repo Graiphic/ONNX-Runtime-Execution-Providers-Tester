@@ -8,7 +8,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def transposematmul_model_builder(op_type, cfg=None):
     A = helper.make_tensor_value_info("A", TensorProto.FLOAT, [2, 3])
     B = helper.make_tensor_value_info("B", TensorProto.FLOAT, [3, 4])
-    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, None)
+    Y = helper.make_tensor_value_info("Y", TensorProto.FLOAT, [2, 4])
 
     node = helper.make_node(
         "TransposeMatMul",

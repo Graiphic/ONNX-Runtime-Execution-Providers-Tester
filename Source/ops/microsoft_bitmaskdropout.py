@@ -11,8 +11,8 @@ def bitmaskdropout_model_builder(op_type, cfg=None):
     ratio = onnx.helper.make_tensor_value_info("ratio", onnx.TensorProto.FLOAT, [])
     training_mode = onnx.helper.make_tensor_value_info("training_mode", onnx.TensorProto.BOOL, [])
 
-    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
-    mask = onnx.helper.make_tensor_value_info("mask", onnx.TensorProto.UINT32, None)
+    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, shape)
+    mask = onnx.helper.make_tensor_value_info("mask", onnx.TensorProto.UINT32, [(int(np.prod(shape)) + 31) // 32])
 
     node = onnx.helper.make_node(
         "BitmaskDropout",

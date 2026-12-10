@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def gridsample_model_builder(op_type, cfg=None):
     X     = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [1, 3, 4, 4])
     Grid  = onnx.helper.make_tensor_value_info("Grid", onnx.TensorProto.FLOAT, [1, 2, 2, 2])
-    Y     = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y     = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [1, 3, 2, 2])
 
     node = onnx.helper.make_node(
         "GridSample",

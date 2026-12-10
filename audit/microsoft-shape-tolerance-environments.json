@@ -1,0 +1,770 @@
+{
+  "date": "2026-12-10",
+  "jobs": [
+    {
+      "cases": 273,
+      "folder": "cpu-20-typed",
+      "opset": 20,
+      "provider": "cpu",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=fab30a4, fp8-kv-cache=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "9378dfe451cbcf73060833347cae22d30a9f586ed5d0c5399f665b6ebc4a984b",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 20,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CPUExecutionProvider",
+        "provider_chain": [
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "0ba231d4f7b03a137fb51dbc77da9af5aa90bb95fe02c2c6bfa7253bc1746373",
+        "runtime_context": {
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "cpu-22-typed",
+      "opset": 22,
+      "provider": "cpu",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=fab30a4, fp8-kv-cache=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "aabbb19e0a8b4ea0768442ddf3ea33bbf160d60f081232d10443ad3e21af77ad",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 22,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CPUExecutionProvider",
+        "provider_chain": [
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "12b988f3a24bf96ca3e464562fca401513850c49341da95c818dfbb4ce24f0c9",
+        "runtime_context": {
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "cpu-28-typed",
+      "opset": 28,
+      "provider": "cpu",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=fab30a4, fp8-kv-cache=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "05f1654ef21c64784cb400cab1ed944c16bb8f8a3a26e88d9ad25d8fb2875db4",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 28,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CPUExecutionProvider",
+        "provider_chain": [
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "e131f606939607abb500546ec6d2cbbef48446a38021b6d165ff293be9d22e20",
+        "runtime_context": {
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "cuda-20-typed",
+      "opset": 20,
+      "provider": "cuda",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "9378dfe451cbcf73060833347cae22d30a9f586ed5d0c5399f665b6ebc4a984b",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 20,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CUDAExecutionProvider",
+        "provider_chain": [
+          "CUDAExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "b400cf6bc2c535748a2a6638cce5b60337d5ec3452a17fcdc448e8d939486a56",
+        "runtime_context": {
+          "dll_inventory_sha256": "b1e8d53aa2046e3ee88c579515548d3e00bba4e4a3676dc9a1cdb0d4142fa8c2",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "cuda-22-typed",
+      "opset": 22,
+      "provider": "cuda",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "aabbb19e0a8b4ea0768442ddf3ea33bbf160d60f081232d10443ad3e21af77ad",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 22,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CUDAExecutionProvider",
+        "provider_chain": [
+          "CUDAExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "cacd096fad142657392aaaf94062a15d243c3a96f14d3bd25808df4a1b83a1c2",
+        "runtime_context": {
+          "dll_inventory_sha256": "b1e8d53aa2046e3ee88c579515548d3e00bba4e4a3676dc9a1cdb0d4142fa8c2",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "cuda-28-typed",
+      "opset": 28,
+      "provider": "cuda",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "05f1654ef21c64784cb400cab1ed944c16bb8f8a3a26e88d9ad25d8fb2875db4",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 28,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "CUDAExecutionProvider",
+        "provider_chain": [
+          "CUDAExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "7dc9b4c3a7cab8c2d0901804abc39cbdf8469fd08eed474e3d62c080af5a5062",
+        "runtime_context": {
+          "dll_inventory_sha256": "b1e8d53aa2046e3ee88c579515548d3e00bba4e4a3676dc9a1cdb0d4142fa8c2",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "trt-20-typed",
+      "opset": 20,
+      "provider": "trt",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "9378dfe451cbcf73060833347cae22d30a9f586ed5d0c5399f665b6ebc4a984b",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 20,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "TensorrtExecutionProvider",
+        "provider_chain": [
+          [
+            "TensorrtExecutionProvider",
+            {
+              "trt_builder_optimization_level": "0",
+              "trt_dump_subgraphs": "True"
+            }
+          ],
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "05e625bb5e65c8183ffa7911d9989fde232813cf02ac90b0e3bffeb0a3ac4977",
+        "runtime_context": {
+          "dll_inventory_sha256": "cba6ec0fbe7e7fd8828244615c38d13b1026019053e8ceeacf3c62d971f6f7e4",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.CropAndResize",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": 0
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "trt-22-typed",
+      "opset": 22,
+      "provider": "trt",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "aabbb19e0a8b4ea0768442ddf3ea33bbf160d60f081232d10443ad3e21af77ad",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 22,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "TensorrtExecutionProvider",
+        "provider_chain": [
+          [
+            "TensorrtExecutionProvider",
+            {
+              "trt_builder_optimization_level": "0",
+              "trt_dump_subgraphs": "True"
+            }
+          ],
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "beb4c49dda3bf05d0335544c7529565a20ddc6ccd364d5e4132a5f4d54b4eff8",
+        "runtime_context": {
+          "dll_inventory_sha256": "cba6ec0fbe7e7fd8828244615c38d13b1026019053e8ceeacf3c62d971f6f7e4",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.CropAndResize",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": 0
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "trt-28-typed",
+      "opset": 28,
+      "provider": "trt",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=adf4e9713, int4-kv-cache=1, fp8-kv-cache=1, fp4-qmoe=1, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "05f1654ef21c64784cb400cab1ed944c16bb8f8a3a26e88d9ad25d8fb2875db4",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "operators": null,
+        "opset": 28,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "TensorrtExecutionProvider",
+        "provider_chain": [
+          [
+            "TensorrtExecutionProvider",
+            {
+              "trt_builder_optimization_level": "0",
+              "trt_dump_subgraphs": "True"
+            }
+          ],
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "c5216266e7dc9bbb3e9809a9e8c339f59aba20d77d1ea44c581638a24cb9bbcb",
+        "runtime_context": {
+          "dll_inventory_sha256": "cba6ec0fbe7e7fd8828244615c38d13b1026019053e8ceeacf3c62d971f6f7e4",
+          "gpu_identity_sha256": "4daa41cf53f386b61c928caae10ab28cd3af43ea8462a2119173a34c454f6446",
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.CropAndResize",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": 0
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "dml-20-typed",
+      "opset": 20,
+      "provider": "dml",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=2d924974ef, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "9378dfe451cbcf73060833347cae22d30a9f586ed5d0c5399f665b6ebc4a984b",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.4",
+        "operators": null,
+        "opset": 20,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "DmlExecutionProvider",
+        "provider_chain": [
+          "DmlExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": true,
+        "run_sha256": "d1a5472808832ca452b2c9943d257f4872b87bfaa9d327aefd11f6871fa43d4f",
+        "runtime_context": {
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.QAttention",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "dml-22-typed",
+      "opset": 22,
+      "provider": "dml",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=2d924974ef, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "aabbb19e0a8b4ea0768442ddf3ea33bbf160d60f081232d10443ad3e21af77ad",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.4",
+        "operators": null,
+        "opset": 22,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "DmlExecutionProvider",
+        "provider_chain": [
+          "DmlExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": true,
+        "run_sha256": "dbad1c59b60950d6e42d36ac0341abadd81fbfd01422fc392cc5d62738e6ab1c",
+        "runtime_context": {
+          "launcher_sha256": "e38e44fd3c606d0855e4475a04468d578e557b4324f19310075bab8ff9396ee0",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.QAttention",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "dml-25-typed",
+      "opset": 25,
+      "provider": "dml",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=HEAD, git-commit-id=2d924974ef, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "105581934675aad116b02bc64b531be8470417d0b83b7d1526298cca1f9944b6",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.5.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.4",
+        "operators": null,
+        "opset": 25,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "DmlExecutionProvider",
+        "provider_chain": [
+          "DmlExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": true,
+        "run_sha256": "0150cb79c1ee96c109330b886b7df041c59864552ceb7e44925de7bc6bb92318",
+        "runtime_context": {
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.QAttention",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "ov-20-typed",
+      "opset": 20,
+      "provider": "ov",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=rel-1.24.1, git-commit-id=6fff9723cd, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "9378dfe451cbcf73060833347cae22d30a9f586ed5d0c5399f665b6ebc4a984b",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.3.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.1",
+        "operators": null,
+        "opset": 20,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "OpenVINOExecutionProvider",
+        "provider_chain": [
+          [
+            "OpenVINOExecutionProvider",
+            {
+              "device_type": "CPU"
+            }
+          ],
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "91e65e747ab11719e3e5e06f5645ccd9bb32de855dc9282e8b6f0225ac8d5d07",
+        "runtime_context": {
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "ov-22-typed",
+      "opset": 22,
+      "provider": "ov",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=rel-1.24.1, git-commit-id=6fff9723cd, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "aabbb19e0a8b4ea0768442ddf3ea33bbf160d60f081232d10443ad3e21af77ad",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.3.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.1",
+        "operators": null,
+        "opset": 22,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "OpenVINOExecutionProvider",
+        "provider_chain": [
+          [
+            "OpenVINOExecutionProvider",
+            {
+              "device_type": "CPU"
+            }
+          ],
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "338391a0099ca646d378b3ce80226d9c67732cdf79db87723cea024fee1a9ce4",
+        "runtime_context": {
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    },
+    {
+      "cases": 273,
+      "folder": "ov-25-typed",
+      "opset": 25,
+      "provider": "ov",
+      "series": "typed",
+      "environment": {
+        "build": "ORT Build Info: git-branch=rel-1.24.1, git-commit-id=6fff9723cd, build type=Release",
+        "code_sha256": {
+          "inference.py": "2ec7c7b3d8cd665f5c6a6dedcbdc4d2c7f7de74a29f7d47b55475974d6b01462",
+          "microsoft_reference.py": "355795dfc50fc3ac69e265493f772e0e843c767fa076f5f2e34f466165592b58",
+          "microsoft_reference_math.py": "823dd05413aab07d7ab47dfc014eb3931cdd9f45a8514c5aef649df7663ff03e",
+          "microsoft_reference_quantized.py": "86f3d39a4304d8d8c2341c0e510c1d7a8278c103d9c11fb684ed8c2e3146902a",
+          "numerical_tolerance.py": "e75526a3ff6651b57a046f24628cc26b255c28ee7c6e35ce87993a2e495f3da7",
+          "typed_coverage.py": "6854441be499f6c987dbf7ac312ef430a5859e30e8645c2c9123e372f7b0c84c",
+          "typed_fixtures.py": "537750679b65e4f6dcb2c66979957b1036a5217b3155e03baf0ef5fb1ff4f5d9",
+          "typed_state.py": "57a0b5fe6bdbaa9c81def5fb629c8f46326cf5d757a442776355ae1d6bbb6a9c"
+        },
+        "fixture_manifest_sha256": "105581934675aad116b02bc64b531be8470417d0b83b7d1526298cca1f9944b6",
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "ml_dtypes": "0.7.0",
+        "numpy": "2.3.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.24.1",
+        "operators": null,
+        "opset": 25,
+        "ort_settings": {},
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+        "provider": "OpenVINOExecutionProvider",
+        "provider_chain": [
+          [
+            "OpenVINOExecutionProvider",
+            {
+              "device_type": "CPU"
+            }
+          ],
+          "CPUExecutionProvider"
+        ],
+        "python": "3.12.10",
+        "restart_on_device_error": false,
+        "run_sha256": "27c5e896b097207211d5ac0fa7d4605492156187435cbcd1a8c413e78f19087a",
+        "runtime_context": {
+          "launcher_sha256": "c58f4a685acf7837c28e2ab1f38a290efba8c41a7f82a9ca72d646af126b34b3",
+          "worker_timeout_seconds": 120
+        },
+        "skip_operators": [
+          "com.microsoft.AttnLSTM",
+          "com.microsoft.WordConvEmbedding"
+        ],
+        "tensorrt_builder_optimization_level": null
+      }
+    }
+  ]
+}

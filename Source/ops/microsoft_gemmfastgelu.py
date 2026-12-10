@@ -8,7 +8,7 @@ def gemmfastgelu_model_builder(op_type, cfg=None):
     X_info = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [2, 4])
     W_info = onnx.helper.make_tensor_value_info("W", onnx.TensorProto.FLOAT, [4, 3])
     bias_info = onnx.helper.make_tensor_value_info("bias", onnx.TensorProto.FLOAT, [3])
-    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "GemmFastGelu",

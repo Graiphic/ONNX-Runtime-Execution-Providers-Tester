@@ -255,7 +255,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 
 ## Microsoft Custom Nodes
 
-**6 of 107 listed Microsoft operators earned `SUCCESS`** in this report. The comparison uses independent numerical references where supported. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+**6 of 107 listed Microsoft operators earned `SUCCESS`** in this report. [Shape and tolerance replay](../../audit/MICROSOFT_TOLERANCES.md).
 
 [Microsoft typed results](TYPED_RESULTS.md#microsoft-custom-nodes) · [Independent output controls](../../audit/REFERENCE_CONTROLS.md)
 
@@ -288,7 +288,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.EmbedLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.EmbedLayerNormalization) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.ExpandDims`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ExpandDims) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FastGelu) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
-| [`com.microsoft.FusedConv`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedConv) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
+| [`com.microsoft.FusedConv`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedConv) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FusedGemm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedGemm) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FusedMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMul) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FusedMatMulActivation`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMulActivation) | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) |
@@ -373,13 +373,13 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 - **Cases listed:** 107
 - **Cases with completed execution:** 78
 - **Executable directly (SUCCESS):** 6 (5.6%)
-- **Executable via FALLBACK:** 47 (43.9%)
+- **Executable via FALLBACK:** 48 (44.9%)
 - **MIXED:** 0 (0.0%)
 - **UNVERIFIED:** 21 (19.6%)
 - **UNKNOWN (target attribution unproven):** 0 (0.0%)
 - **NOT TESTED:** 8 (7.5%)
 - **SKIPPED:** 1 (0.9%)
-- **FAIL:** 24 (22.4%)
+- **FAIL:** 23 (21.5%)
 
 ![Pie Chart](./stats_TensorrtExecutionProvider_ms.png)
 

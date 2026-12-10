@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def pad_model_builder(op_type, cfg=None):
     input_tensor = onnx.helper.make_tensor_value_info("data", onnx.TensorProto.FLOAT, [3, 2])
     pads_tensor = onnx.helper.make_tensor_value_info("pads", onnx.TensorProto.INT64, [4])
-    output_tensor = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output_tensor = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [None, None])
 
     node = onnx.helper.make_node(
         "Pad",

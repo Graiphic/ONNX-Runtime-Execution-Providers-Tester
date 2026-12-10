@@ -329,7 +329,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 35
+      "microsoft_expanded_reference_replayed_cases": 35,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "cpu",
@@ -387,7 +388,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 35
+      "microsoft_expanded_reference_replayed_cases": 35,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "cpu",
@@ -445,7 +447,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 35
+      "microsoft_expanded_reference_replayed_cases": 35,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "cuda",
@@ -518,7 +521,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 48
+      "microsoft_expanded_reference_replayed_cases": 48,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "cuda",
@@ -578,7 +582,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 48
+      "microsoft_expanded_reference_replayed_cases": 48,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "cuda",
@@ -638,7 +643,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 48
+      "microsoft_expanded_reference_replayed_cases": 48,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "trt",
@@ -714,7 +720,8 @@
       },
       "tensorrt_partition_replayed_cases": 139,
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 47
+      "microsoft_expanded_reference_replayed_cases": 47,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "trt",
@@ -753,21 +760,21 @@
         "listed": 107,
         "completed_execution": 78,
         "direct_validated": 6,
-        "fallback_validated": 47,
+        "fallback_validated": 48,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
         "direct_unverified": 0,
         "validation": {
-          "PASS": 53,
+          "PASS": 54,
           "NOT_REACHED": 29,
           "UNVERIFIED": 21,
-          "MISMATCH": 4
+          "MISMATCH": 3
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "SUCCESS WITH FALLBACK": 47,
-          "FAIL": 24,
+          "SUCCESS WITH FALLBACK": 48,
+          "FAIL": 23,
           "UNVERIFIED": 21,
           "SKIPPED": 1,
           "NOT TESTED": 8,
@@ -776,7 +783,8 @@
       },
       "tensorrt_partition_replayed_cases": 139,
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 47
+      "microsoft_expanded_reference_replayed_cases": 47,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "trt",
@@ -838,7 +846,8 @@
       },
       "tensorrt_partition_replayed_cases": 138,
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 47
+      "microsoft_expanded_reference_replayed_cases": 47,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "dml",
@@ -900,9 +909,9 @@
         "direct_validated": 1,
         "fallback_validated": 24,
         "mixed_validated": 0,
-        "unknown_attribution": 21,
+        "unknown_attribution": 22,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 3,
+        "direct_unverified": 2,
         "validation": {
           "PASS": 46,
           "NOT_REACHED": 46,
@@ -911,9 +920,9 @@
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNKNOWN": 21,
+          "UNKNOWN": 22,
           "FAIL": 39,
-          "UNVERIFIED": 13,
+          "UNVERIFIED": 12,
           "SUCCESS WITH FALLBACK": 24,
           "SUCCESS": 1,
           "NOT TESTED": 8,
@@ -921,7 +930,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 37
+      "microsoft_expanded_reference_replayed_cases": 37,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "dml",
@@ -963,9 +973,9 @@
         "direct_validated": 1,
         "fallback_validated": 24,
         "mixed_validated": 0,
-        "unknown_attribution": 21,
+        "unknown_attribution": 22,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 3,
+        "direct_unverified": 2,
         "validation": {
           "PASS": 46,
           "NOT_REACHED": 46,
@@ -974,9 +984,9 @@
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNKNOWN": 21,
+          "UNKNOWN": 22,
           "FAIL": 39,
-          "UNVERIFIED": 13,
+          "UNVERIFIED": 12,
           "SUCCESS WITH FALLBACK": 24,
           "SUCCESS": 1,
           "NOT TESTED": 8,
@@ -984,7 +994,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 37
+      "microsoft_expanded_reference_replayed_cases": 37,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "dml",
@@ -1030,9 +1041,9 @@
         "direct_validated": 1,
         "fallback_validated": 24,
         "mixed_validated": 0,
-        "unknown_attribution": 21,
+        "unknown_attribution": 22,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 3,
+        "direct_unverified": 2,
         "validation": {
           "PASS": 46,
           "UNVERIFIED": 14,
@@ -1041,8 +1052,8 @@
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNKNOWN": 21,
-          "UNVERIFIED": 14,
+          "UNKNOWN": 22,
+          "UNVERIFIED": 13,
           "FAIL": 38,
           "SUCCESS WITH FALLBACK": 24,
           "SUCCESS": 1,
@@ -1051,7 +1062,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 37
+      "microsoft_expanded_reference_replayed_cases": 37,
+      "microsoft_shape_tolerance_replayed_cases": 58
     },
     {
       "environment": "ov",
@@ -1131,7 +1143,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 34
+      "microsoft_expanded_reference_replayed_cases": 34,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "ov",
@@ -1191,7 +1204,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 34
+      "microsoft_expanded_reference_replayed_cases": 34,
+      "microsoft_shape_tolerance_replayed_cases": 59
     },
     {
       "environment": "ov",
@@ -1255,7 +1269,8 @@
         }
       },
       "microsoft_reference_replayed_cases": 11,
-      "microsoft_expanded_reference_replayed_cases": 34
+      "microsoft_expanded_reference_replayed_cases": 34,
+      "microsoft_shape_tolerance_replayed_cases": 59
     }
   ],
   "onnx_backend_controls": {

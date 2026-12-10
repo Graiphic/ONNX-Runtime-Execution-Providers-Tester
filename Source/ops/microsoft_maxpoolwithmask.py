@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def maxpoolwithmask_model_builder(op_type, cfg=None):
     X = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [1, 1, 4, 4])
     M = onnx.helper.make_tensor_value_info("M", onnx.TensorProto.INT32, [1, 1, 4, 4])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [1, 1, 2, 2])
 
     node = onnx.helper.make_node(
         "MaxpoolWithMask",

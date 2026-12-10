@@ -8,7 +8,7 @@ def convtransposewithdynamicpads_model_builder(op_type, cfg=None):
     X = onnx.helper.make_tensor_value_info("X", onnx.TensorProto.FLOAT, [1, 3, 8, 8])
     W = onnx.helper.make_tensor_value_info("W", onnx.TensorProto.FLOAT, [3, 2, 3, 3])  # C_out, C_in/group, kH, kW
     Pads = onnx.helper.make_tensor_value_info("Pads", onnx.TensorProto.INT64, [4])
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [1, 2, None, None])
 
     node = onnx.helper.make_node(
         "ConvTransposeWithDynamicPads",

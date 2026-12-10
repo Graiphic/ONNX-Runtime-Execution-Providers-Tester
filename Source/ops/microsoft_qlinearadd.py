@@ -15,7 +15,7 @@ def qlinearadd_model_builder(op_type, cfg=None):
     B_zero_point = onnx.helper.make_tensor_value_info("B_zero_point", onnx.TensorProto.UINT8, [])
     C_scale = onnx.helper.make_tensor_value_info("C_scale", onnx.TensorProto.FLOAT, [])
     C_zero_point = onnx.helper.make_tensor_value_info("C_zero_point", onnx.TensorProto.UINT8, [])
-    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.UINT8, None)
+    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.UINT8, [2, 3])
 
     node = onnx.helper.make_node(
         "QLinearAdd",

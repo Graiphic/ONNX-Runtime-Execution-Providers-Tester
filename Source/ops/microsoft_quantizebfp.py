@@ -8,9 +8,9 @@ def quantizebfp_model_builder(op_type, cfg=None):
     shape = [2, 3]
 
     x = onnx.helper.make_tensor_value_info("x", onnx.TensorProto.FLOAT, shape)
-    y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, None)
-    shape_out = onnx.helper.make_tensor_value_info("shape", onnx.TensorProto.INT64, None)
-    strides_out = onnx.helper.make_tensor_value_info("strides", onnx.TensorProto.INT64, None)
+    y = onnx.helper.make_tensor_value_info("y", onnx.TensorProto.UINT8, [None])
+    shape_out = onnx.helper.make_tensor_value_info("shape", onnx.TensorProto.INT64, [2])
+    strides_out = onnx.helper.make_tensor_value_info("strides", onnx.TensorProto.INT64, [2])
 
     node = onnx.helper.make_node(
         "QuantizeBFP",

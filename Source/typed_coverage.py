@@ -19,6 +19,7 @@ import onnxruntime as ort
 
 from inference import ATOL, RTOL, capture_tensorrt_partitions, check_model_opset, compare_outputs, name_targets, read_placement
 from microsoft_reference import microsoft_reference
+from numerical_tolerance import absolute_tolerance, single_operator
 from typed_fixtures import decode_value
 from typed_state import canonical_json, digest_bytes, lock_output, prepare_output, read_manifest, write_atomic
 from utils import load_skip_table
@@ -96,19 +97,20 @@ def needs_typed_binding(model):
     return any(has_non_native_tensor(value.type) for value in (*model.graph.input, *model.graph.output))
 
 
-def compare_typed(actual, expected):
+def compare_typed(actual, expected, *, operator=None):
     if isinstance(expected, (list, tuple)):
         if not isinstance(actual, (list, tuple)) or len(actual) != len(expected):
             raise AssertionError("Sequence length differs")
         for output, reference in zip(actual, expected, strict=True):
-            compare_typed(output, reference)
+            compare_typed(output, reference, operator=operator)
     elif isinstance(expected, np.ndarray) and expected.dtype.name in LOW_FLOAT_NAMES:
         if not isinstance(actual, np.ndarray) or actual.dtype != expected.dtype or actual.shape != expected.shape:
             raise AssertionError("Low-precision tensor dtype or shape differs")
         relative = max(RTOL, 2 * float(ml_dtypes.finfo(expected.dtype).eps))
-        np.testing.assert_allclose(actual.astype(np.float32), expected.astype(np.float32), rtol=relative, atol=ATOL, equal_nan=True)
+        tolerance = absolute_tolerance(operator, expected.dtype, ATOL)
+        np.testing.assert_allclose(actual.astype(np.float32), expected.astype(np.float32), rtol=relative, atol=tolerance, equal_nan=True)
     else:
-        compare_outputs(actual, expected)
+        compare_outputs(actual, expected, operator=operator)
 
 
 def session_config(provider, profile_prefix):
@@ -201,7 +203,7 @@ def _execute(record, provider, profile_prefix, mark_phase, partition_dir):
         result.update(validation="UNVERIFIED", status="UNVERIFIED")
     else:
         try:
-            compare_typed(actual, expected)
+            compare_typed(actual, expected, operator=single_operator(model))
         except (AssertionError, TypeError, ValueError) as error:
             result.update(validation="MISMATCH", status="OUTPUT_MISMATCH", detail=clean_error(error))
         else:
@@ -231,7 +233,7 @@ def run(fixtures, output, provider, selected=None, runtime_context=None, restart
         "platform": platform.platform(), "processor": platform.processor(), "skip_operators": sorted(excluded),
         "code_sha256": {name: digest_bytes((SOURCE / name).read_bytes()) for name in
                         ("typed_coverage.py", "typed_state.py", "inference.py", "typed_fixtures.py", "microsoft_reference.py",
-                         "microsoft_reference_math.py", "microsoft_reference_quantized.py")},
+                         "microsoft_reference_math.py", "microsoft_reference_quantized.py", "numerical_tolerance.py")},
         "ort_settings": {name: os.environ[name] for name in ("CUDA_VISIBLE_DEVICES", "ORT_LOAD_CONFIG_FROM_MODEL") if name in os.environ},
         "runtime_context": runtime_context, "restart_on_device_error": restart_on_device_error,
     }

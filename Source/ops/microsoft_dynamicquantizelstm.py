@@ -21,9 +21,9 @@ def dynamicquantizelstm_model_builder(op_type, cfg=None):
     R_scale = onnx.helper.make_tensor_value_info("R_scale", onnx.TensorProto.FLOAT, [num_directions])
     R_zp = onnx.helper.make_tensor_value_info("R_zero_point", r_zp_dtype, [num_directions])
 
-    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
-    Y_h = onnx.helper.make_tensor_value_info("Y_h", onnx.TensorProto.FLOAT, None)
-    Y_c = onnx.helper.make_tensor_value_info("Y_c", onnx.TensorProto.FLOAT, None)
+    Y = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [3, 1, 2, 5])
+    Y_h = onnx.helper.make_tensor_value_info("Y_h", onnx.TensorProto.FLOAT, [1, 2, 5])
+    Y_c = onnx.helper.make_tensor_value_info("Y_c", onnx.TensorProto.FLOAT, [1, 2, 5])
 
     node = onnx.helper.make_node(
         "DynamicQuantizeLSTM",

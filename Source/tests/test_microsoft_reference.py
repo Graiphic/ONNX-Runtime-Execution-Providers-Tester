@@ -1,9 +1,16 @@
+import importlib
+from pathlib import Path
 import unittest
 
+import ml_dtypes
 import numpy as np
-from onnx import TensorProto, helper, numpy_helper
+from onnx import TensorProto, checker, helper, numpy_helper
 
+import ops
+from inference import compare_outputs, validate_outputs
 from microsoft_reference import microsoft_reference
+from typed_coverage import compare_typed
+from utils import OpTest, SpecialModelBuilders, configure_opset
 
 
 def fixture(op, feeds, outputs, **attrs):
@@ -18,6 +25,47 @@ def fixture(op, feeds, outputs, **attrs):
 
 
 class MicrosoftReferenceTests(unittest.TestCase):
+    def test_registered_microsoft_generators_declare_output_ranks(self):
+        configure_opset(28)
+        for module in Path(ops.__file__).parent.glob("microsoft_*.py"):
+            importlib.import_module(f"ops.{module.stem}")
+        for operator in sorted(SpecialModelBuilders):
+            # Sampling relies on an external model, and the Whisper fixture contains a separate decoder subgraph.
+            if not operator.startswith("com.microsoft.") or operator in {"com.microsoft.Sampling", "com.microsoft.WhisperBeamSearch"}:
+                continue
+            with self.subTest(operator=operator):
+                model = OpTest(operator).generate_model()
+                checker.check_model(model)
+                for output in model.graph.output:
+                    if output.type.HasField("tensor_type"):
+                        self.assertTrue(output.type.tensor_type.HasField("shape"), output.name)
+
+    def test_absolute_tolerance_is_scoped_to_operator_and_dtype(self):
+        reference = np.array([0], dtype=np.float16)
+        close = np.array([0.0007], dtype=np.float16)
+        compare_outputs([close], [reference], operator="com.microsoft.BiasAdd")
+        compare_typed([close], [reference], operator="com.microsoft.BiasAdd")
+        with self.assertRaises(AssertionError):
+            compare_typed(close, reference, operator="com.microsoft.ComplexMul")
+        with self.assertRaises(AssertionError):
+            compare_outputs(close.astype(np.float32), reference.astype(np.float32), operator="com.microsoft.BiasAdd")
+        with self.assertRaises(AssertionError):
+            compare_outputs(np.array([0.02], dtype=np.float16), reference, operator="com.microsoft.BiasAdd")
+
+    def test_low_precision_override_keeps_mask_exact(self):
+        reference = np.array([0], dtype=ml_dtypes.bfloat16)
+        actual = np.array([0.006], dtype=ml_dtypes.bfloat16)
+        kept = np.array([True])
+        compare_typed([actual, kept], [reference, kept], operator="com.microsoft.BiasDropout")
+        with self.assertRaises(AssertionError):
+            compare_typed([actual, ~kept], [reference, kept], operator="com.microsoft.BiasDropout")
+
+    def test_first_pass_uses_the_same_qualified_operator(self):
+        feeds = {name: np.zeros((1, 1), dtype=np.float16) for name in ("X", "bias", "residual")}
+        model = fixture("BiasAdd", feeds, [("Y", TensorProto.FLOAT16)])
+        self.assertEqual(validate_outputs(model, feeds, [np.array([[0.0007]], dtype=np.float16)])["result"], "PASS")
+        self.assertEqual(validate_outputs(model, feeds, [np.array([[0.02]], dtype=np.float16)])["result"], "MISMATCH")
+
     def test_multi_output_fixture_checks_counts_and_first_occurrence_order(self):
         feeds = {"X": np.array([4, 2, 4, 3, 2], dtype=np.float32)}
         model = fixture("Unique", feeds, [("Y", TensorProto.FLOAT), ("indices", TensorProto.INT64), ("counts", TensorProto.INT64)])

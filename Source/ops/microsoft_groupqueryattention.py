@@ -20,8 +20,8 @@ def groupqueryattention_model_builder(op_type, cfg=None):
 
     # Sorties
     output = onnx.helper.make_tensor_value_info("output",        onnx.TensorProto.FLOAT, [B, S,   H])
-    present_key = onnx.helper.make_tensor_value_info("present_key",  onnx.TensorProto.FLOAT, None)
-    present_value = onnx.helper.make_tensor_value_info("present_value",onnx.TensorProto.FLOAT, None)
+    present_key = onnx.helper.make_tensor_value_info("present_key",  onnx.TensorProto.FLOAT, [2, 4, None, 16])
+    present_value = onnx.helper.make_tensor_value_info("present_value",onnx.TensorProto.FLOAT, [2, 4, None, 16])
 
     node = onnx.helper.make_node(
         "GroupQueryAttention",

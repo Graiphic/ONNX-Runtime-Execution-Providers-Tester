@@ -209,6 +209,8 @@ def repository_fixture(name, opset, schema):
     if not node.domain:
         model = onnx.shape_inference.infer_shapes(model, check_type=True, strict_mode=True)
         checker.check_model(model, full_check=True)
+    elif node.domain == "com.microsoft":
+        checker.check_model(model)
     expected, oracle = reference(model, inputs)
     return Fixture(f"repository_{name}", model, inputs, expected, oracle)
 

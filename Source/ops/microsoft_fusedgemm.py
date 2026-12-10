@@ -8,7 +8,7 @@ def fusedgemm_model_builder(op_type, cfg=None):
     A_info = onnx.helper.make_tensor_value_info("A", onnx.TensorProto.FLOAT, [2, 4])
     B_info = onnx.helper.make_tensor_value_info("B", onnx.TensorProto.FLOAT, [4, 3])
     C_info = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.FLOAT, [2, 3])
-    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, None)
+    Y_info = onnx.helper.make_tensor_value_info("Y", onnx.TensorProto.FLOAT, [2, 3])
 
     node = onnx.helper.make_node(
         "FusedGemm",

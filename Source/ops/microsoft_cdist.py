@@ -7,7 +7,7 @@ from utils import SpecialModelBuilders, SpecialInputGenerators, ONNX_RUNTIME_IR_
 def cdist_model_builder(op_type, cfg=None):
     A = onnx.helper.make_tensor_value_info("A", onnx.TensorProto.FLOAT, [None, None])
     B = onnx.helper.make_tensor_value_info("B", onnx.TensorProto.FLOAT, [None, None])
-    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.FLOAT, None)  # shape inférée dynamiquement
+    C = onnx.helper.make_tensor_value_info("C", onnx.TensorProto.FLOAT, [None, None])
 
     node = onnx.helper.make_node(
         "CDist",

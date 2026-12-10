@@ -18,7 +18,7 @@ def packedmha_model_builder(op_type, cfg=None):
     value = onnx.helper.make_tensor_value_info("value", onnx.TensorProto.FLOAT, [token_count, v_hidden_size])
     token_offset = onnx.helper.make_tensor_value_info("token_offset", onnx.TensorProto.INT32, [batch_size, max_seq_len])
     cumulative_sequence_length = onnx.helper.make_tensor_value_info("cumulative_sequence_length", onnx.TensorProto.INT32, [batch_size + 1])
-    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, None)
+    output = onnx.helper.make_tensor_value_info("output", onnx.TensorProto.FLOAT, [7, 16])
 
     node = onnx.helper.make_node(
         "PackedMultiHeadAttention",
