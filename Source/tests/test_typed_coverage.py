@@ -47,6 +47,26 @@ class GeneratorTests(unittest.TestCase):
 
 
 class TypedFixtureTests(unittest.TestCase):
+    def test_archived_microsoft_fixture_uses_and_records_independent_reference(self):
+        value = helper.make_tensor_value_info("x", TensorProto.FLOAT, [2])
+        output = helper.make_tensor_value_info("y", TensorProto.FLOAT, [2])
+        model = helper.make_model(helper.make_graph([helper.make_node("Gelu", ["x"], ["y"], domain="com.microsoft")],
+                                  "gelu", [value], [output]), opset_imports=[helper.make_opsetid("", 28),
+                                  helper.make_opsetid("com.microsoft", 1)], ir_version=10)
+        import base64
+
+        record = {"id": "Gelu:archived", "operator": "com.microsoft.Gelu", "schema_since_version": 1,
+                  "model": base64.b64encode(model.SerializeToString()).decode(), "types": [["T", "tensor(float)"]],
+                  "expected": None, "oracle": "No archived reference", "inputs": {"x": encode_value(np.array([-1, 1], dtype=np.float32))}}
+        with TemporaryDirectory() as temp:
+            manifest = Path(temp)
+            (manifest / "inventory.json").write_text('{"model_opset":28,"fixture_count":1}', encoding="utf-8")
+            (manifest / "fixtures.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+            run(manifest, manifest / "out", "CPUExecutionProvider")
+            result = json.loads((manifest / "out" / "results.jsonl").read_bytes())
+        self.assertEqual(result["status"], "DIRECT_VALIDATED")
+        self.assertEqual(result["oracle"], "Independent NumPy reference for com.microsoft.Gelu")
+
     def test_integer_blackman_reference_keeps_exact_center_sample(self):
         fixture = precision_case("BlackmanWindow", 28, TensorProto.INT32)
         reference = onnx.reference.ReferenceEvaluator(fixture.model).run(None, fixture.inputs)

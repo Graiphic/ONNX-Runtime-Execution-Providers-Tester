@@ -1,5 +1,7 @@
 # Typed ONNX Runtime Coverage
 
+[Microsoft numerical validation in this campaign](audit/MICROSOFT_VALIDATION.md)
+
 [Shared inference verdicts](METHODOLOGY.md#inference-verdicts) · [Validated ONNX and Microsoft controls](audit/REFERENCE_CONTROLS.md)
 
 [TensorRT campaign and verified partitions](audit/TENSORRT_COVERAGE.md) · [Microsoft custom coverage by provider and operator](MICROSOFT_RESULTS.md)

@@ -96,3 +96,16 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(actual=actual):
                 self.assertEqual(validate_outputs(model, feed, [actual])["result"], "MISMATCH")
         self.assertEqual(validate_outputs(model, feed, None)["result"], "UNVERIFIED")
+
+    def test_microsoft_reference_checks_outputs_with_the_same_verdicts(self):
+        value = helper.make_tensor_value_info("x", TensorProto.FLOAT, [3])
+        output = helper.make_tensor_value_info("y", TensorProto.FLOAT, [3])
+        node = helper.make_node("Gelu", ["x"], ["y"], domain="com.microsoft")
+        model = helper.make_model(helper.make_graph([node], "contrib", [value], [output]),
+                                  opset_imports=[helper.make_opsetid("", 28), helper.make_opsetid("com.microsoft", 1)], ir_version=10)
+        feed = {"x": np.array([-1, 0, 1], dtype=np.float32)}
+        expected = np.array([-0.15865525, 0, 0.84134475], dtype=np.float32)
+        self.assertEqual(validate_outputs(model, feed, [expected])["result"], "PASS")
+        self.assertEqual(validate_outputs(model, feed, [expected + 1])["result"], "MISMATCH")
+        model.opset_import[-1].version = 2
+        self.assertEqual(validate_outputs(model, feed, [expected])["result"], "UNVERIFIED")

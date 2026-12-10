@@ -18,12 +18,12 @@
       "fixtures_with_result": 2377,
       "returned_outputs": 1669,
       "outcomes": {
-        "DIRECT_VALIDATED": 1320,
+        "DIRECT_VALIDATED": 1356,
         "SESSION_ERROR": 673,
-        "UNVERIFIED": 215,
-        "OUTPUT_MISMATCH": 18,
-        "UNATTRIBUTED_VALIDATED": 116,
-        "EXECUTION_ERROR": 35
+        "EXECUTION_ERROR": 35,
+        "UNVERIFIED": 173,
+        "OUTPUT_MISMATCH": 19,
+        "UNATTRIBUTED_VALIDATED": 121
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -2476,7 +2476,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "CUDAExecutionProvider",
@@ -2491,12 +2492,12 @@
       "fixtures_with_result": 2377,
       "returned_outputs": 1816,
       "outcomes": {
-        "DIRECT_VALIDATED": 955,
-        "FALLBACK_VALIDATED": 408,
+        "DIRECT_VALIDATED": 990,
+        "FALLBACK_VALIDATED": 429,
         "SESSION_ERROR": 490,
-        "UNVERIFIED": 299,
         "EXECUTION_ERROR": 60,
-        "OUTPUT_MISMATCH": 20,
+        "UNVERIFIED": 241,
+        "OUTPUT_MISMATCH": 22,
         "UNATTRIBUTED_VALIDATED": 108,
         "PROCESS_TERMINATED": 11,
         "MIXED_VALIDATED": 26
@@ -4530,7 +4531,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 19
+      "rechecked_outcomes": 19,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "TensorrtExecutionProvider",
@@ -4545,12 +4547,12 @@
       "fixtures_with_result": 2377,
       "returned_outputs": 1669,
       "outcomes": {
-        "DIRECT_VALIDATED": 541,
+        "DIRECT_VALIDATED": 563,
         "SESSION_ERROR": 622,
-        "FALLBACK_VALIDATED": 733,
-        "UNVERIFIED": 287,
+        "FALLBACK_VALIDATED": 764,
+        "UNVERIFIED": 232,
         "EXECUTION_ERROR": 73,
-        "OUTPUT_MISMATCH": 22,
+        "OUTPUT_MISMATCH": 24,
         "UNATTRIBUTED_VALIDATED": 41,
         "PROCESS_TERMINATED": 10,
         "MIXED_VALIDATED": 45,
@@ -6085,7 +6087,8 @@
         }
       },
       "rechecked_outcomes": 18,
-      "partition_replayed_cases": 662
+      "partition_replayed_cases": 662,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "DmlExecutionProvider",
@@ -6100,16 +6103,16 @@
       "fixtures_with_result": 2377,
       "returned_outputs": 1741,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 698,
+        "UNATTRIBUTED_VALIDATED": 708,
         "SESSION_ERROR": 565,
-        "FALLBACK_VALIDATED": 421,
-        "UNVERIFIED": 210,
-        "OUTPUT_MISMATCH": 30,
-        "DIRECT_VALIDATED": 301,
+        "FALLBACK_VALIDATED": 449,
         "EXECUTION_ERROR": 40,
+        "UNVERIFIED": 169,
+        "OUTPUT_MISMATCH": 33,
+        "DIRECT_VALIDATED": 301,
         "MIXED_VALIDATED": 81,
-        "SKIPPED_KNOWN_CRASH": 4,
-        "PROCESS_TERMINATED": 27
+        "PROCESS_TERMINATED": 27,
+        "SKIPPED_KNOWN_CRASH": 4
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -7494,7 +7497,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 200
+      "rechecked_outcomes": 200,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "OpenVINOExecutionProvider",
@@ -7509,11 +7513,11 @@
       "fixtures_with_result": 2377,
       "returned_outputs": 1688,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 609,
+        "UNATTRIBUTED_VALIDATED": 633,
         "SESSION_ERROR": 660,
-        "FALLBACK_VALIDATED": 778,
-        "OUTPUT_MISMATCH": 31,
-        "UNVERIFIED": 213,
+        "FALLBACK_VALIDATED": 800,
+        "OUTPUT_MISMATCH": 32,
+        "UNVERIFIED": 166,
         "EXECUTION_ERROR": 29,
         "MIXED_VALIDATED": 57
       },
@@ -8523,7 +8527,8 @@
           "direct_validated_operators": []
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "CPUExecutionProvider",
@@ -8538,12 +8543,12 @@
       "fixtures_with_result": 2517,
       "returned_outputs": 1654,
       "outcomes": {
-        "DIRECT_VALIDATED": 1346,
+        "DIRECT_VALIDATED": 1382,
         "SESSION_ERROR": 831,
-        "OUTPUT_MISMATCH": 18,
-        "UNATTRIBUTED_VALIDATED": 123,
-        "EXECUTION_ERROR": 32,
-        "UNVERIFIED": 167
+        "UNVERIFIED": 125,
+        "OUTPUT_MISMATCH": 19,
+        "UNATTRIBUTED_VALIDATED": 128,
+        "EXECUTION_ERROR": 32
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -11115,7 +11120,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "CUDAExecutionProvider",
@@ -11130,12 +11136,12 @@
       "fixtures_with_result": 2517,
       "returned_outputs": 1853,
       "outcomes": {
-        "DIRECT_VALIDATED": 941,
-        "FALLBACK_VALIDATED": 442,
+        "DIRECT_VALIDATED": 976,
+        "FALLBACK_VALIDATED": 463,
         "SESSION_ERROR": 594,
+        "UNVERIFIED": 245,
         "EXECUTION_ERROR": 59,
-        "UNVERIFIED": 303,
-        "OUTPUT_MISMATCH": 23,
+        "OUTPUT_MISMATCH": 25,
         "UNATTRIBUTED_VALIDATED": 118,
         "PROCESS_TERMINATED": 11,
         "MIXED_VALIDATED": 26
@@ -13253,7 +13259,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 19
+      "rechecked_outcomes": 19,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "TensorrtExecutionProvider",
@@ -13268,12 +13275,12 @@
       "fixtures_with_result": 2517,
       "returned_outputs": 1698,
       "outcomes": {
-        "DIRECT_VALIDATED": 534,
+        "DIRECT_VALIDATED": 556,
         "SESSION_ERROR": 720,
-        "FALLBACK_VALIDATED": 751,
-        "UNVERIFIED": 292,
+        "FALLBACK_VALIDATED": 782,
+        "UNVERIFIED": 237,
         "EXECUTION_ERROR": 83,
-        "OUTPUT_MISMATCH": 32,
+        "OUTPUT_MISMATCH": 34,
         "UNATTRIBUTED_VALIDATED": 44,
         "FIXTURE_TIMEOUT": 4,
         "PROCESS_TERMINATED": 9,
@@ -14896,7 +14903,8 @@
         }
       },
       "rechecked_outcomes": 22,
-      "partition_replayed_cases": 667
+      "partition_replayed_cases": 667,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "DmlExecutionProvider",
@@ -14911,16 +14919,16 @@
       "fixtures_with_result": 2517,
       "returned_outputs": 1709,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 621,
+        "UNATTRIBUTED_VALIDATED": 631,
         "SESSION_ERROR": 741,
-        "FALLBACK_VALIDATED": 512,
-        "OUTPUT_MISMATCH": 33,
+        "FALLBACK_VALIDATED": 540,
+        "UNVERIFIED": 121,
+        "OUTPUT_MISMATCH": 36,
         "DIRECT_VALIDATED": 302,
         "EXECUTION_ERROR": 37,
-        "UNVERIFIED": 162,
         "MIXED_VALIDATED": 79,
-        "SKIPPED_KNOWN_CRASH": 4,
-        "PROCESS_TERMINATED": 26
+        "PROCESS_TERMINATED": 26,
+        "SKIPPED_KNOWN_CRASH": 4
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -16400,7 +16408,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 201
+      "rechecked_outcomes": 201,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "OpenVINOExecutionProvider",
@@ -16415,12 +16424,12 @@
       "fixtures_with_result": 2517,
       "returned_outputs": 1683,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 639,
+        "UNATTRIBUTED_VALIDATED": 663,
         "SESSION_ERROR": 807,
-        "FALLBACK_VALIDATED": 789,
-        "OUTPUT_MISMATCH": 33,
+        "FALLBACK_VALIDATED": 811,
+        "OUTPUT_MISMATCH": 34,
+        "UNVERIFIED": 118,
         "EXECUTION_ERROR": 27,
-        "UNVERIFIED": 165,
         "MIXED_VALIDATED": 57
       },
       "dtype_stats": {
@@ -17521,7 +17530,8 @@
           "direct_validated_operators": []
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "DmlExecutionProvider",
@@ -17536,17 +17546,17 @@
       "fixtures_with_result": 2668,
       "returned_outputs": 1736,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 540,
+        "UNATTRIBUTED_VALIDATED": 550,
         "SESSION_ERROR": 863,
-        "FALLBACK_VALIDATED": 760,
-        "OUTPUT_MISMATCH": 35,
-        "DIRECT_VALIDATED": 227,
+        "FALLBACK_VALIDATED": 788,
+        "UNVERIFIED": 132,
+        "OUTPUT_MISMATCH": 38,
         "EXECUTION_ERROR": 38,
-        "UNVERIFIED": 173,
-        "MIXED_VALIDATED": 1,
-        "SKIPPED_KNOWN_CRASH": 4,
+        "PYTHON_BINDING_UNAVAILABLE": 1,
+        "DIRECT_VALIDATED": 227,
         "PROCESS_TERMINATED": 26,
-        "PYTHON_BINDING_UNAVAILABLE": 1
+        "MIXED_VALIDATED": 1,
+        "SKIPPED_KNOWN_CRASH": 4
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -19100,7 +19110,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 39
+      "rechecked_outcomes": 39,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "OpenVINOExecutionProvider",
@@ -19115,14 +19126,14 @@
       "fixtures_with_result": 2668,
       "returned_outputs": 1714,
       "outcomes": {
-        "UNATTRIBUTED_VALIDATED": 640,
+        "UNATTRIBUTED_VALIDATED": 664,
         "SESSION_ERROR": 925,
-        "FALLBACK_VALIDATED": 815,
-        "OUTPUT_MISMATCH": 38,
+        "FALLBACK_VALIDATED": 837,
+        "OUTPUT_MISMATCH": 39,
+        "UNVERIFIED": 117,
         "EXECUTION_ERROR": 28,
-        "UNVERIFIED": 164,
-        "MIXED_VALIDATED": 57,
-        "PYTHON_BINDING_UNAVAILABLE": 1
+        "PYTHON_BINDING_UNAVAILABLE": 1,
+        "MIXED_VALIDATED": 57
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -20374,7 +20385,8 @@
           "direct_validated_operators": []
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "CPUExecutionProvider",
@@ -20389,13 +20401,13 @@
       "fixtures_with_result": 2880,
       "returned_outputs": 1624,
       "outcomes": {
-        "DIRECT_VALIDATED": 1260,
+        "DIRECT_VALIDATED": 1296,
         "SESSION_ERROR": 1224,
-        "UNATTRIBUTED_VALIDATED": 171,
-        "OUTPUT_MISMATCH": 21,
+        "UNVERIFIED": 130,
+        "UNATTRIBUTED_VALIDATED": 176,
         "EXECUTION_ERROR": 30,
-        "UNVERIFIED": 172,
-        "PYTHON_BINDING_UNAVAILABLE": 2
+        "PYTHON_BINDING_UNAVAILABLE": 2,
+        "OUTPUT_MISMATCH": 22
       },
       "dtype_stats": {
         "optional(seq(tensor(bfloat16)))": {
@@ -23209,7 +23221,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 8
+      "rechecked_outcomes": 8,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "CUDAExecutionProvider",
@@ -23224,15 +23237,15 @@
       "fixtures_with_result": 2880,
       "returned_outputs": 1820,
       "outcomes": {
-        "DIRECT_VALIDATED": 955,
-        "FALLBACK_VALIDATED": 349,
+        "DIRECT_VALIDATED": 990,
+        "FALLBACK_VALIDATED": 370,
         "SESSION_ERROR": 978,
+        "UNVERIFIED": 248,
         "UNATTRIBUTED_VALIDATED": 158,
         "PROCESS_TERMINATED": 22,
         "EXECUTION_ERROR": 58,
-        "UNVERIFIED": 306,
-        "OUTPUT_MISMATCH": 26,
         "PYTHON_BINDING_UNAVAILABLE": 2,
+        "OUTPUT_MISMATCH": 28,
         "MIXED_VALIDATED": 26
       },
       "dtype_stats": {
@@ -25725,7 +25738,8 @@
           ]
         }
       },
-      "rechecked_outcomes": 30
+      "rechecked_outcomes": 30,
+      "microsoft_reference_replayed_cases": 61
     },
     {
       "provider": "TensorrtExecutionProvider",
@@ -25740,12 +25754,12 @@
       "fixtures_with_result": 2880,
       "returned_outputs": 1637,
       "outcomes": {
-        "DIRECT_VALIDATED": 508,
+        "DIRECT_VALIDATED": 530,
         "SESSION_ERROR": 1138,
-        "FALLBACK_VALIDATED": 693,
-        "UNVERIFIED": 292,
+        "FALLBACK_VALIDATED": 724,
+        "UNVERIFIED": 237,
         "UNATTRIBUTED_VALIDATED": 62,
-        "OUTPUT_MISMATCH": 37,
+        "OUTPUT_MISMATCH": 39,
         "EXECUTION_ERROR": 86,
         "PYTHON_BINDING_UNAVAILABLE": 2,
         "FIXTURE_TIMEOUT": 4,
@@ -27716,7 +27730,8 @@
         }
       },
       "rechecked_outcomes": 22,
-      "partition_replayed_cases": 653
+      "partition_replayed_cases": 653,
+      "microsoft_reference_replayed_cases": 61
     }
   ],
   "targeted_rechecks": {
@@ -27748,5 +27763,10 @@
     "date": "2026-12-10",
     "cases": 1982,
     "with_matching_partitions": 1774
+  },
+  "microsoft_reference_replay": {
+    "date": "2026-12-10",
+    "cases": 915,
+    "validated": 702
   }
 }

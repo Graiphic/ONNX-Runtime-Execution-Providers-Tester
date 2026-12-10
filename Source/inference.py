@@ -13,6 +13,8 @@ import onnx
 from google.protobuf.message import DecodeError
 from onnx.reference import ReferenceEvaluator
 
+from microsoft_reference import microsoft_reference
+
 
 COPY_NODES = {"MemcpyFromHost", "MemcpyToHost"}
 TENSORRT = "TensorrtExecutionProvider"
@@ -165,19 +167,25 @@ def compare_outputs(actual, expected):
 def validate_outputs(model, feed, actual):
     if actual is None or feed is None:
         return {"result": "UNVERIFIED", "detail": "No comparable outputs or feeds from the fixture"}
-    nodes = walk_nodes(model.graph.node)
-    if any(n.domain not in {"", "ai.onnx", "ai.onnx.ml"} or n.op_type in STOCHASTIC_OPS for n in nodes):
-        return {"result": "UNVERIFIED", "detail": "Custom or stochastic operator has no configured oracle"}
-    try:
-        output_names = [output.name for output in model.graph.output]
-        expected = ReferenceEvaluator(model).run(output_names, feed)
-    except Exception as error:
-        return {"result": "UNVERIFIED", "detail": f"ONNX ReferenceEvaluator: {error}"}
+    nodes = list(walk_nodes(model.graph.node))
+    if any(node.domain == "com.microsoft" for node in nodes):
+        expected, oracle = microsoft_reference(model, feed)
+        if expected is None:
+            return {"result": "UNVERIFIED", "detail": oracle}
+    else:
+        if any(n.domain not in {"", "ai.onnx", "ai.onnx.ml"} or n.op_type in STOCHASTIC_OPS for n in nodes):
+            return {"result": "UNVERIFIED", "detail": "Custom or stochastic operator has no configured oracle"}
+        oracle = "ONNX ReferenceEvaluator"
+        try:
+            output_names = [output.name for output in model.graph.output]
+            expected = ReferenceEvaluator(model).run(output_names, feed)
+        except Exception as error:
+            return {"result": "UNVERIFIED", "detail": f"ONNX ReferenceEvaluator: {error}"}
     try:
         compare_outputs(actual, expected)
     except (AssertionError, TypeError, ValueError) as error:
-        return {"result": "MISMATCH", "detail": str(error)}
-    return {"result": "PASS", "oracle": "ONNX ReferenceEvaluator"}
+        return {"result": "MISMATCH", "oracle": oracle, "detail": str(error)}
+    return {"result": "PASS", "oracle": oracle}
 
 
 def check_model_opset(opset, ort):

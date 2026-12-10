@@ -4,12 +4,10 @@ import argparse
 import base64
 from contextlib import chdir
 import json
-import math
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-import numpy as np
 import onnx
 import onnxruntime as ort
 
@@ -23,49 +21,12 @@ CONTROL_IDS = ('Add:test_add_0', *(f'com.microsoft.{name}:repository_com.microso
 def reference(case, model, feeds, decode_value):
     if case['expected'] is not None:
         return [decode_value(value) for value in case['expected']], case['oracle']
-    node, = model.graph.node
-    assert node.domain == 'com.microsoft'
-    attributes = {attr.name: onnx.helper.get_attribute_value(attr) for attr in node.attribute}
-    if node.op_type == 'GatherND':
-        assert not attributes
-        data, indices = [feeds[name] for name in node.input]
-        expected = data[tuple(np.moveaxis(indices, -1, 0))]
-    elif node.op_type == 'Gelu':
-        assert not attributes
-        x = feeds[node.input[0]]
-        erf = np.vectorize(math.erf, otypes=[np.float64])
-        expected = (0.5 * x * (1 + erf(x / math.sqrt(2)))).astype(x.dtype)
-    elif node.op_type == 'GridSample':
-        assert attributes == {'align_corners': 1, 'mode': b'bilinear', 'padding_mode': b'zeros'}
-        x, grid = [feeds[name] for name in node.input]
-        n, channels, height, width = x.shape
-        assert grid.shape[0] == n and grid.shape[-1] == 2
-        expected = np.empty((n, channels, *grid.shape[1:3]), dtype=x.dtype)
-        for batch, row, column in np.ndindex(grid.shape[:3]):
-            gx, gy = map(float, grid[batch, row, column])
-            ix, iy = (gx + 1) * (width - 1) / 2, (gy + 1) * (height - 1) / 2
-            left, top = math.floor(ix), math.floor(iy)
-            assert 0 <= left < width - 1 and 0 <= top < height - 1
-            wx, wy = ix - left, iy - top
-            src = x[batch].astype(np.float64, copy=False)
-            upper = (1 - wx) * src[:, top, left] + wx * src[:, top, left + 1]
-            lower = (1 - wx) * src[:, top + 1, left] + wx * src[:, top + 1, left + 1]
-            expected[batch, :, row, column] = (1 - wy) * upper + wy * lower
-    elif node.op_type == 'Pad':
-        assert attributes == {'mode': b'constant'} and len(node.input) == 2
-        data, pads = [feeds[name] for name in node.input]
-        before, after = np.split(pads, 2)
-        expected = np.pad(data, tuple(zip(before, after, strict=True)), mode='constant')
-    elif node.op_type == 'Range':
-        assert not attributes
-        start, limit, step = [feeds[name] for name in node.input]
-        expected = np.arange(start.item(), limit.item(), step.item(), dtype=start.dtype)
-    elif node.op_type == 'Trilu':
-        assert attributes == {'upper': 1} and len(node.input) == 1
-        expected = np.triu(feeds[node.input[0]])
-    else:
+    from microsoft_reference import microsoft_reference
+
+    expected, oracle = microsoft_reference(model, feeds)
+    if expected is None:
         raise ValueError(f'No independent reference defined for {case["operator"]}')
-    return [expected], 'independent NumPy reference for this fixture'
+    return expected, oracle
 
 
 def run_case(case, op_version):

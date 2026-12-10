@@ -64,13 +64,15 @@
 
 <h3>Microsoft Custom Operators</h3>
 
+<p>The table includes the <a href="../audit/MICROSOFT_VALIDATION.md">Microsoft numerical reference replay</a>. Both operator tables use the same verdicts and listed-case denominator.</p>
+
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
     <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>42 (39.3%)</td><td>13 (12.1%)</td><td>44 (41.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>62 (57.9%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>62 (57.9%)</td><td>0 (0.0%)</td><td>36 (33.6%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./Intel%20-%20OpenVINO%E2%84%A2/" target="_blank">Intel - OpenVINO™</a></td><td>1.24.1</td><td>107</td><td>55 (51.4%)</td><td>0 (0.0%)</td><td>5 (4.7%)</td><td>0 (0.0%)</td><td>37 (34.6%)</td><td>13 (12.1%)</td><td>44 (41.1%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./Windows%20-%20DirectML/" target="_blank">Windows - DirectML</a></td><td>1.24.4</td><td>107</td><td>62 (57.9%)</td><td>0 (0.0%)</td><td>6 (5.6%)</td><td>0 (0.0%)</td><td>51 (47.7%)</td><td>4 (3.7%)</td><td>37 (34.6%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

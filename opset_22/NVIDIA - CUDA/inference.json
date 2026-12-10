@@ -6024,8 +6024,6 @@
     },
     {
       "operator": "com.microsoft.BiasGelu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6047,12 +6045,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "6f05ec539c7cc337f8d1b18a05658ef00d68dc94a52b2fa74e42a0682328230f",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.BiasGelu"
     },
     {
       "operator": "com.microsoft.BiasSoftmax",
@@ -6845,8 +6854,6 @@
     },
     {
       "operator": "com.microsoft.FastGelu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6868,12 +6875,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "07fe003de9f86c9847d9d52835723f142474ca2b48ee2f664af9daaa3a4e0571",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.FastGelu"
     },
     {
       "operator": "com.microsoft.FusedConv",
@@ -6960,8 +6978,6 @@
     },
     {
       "operator": "com.microsoft.FusedMatMul",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -6984,12 +7000,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "b8346e412db503228d5be3ef88039df54f8c2f71c11aa3e789da66c33f7fe57a",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.FusedMatMul"
     },
     {
       "operator": "com.microsoft.FusedMatMulActivation",
@@ -7069,8 +7096,6 @@
     },
     {
       "operator": "com.microsoft.GatherND",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7093,17 +7118,26 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "9f5eb130e447907c83ae0277bf01ed8974904f80050b97a78d2e26c8396a1bc7",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.GatherND"
     },
     {
       "operator": "com.microsoft.Gelu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7119,12 +7153,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "36c2e9c22ed3de033d65674ef41c886601d2cdb56d7e6041709124d187051339",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.Gelu"
     },
     {
       "operator": "com.microsoft.GemmFastGelu",
@@ -7249,8 +7294,6 @@
     },
     {
       "operator": "com.microsoft.GridSample",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7277,12 +7320,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a6e5bf4a017c0e659425fa741de3691cc51122944189709e4f1683cf159737c1",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.GridSample"
     },
     {
       "operator": "com.microsoft.GroupNorm",
@@ -7376,8 +7430,6 @@
     },
     {
       "operator": "com.microsoft.Inverse",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -7394,12 +7446,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "364853723997791fd39e24fb55986d7b5baf007573b72687e062e38d37c13f4e",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.Inverse"
     },
     {
       "operator": "com.microsoft.Irfft",
@@ -8018,8 +8081,6 @@
     },
     {
       "operator": "com.microsoft.Pad",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8041,12 +8102,23 @@
           ]
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "f8d5af16d27b4f2facb7871049078cab9d6800fff875e8092ef3c855b2d75520",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.Pad"
     },
     {
       "operator": "com.microsoft.QAttention",
@@ -8911,8 +8983,6 @@
     },
     {
       "operator": "com.microsoft.QuickGelu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8928,17 +8998,26 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a3979d194b7b85eaf2714c4c0c5b79ac87e947f814c8d460eba6b0338a50d2b1",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.QuickGelu"
     },
     {
       "operator": "com.microsoft.Range",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -8959,12 +9038,23 @@
           "shape": []
         }
       },
+      "status": "FALLBACK",
+      "executed": true,
+      "model_sha256": "f14272c6b3ebed5a0ed1aa238cfcbe1d5da415ecd676fa603da8a116fc6f91d7",
       "placement": "FALLBACK",
       "providers": [
         "CPUExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "FALLBACK"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.Range"
     },
     {
       "operator": "com.microsoft.ReduceSumInteger",
@@ -9448,8 +9538,6 @@
     },
     {
       "operator": "com.microsoft.Trilu",
-      "status": "UNVERIFIED",
-      "executed": true,
       "ir_version": 10,
       "opset_imports": {
         "com.microsoft": 1,
@@ -9466,12 +9554,23 @@
           ]
         }
       },
+      "status": "SUCCESS",
+      "executed": true,
+      "model_sha256": "a21cfbba42791807e4d27014667e1e22e86e05e1263bdecec4008c6b4e0371b4",
       "placement": "DIRECT",
       "providers": [
         "CUDAExecutionProvider"
       ],
-      "validation": "UNVERIFIED",
-      "observed_kernel_event_count": 1
+      "matched_targets": [
+        "__coverage_target_0"
+      ],
+      "validation": "PASS",
+      "observed_kernel_event_count": 1,
+      "before_microsoft_reference_replay": {
+        "status": "UNVERIFIED",
+        "placement": "DIRECT"
+      },
+      "oracle": "Independent NumPy reference for com.microsoft.Trilu"
     },
     {
       "operator": "com.microsoft.UnfoldTensor",
@@ -9545,21 +9644,26 @@
   "microsoft_contrib": {
     "listed": 107,
     "completed_execution": 79,
-    "direct_validated": 0,
-    "fallback_validated": 0,
+    "direct_validated": 8,
+    "fallback_validated": 3,
     "mixed_validated": 0,
     "unknown_attribution": 0,
     "unknown_with_validated_output_and_ep_only_profile": 0,
-    "direct_unverified": 47,
+    "direct_unverified": 39,
     "validation": {
-      "UNVERIFIED": 79,
-      "NOT_REACHED": 28
+      "UNVERIFIED": 68,
+      "NOT_REACHED": 28,
+      "PASS": 11
     },
     "fixtures_with_invalid_input_count": [],
     "outcomes": {
-      "UNVERIFIED": 79,
+      "UNVERIFIED": 68,
       "FAIL": 20,
-      "NOT TESTED": 8
+      "SUCCESS": 8,
+      "NOT TESTED": 8,
+      "SUCCESS WITH FALLBACK": 3
     }
-  }
+  },
+  "microsoft_reference_replay_date": "2026-12-10",
+  "microsoft_reference_replayed_cases": 11
 }

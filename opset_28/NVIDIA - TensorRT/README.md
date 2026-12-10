@@ -262,6 +262,8 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 
 ## Microsoft Custom Nodes
 
+**6 of 107 listed Microsoft operators earned `SUCCESS`** in this report. The comparison uses independent numerical references where supported. [Reference replay](../../audit/MICROSOFT_VALIDATION.md).
+
 [Microsoft typed results](TYPED_RESULTS.md#microsoft-custom-nodes) · [Independent output controls](../../audit/REFERENCE_CONTROLS.md)
 
 | ONNX Node | Inference |
@@ -270,7 +272,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.BeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BeamSearch) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.BiasAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasAdd) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.BiasDropout`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasDropout) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.BiasGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasGelu) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.BiasGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasGelu) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.BiasSoftmax`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasSoftmax) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.BiasSplitGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BiasSplitGelu) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.BifurcationDetector`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.BifurcationDetector) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
@@ -292,23 +294,23 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.DynamicTimeWarping`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.DynamicTimeWarping) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.EmbedLayerNormalization`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.EmbedLayerNormalization) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.ExpandDims`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ExpandDims) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.FastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FastGelu) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.FastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FastGelu) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FusedConv`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedConv) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.FusedGemm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedGemm) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.FusedMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMul) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.FusedMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMul) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.FusedMatMulActivation`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.FusedMatMulActivation) | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) |
 | [`com.microsoft.GatedRelativePositionBias`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatedRelativePositionBias) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.GatherBlockQuantized`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherBlockQuantized) | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) |
-| [`com.microsoft.GatherND`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherND) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.Gelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Gelu) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.GatherND`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GatherND) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
+| [`com.microsoft.Gelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Gelu) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`com.microsoft.GemmFastGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmFastGelu) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.GemmFloat8`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmFloat8) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.GemmaRotaryEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GemmaRotaryEmbedding) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.GreedySearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GreedySearch) | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) |
-| [`com.microsoft.GridSample`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GridSample) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.GridSample`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GridSample) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`com.microsoft.GroupNorm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GroupNorm) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.GroupQueryAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.GroupQueryAttention) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
-| [`com.microsoft.Inverse`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Inverse) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.Inverse`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Inverse) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
 | [`com.microsoft.Irfft`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Irfft) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.LongformerAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.LongformerAttention) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.MatMulBnb4`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.MatMulBnb4) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
@@ -327,7 +329,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.NhwcMaxPool`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.NhwcMaxPool) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.PackedAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.PackedAttention) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.PackedMultiHeadAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.PackedMultiHeadAttention) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
-| [`com.microsoft.Pad`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Pad) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.Pad`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Pad) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`com.microsoft.QAttention`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QAttention) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.QGemm`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QGemm) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.QLinearAdd`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QLinearAdd) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
@@ -350,8 +352,8 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.QuantizeBFP`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuantizeBFP) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.QuantizeLinear`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuantizeLinear) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.QuantizeWithOrder`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuantizeWithOrder) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.QuickGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuickGelu) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.Range`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Range) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.QuickGelu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.QuickGelu) | ![FALLBACK](https://img.shields.io/badge/FALLBACK-FFAA00?style=flat&logoColor=white) |
+| [`com.microsoft.Range`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Range) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`com.microsoft.ReduceSumInteger`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.ReduceSumInteger) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.RelativePositionBias`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RelativePositionBias) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.RemovePadding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.RemovePadding) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
@@ -369,7 +371,7 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 | [`com.microsoft.Tokenizer`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Tokenizer) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.TorchEmbedding`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.TorchEmbedding) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.TransposeMatMul`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.TransposeMatMul) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
-| [`com.microsoft.Trilu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Trilu) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
+| [`com.microsoft.Trilu`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Trilu) | ![SUCCESS](https://img.shields.io/badge/SUCCESS-00AA44?style=flat&logoColor=white) |
 | [`com.microsoft.UnfoldTensor`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.UnfoldTensor) | ![UNVERIFIED](https://img.shields.io/badge/UNVERIFIED-7788AA?style=flat&logoColor=white) |
 | [`com.microsoft.Unique`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.Unique) | ![FAIL](https://img.shields.io/badge/FAIL-FF0000?style=flat&logoColor=white) |
 | [`com.microsoft.WhisperBeamSearch`](https://github.com/microsoft/onnxruntime/blob/main/docs/ContribOperators.md#com.microsoft.WhisperBeamSearch) | ![NOT TESTED](https://img.shields.io/badge/NOT%20TESTED-7777CC?style=flat&logoColor=white) |
@@ -377,10 +379,10 @@ pip install "onnxruntime-gpu==1.32.0" "onnx[reference]==1.23.2"
 ### Inference Summary
 - **Cases listed:** 107
 - **Cases with completed execution:** 78
-- **Executable directly (SUCCESS):** 0 (0.0%)
-- **Executable via FALLBACK:** 0 (0.0%)
+- **Executable directly (SUCCESS):** 6 (5.6%)
+- **Executable via FALLBACK:** 5 (4.7%)
 - **MIXED:** 0 (0.0%)
-- **UNVERIFIED:** 78 (72.9%)
+- **UNVERIFIED:** 67 (62.6%)
 - **UNKNOWN (target attribution unproven):** 0 (0.0%)
 - **NOT TESTED:** 8 (7.5%)
 - **SKIPPED:** 1 (0.9%)

@@ -66,14 +66,16 @@
 
 <h3>Microsoft Custom Operators</h3>
 
+<p>The table includes the <a href="../audit/MICROSOFT_VALIDATION.md">Microsoft numerical reference replay</a>. Both operator tables use the same verdicts and listed-case denominator.</p>
+
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
     <tr><th>Execution Provider</th><th>ORT</th><th>Listed</th><th>Returned outputs</th><th>SUCCESS</th><th>FALLBACK</th><th>MIXED</th><th>UNVERIFIED</th><th>UNKNOWN</th><th>FAIL</th><th>NOT TESTED</th><th>SKIPPED</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>58 (54.2%)</td><td>0 (0.0%)</td><td>41 (38.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>79 (73.8%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
-    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>78 (72.9%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
+    <tr><td><a href="./CPU/" target="_blank">CPU</a></td><td>1.32.0</td><td>107</td><td>58 (54.2%)</td><td>11 (10.3%)</td><td>0 (0.0%)</td><td>0 (0.0%)</td><td>47 (43.9%)</td><td>0 (0.0%)</td><td>41 (38.3%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20CUDA/" target="_blank">NVIDIA - CUDA</a></td><td>1.32.0</td><td>107</td><td>79 (73.8%)</td><td>8 (7.5%)</td><td>3 (2.8%)</td><td>0 (0.0%)</td><td>68 (63.6%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>0 (0.0%)</td></tr>
+    <tr><td><a href="./NVIDIA%20-%20TensorRT/" target="_blank">NVIDIA - TensorRT</a></td><td>1.32.0</td><td>107</td><td>78 (72.9%)</td><td>6 (5.6%)</td><td>5 (4.7%)</td><td>0 (0.0%)</td><td>67 (62.6%)</td><td>0 (0.0%)</td><td>20 (18.7%)</td><td>8 (7.5%)</td><td>1 (0.9%)</td></tr>
   </tbody>
 </table>
 

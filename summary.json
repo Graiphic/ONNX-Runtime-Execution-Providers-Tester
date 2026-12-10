@@ -308,23 +308,26 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 58,
-        "direct_validated": 0,
+        "direct_validated": 11,
         "fallback_validated": 0,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 58,
+        "direct_unverified": 47,
         "validation": {
-          "UNVERIFIED": 58,
-          "NOT_REACHED": 49
+          "UNVERIFIED": 47,
+          "NOT_REACHED": 49,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 58,
+          "UNVERIFIED": 47,
           "FAIL": 41,
+          "SUCCESS": 11,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "cpu",
@@ -361,23 +364,26 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 58,
-        "direct_validated": 0,
+        "direct_validated": 11,
         "fallback_validated": 0,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 58,
+        "direct_unverified": 47,
         "validation": {
-          "UNVERIFIED": 58,
-          "NOT_REACHED": 49
+          "UNVERIFIED": 47,
+          "NOT_REACHED": 49,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 58,
+          "UNVERIFIED": 47,
           "FAIL": 41,
+          "SUCCESS": 11,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "cpu",
@@ -414,23 +420,26 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 58,
-        "direct_validated": 0,
+        "direct_validated": 11,
         "fallback_validated": 0,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 58,
+        "direct_unverified": 47,
         "validation": {
-          "UNVERIFIED": 58,
-          "NOT_REACHED": 49
+          "UNVERIFIED": 47,
+          "NOT_REACHED": 49,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 58,
+          "UNVERIFIED": 47,
           "FAIL": 41,
+          "SUCCESS": 11,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "cuda",
@@ -481,23 +490,27 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 79,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 8,
+        "fallback_validated": 3,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 47,
+        "direct_unverified": 39,
         "validation": {
-          "UNVERIFIED": 79,
-          "NOT_REACHED": 28
+          "UNVERIFIED": 68,
+          "NOT_REACHED": 28,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 79,
+          "UNVERIFIED": 68,
           "FAIL": 20,
-          "NOT TESTED": 8
+          "SUCCESS": 8,
+          "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 3
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "cuda",
@@ -535,23 +548,27 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 79,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 8,
+        "fallback_validated": 3,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 47,
+        "direct_unverified": 39,
         "validation": {
-          "UNVERIFIED": 79,
-          "NOT_REACHED": 28
+          "UNVERIFIED": 68,
+          "NOT_REACHED": 28,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 79,
+          "UNVERIFIED": 68,
           "FAIL": 20,
-          "NOT TESTED": 8
+          "SUCCESS": 8,
+          "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 3
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "cuda",
@@ -589,23 +606,27 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 79,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 8,
+        "fallback_validated": 3,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 47,
+        "direct_unverified": 39,
         "validation": {
-          "UNVERIFIED": 79,
-          "NOT_REACHED": 28
+          "UNVERIFIED": 68,
+          "NOT_REACHED": 28,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 79,
+          "UNVERIFIED": 68,
           "FAIL": 20,
-          "NOT TESTED": 8
+          "SUCCESS": 8,
+          "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 3
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "trt",
@@ -657,25 +678,29 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 78,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 6,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 6,
+        "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 78,
-          "NOT_REACHED": 29
+          "UNVERIFIED": 67,
+          "NOT_REACHED": 29,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 78,
+          "UNVERIFIED": 67,
           "FAIL": 20,
+          "SUCCESS WITH FALLBACK": 5,
           "SKIPPED": 1,
-          "NOT TESTED": 8
+          "NOT TESTED": 8,
+          "SUCCESS": 6
         }
       },
-      "tensorrt_partition_replayed_cases": 139
+      "tensorrt_partition_replayed_cases": 139,
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "trt",
@@ -713,25 +738,29 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 78,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 6,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 6,
+        "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 78,
-          "NOT_REACHED": 29
+          "UNVERIFIED": 67,
+          "NOT_REACHED": 29,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 78,
+          "UNVERIFIED": 67,
           "FAIL": 20,
+          "SUCCESS WITH FALLBACK": 5,
           "SKIPPED": 1,
-          "NOT TESTED": 8
+          "NOT TESTED": 8,
+          "SUCCESS": 6
         }
       },
-      "tensorrt_partition_replayed_cases": 139
+      "tensorrt_partition_replayed_cases": 139,
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "trt",
@@ -769,25 +798,29 @@
       "microsoft_contrib": {
         "listed": 107,
         "completed_execution": 78,
-        "direct_validated": 0,
-        "fallback_validated": 0,
+        "direct_validated": 6,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 0,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 6,
+        "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 78,
-          "NOT_REACHED": 29
+          "UNVERIFIED": 67,
+          "NOT_REACHED": 29,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 78,
+          "UNVERIFIED": 67,
           "FAIL": 20,
+          "SUCCESS WITH FALLBACK": 5,
           "SKIPPED": 1,
-          "NOT TESTED": 8
+          "NOT TESTED": 8,
+          "SUCCESS": 6
         }
       },
-      "tensorrt_partition_replayed_cases": 138
+      "tensorrt_partition_replayed_cases": 138,
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "dml",
@@ -847,23 +880,28 @@
         "listed": 107,
         "completed_execution": 61,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 6,
         "mixed_validated": 0,
-        "unknown_attribution": 0,
+        "unknown_attribution": 4,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 27,
+        "direct_unverified": 22,
         "validation": {
-          "UNVERIFIED": 61,
-          "NOT_REACHED": 46
+          "UNVERIFIED": 50,
+          "NOT_REACHED": 46,
+          "PASS": 10,
+          "MISMATCH": 1
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 61,
-          "FAIL": 37,
+          "UNVERIFIED": 50,
+          "FAIL": 38,
+          "UNKNOWN": 4,
           "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 6,
           "SKIPPED": 1
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "dml",
@@ -903,23 +941,28 @@
         "listed": 107,
         "completed_execution": 61,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 6,
         "mixed_validated": 0,
-        "unknown_attribution": 0,
+        "unknown_attribution": 4,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 27,
+        "direct_unverified": 22,
         "validation": {
-          "UNVERIFIED": 61,
-          "NOT_REACHED": 46
+          "UNVERIFIED": 50,
+          "NOT_REACHED": 46,
+          "PASS": 10,
+          "MISMATCH": 1
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 61,
-          "FAIL": 37,
+          "UNVERIFIED": 50,
+          "FAIL": 38,
+          "UNKNOWN": 4,
           "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 6,
           "SKIPPED": 1
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "dml",
@@ -963,23 +1006,28 @@
         "listed": 107,
         "completed_execution": 62,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 6,
         "mixed_validated": 0,
-        "unknown_attribution": 0,
+        "unknown_attribution": 4,
         "unknown_with_validated_output_and_ep_only_profile": 0,
-        "direct_unverified": 27,
+        "direct_unverified": 22,
         "validation": {
-          "UNVERIFIED": 62,
-          "NOT_REACHED": 45
+          "UNVERIFIED": 51,
+          "NOT_REACHED": 45,
+          "PASS": 10,
+          "MISMATCH": 1
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
-          "UNVERIFIED": 62,
-          "FAIL": 36,
+          "UNVERIFIED": 51,
+          "FAIL": 37,
+          "UNKNOWN": 4,
           "NOT TESTED": 8,
+          "SUCCESS WITH FALLBACK": 6,
           "SKIPPED": 1
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "ov",
@@ -1038,23 +1086,26 @@
         "listed": 107,
         "completed_execution": 55,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 13,
         "unknown_with_validated_output_and_ep_only_profile": 0,
         "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 55,
-          "NOT_REACHED": 52
+          "UNVERIFIED": 44,
+          "NOT_REACHED": 52,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
           "UNKNOWN": 13,
           "FAIL": 44,
-          "UNVERIFIED": 42,
+          "UNVERIFIED": 37,
+          "SUCCESS WITH FALLBACK": 5,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "ov",
@@ -1093,23 +1144,26 @@
         "listed": 107,
         "completed_execution": 55,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 13,
         "unknown_with_validated_output_and_ep_only_profile": 0,
         "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 55,
-          "NOT_REACHED": 52
+          "UNVERIFIED": 44,
+          "NOT_REACHED": 52,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
           "UNKNOWN": 13,
           "FAIL": 44,
-          "UNVERIFIED": 42,
+          "UNVERIFIED": 37,
+          "SUCCESS WITH FALLBACK": 5,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     },
     {
       "environment": "ov",
@@ -1152,23 +1206,26 @@
         "listed": 107,
         "completed_execution": 55,
         "direct_validated": 0,
-        "fallback_validated": 0,
+        "fallback_validated": 5,
         "mixed_validated": 0,
         "unknown_attribution": 13,
         "unknown_with_validated_output_and_ep_only_profile": 0,
         "direct_unverified": 0,
         "validation": {
-          "UNVERIFIED": 55,
-          "NOT_REACHED": 52
+          "UNVERIFIED": 44,
+          "NOT_REACHED": 52,
+          "PASS": 11
         },
         "fixtures_with_invalid_input_count": [],
         "outcomes": {
           "UNKNOWN": 13,
           "FAIL": 44,
-          "UNVERIFIED": 42,
+          "UNVERIFIED": 37,
+          "SUCCESS WITH FALLBACK": 5,
           "NOT TESTED": 8
         }
-      }
+      },
+      "microsoft_reference_replayed_cases": 11
     }
   ],
   "onnx_backend_controls": {

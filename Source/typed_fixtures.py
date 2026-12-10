@@ -18,6 +18,7 @@ from onnx.reference import ReferenceEvaluator
 from onnxruntime.capi import _pybind_state
 
 from inference import STOCHASTIC_OPS, walk_nodes
+from microsoft_reference import microsoft_reference
 import utils
 
 
@@ -213,6 +214,8 @@ def repository_fixture(name, opset, schema):
 
 
 def reference(model, inputs):
+    if any(node.domain == "com.microsoft" for node in model.graph.node):
+        return microsoft_reference(model, inputs)
     if any(n.domain or n.op_type in STOCHASTIC_OPS for n in walk_nodes(model.graph.node)):
         return None, "no independent reference for this custom or stochastic fixture"
     with warnings.catch_warnings():

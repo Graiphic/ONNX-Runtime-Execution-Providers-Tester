@@ -18,6 +18,7 @@ from onnx import TensorProto, numpy_helper
 import onnxruntime as ort
 
 from inference import ATOL, RTOL, capture_tensorrt_partitions, check_model_opset, compare_outputs, name_targets, read_placement
+from microsoft_reference import microsoft_reference
 from typed_fixtures import decode_value
 from typed_state import canonical_json, digest_bytes, lock_output, prepare_output, read_manifest, write_atomic
 from utils import load_skip_table
@@ -152,6 +153,8 @@ def _execute(record, provider, profile_prefix, mark_phase, partition_dir):
     targets = name_targets(model, record["operator"])
     feeds = {name: decode_value(value) for name, value in record["inputs"].items()}
     expected = None if record["expected"] is None else [decode_value(value) for value in record["expected"]]
+    if expected is None and record["operator"].startswith("com.microsoft."):
+        expected, result["oracle"] = microsoft_reference(model, feeds)
     options, providers = session_config(provider, profile_prefix)
     if mark_phase:
         mark_phase("session_creation")
@@ -226,7 +229,8 @@ def run(fixtures, output, provider, selected=None, runtime_context=None, restart
         "fixture_manifest_sha256": digest_bytes(canonical_json(identities)), "operators": sorted(selected) if selected is not None else None,
         "python": sys.version.split()[0], "numpy": np.__version__, "ml_dtypes": ml_dtypes.__version__,
         "platform": platform.platform(), "processor": platform.processor(), "skip_operators": sorted(excluded),
-        "code_sha256": {name: digest_bytes((SOURCE / name).read_bytes()) for name in ("typed_coverage.py", "typed_state.py", "inference.py", "typed_fixtures.py")},
+        "code_sha256": {name: digest_bytes((SOURCE / name).read_bytes()) for name in
+                        ("typed_coverage.py", "typed_state.py", "inference.py", "typed_fixtures.py", "microsoft_reference.py")},
         "ort_settings": {name: os.environ[name] for name in ("CUDA_VISIBLE_DEVICES", "ORT_LOAD_CONFIG_FROM_MODEL") if name in os.environ},
         "runtime_context": runtime_context, "restart_on_device_error": restart_on_device_error,
     }
@@ -256,7 +260,7 @@ def run(fixtures, output, provider, selected=None, runtime_context=None, restart
                     device_error = next((name for code, name in DXGI_DEVICE_ERRORS.items() if code in diagnostic), None)
                     if device_error:
                         result["provider_device_error"] = device_error
-                results.write(canonical_json({**result, **identity}) + b"\n")
+                results.write(canonical_json({**identity, **result}) + b"\n")
                 results.flush()
                 if device_error and restart_on_device_error:
                     current.unlink(missing_ok=True)

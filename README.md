@@ -84,6 +84,8 @@
 
 <h2>🧬 Typed Inference Coverage</h2>
 
+<p><a href="./audit/MICROSOFT_VALIDATION.md">Microsoft numerical validation in the main reports</a></p>
+
 <p><a href="./METHODOLOGY.md#inference-verdicts">Shared inference verdicts</a> · <a href="./audit/REFERENCE_CONTROLS.md">Validated ONNX and Microsoft controls</a></p>
 
 <p>

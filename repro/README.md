@@ -78,6 +78,8 @@ Use the NVIDIA Python environment and the `base` manifest for opset 20, 22 or 28
 
 ## Verify the Shared Numerical Controls
 
+The main runner also evaluates compatible Microsoft cases using the shared NumPy references. For older manifests, it supplies the expected result for a supported signature when the manifest has no reference. Use a fresh result directory when upgrading the runner so its updated reference and result identities are recorded. [Microsoft validation replay](../audit/MICROSOFT_VALIDATION.md)
+
 The [shared controls](../audit/REFERENCE_CONTROLS.md) reuse `Add` and the six Microsoft fixtures selected in the TensorRT control script. Prepare a manifest from the base fixtures, then pass it to the ordinary provider launcher. The command below uses CPU. Use the corresponding provider environment and DLL arguments for CUDA, DirectML or OpenVINO. Use the partition control above for TensorRT attribution.
 
 ```powershell
